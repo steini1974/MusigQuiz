@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import AnswerButton from "@/components/quiz/AnswerButton";
 import Link from "next/link";
+import AudioPlayer from "@/components/audio/AudioPlayer";
 
 type Question = {
   song: string;
@@ -79,10 +80,7 @@ export default function GamePage() {
           <p className="text-purple-300 font-bold">80's Hits</p>
           <h1 className="text-3xl font-black mt-2">Frage {index + 1} von 10</h1>
 
-          <div className="mt-8 rounded-3xl bg-black/20 p-10 text-center">
-            <div className="text-6xl mb-6">🎧</div>
-            <p className="text-gray-300 text-lg">{question.song}</p>
-          </div>
+          <AudioPlayer src="/audio/test.mp3" autoStopAfterSeconds={5} />
 
           <div className="grid gap-4 mt-8">
             {shuffledOptions.map((option) => (
