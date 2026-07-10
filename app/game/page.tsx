@@ -1,6 +1,7 @@
 "use client";
 
 import { useMemo, useState } from "react";
+import AnswerButton from "@/components/quiz/AnswerButton";
 import Link from "next/link";
 
 type Question = {
@@ -85,19 +86,14 @@ export default function GamePage() {
 
           <div className="grid gap-4 mt-8">
             {shuffledOptions.map((option) => (
-              <button
+              <AnswerButton
                 key={option}
+                text={option}
                 onClick={() => handleAnswer(option)}
-                className={`rounded-2xl p-5 text-left transition ${
-                  selected === option
-                    ? option === question.correct
-                      ? "bg-green-600"
-                      : "bg-red-600"
-                    : "bg-slate-800 hover:bg-purple-700"
-                }`}
-              >
-                {option}
-              </button>
+                disabled={selected !== null}
+                isCorrect={selected !== null && option === question.correct}
+                isWrong={selected === option && option !== question.correct}
+              />
             ))}
           </div>
 
