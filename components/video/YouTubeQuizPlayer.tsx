@@ -2,101 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 
-type YouTubePlayer = {
-  playVideo: () => void;
-  pauseVideo: () => void;
-  seekTo: (seconds: number, allowSeekAhead: boolean) => void;
-  mute: () => void;
-  unMute: () => void;
-  destroy: () => void;
-};
-
-type YouTubePlayerEvent = {
-  target: YouTubePlayer;
-};
-
-type YouTubePlayerStateEvent = YouTubePlayerEvent & {
-  data: number;
-};
-
-type YouTubeApi = {
-  Player: new (
-    element: HTMLElement,
-    options: {
-      width: string;
-      height: string;
-      videoId: string;
-      playerVars: Record<string, string | number>;
-      events: {
-        onReady: (event: YouTubePlayerEvent) => void;
-        onStateChange: (event: YouTubePlayerStateEvent) => void;
-        onError: (event: unknown) => void;
-      };
-    }
-  ) => YouTubePlayer;
-
-  PlayerState: {
-    PLAYING: number;
-    PAUSED: number;
-    ENDED: number;
-  };
-};
-
-declare global {
-  interface Window {
-    YT?: YouTubeApi;
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-let youtubeApiPromise: Promise<YouTubeApi> | null = null;
-
-function loadYouTubeApi(): Promise<YouTubeApi> {
-  if (window.YT?.Player) {
-    return Promise.resolve(window.YT);
-  }
-
-  if (youtubeApiPromise) {
-    return youtubeApiPromise;
-  }
-
-  youtubeApiPromise = new Promise((resolve, reject) => {
-    const timeout = window.setTimeout(() => {
-      reject(new Error("YouTube Player API konnte nicht geladen werden."));
-    }, 10_000);
-
-    window.onYouTubeIframeAPIReady = () => {
-      window.clearTimeout(timeout);
-
-      if (window.YT) {
-        resolve(window.YT);
-      } else {
-        reject(new Error("YouTube Player API ist nicht verfügbar."));
-      }
-    };
-
-    const existingScript = document.querySelector(
-      'script[src="https://www.youtube.com/iframe_api"]'
-    );
-
-    if (!existingScript) {
-      const script = document.createElement("script");
-
-      script.src = "https://www.youtube.com/iframe_api";
-      script.async = true;
-
-      script.onerror = () => {
-        window.clearTimeout(timeout);
-        reject(new Error("YouTube Player API konnte nicht geladen werden."));
-      };
-
-      document.head.appendChild(script);
-    }
-  });
-
-  return youtubeApiPromise;
-}
-
 type YouTubeQuizPlayerProps = {
   videoId: string;
   startSeconds: number;
@@ -112,183 +17,90 @@ export default function YouTubeQuizPlayer({
   muted = true,
   onFinished,
 }: YouTubeQuizPlayerProps) {
-  const playerContainerRef = useRef<HTMLDivElement | null>(null);
-  const playerRef = useRef<YouTubePlayer | null>(null);
-  const stopTimerRef = useRef<number | null>(null);
-  const onFinishedRef = useRef(onFinished);
-
-  const [isReady, setIsReady] = useState(false);
-  const [isPlaying, setIsPlaying] = useState(false);
-  const [status, setStatus] = useState("Video wird geladen ...");
+  const [src, setSrc] = useState<string | null>(null);
+  const [status, setStatus] = useState("Bereit");
   const [error, setError] = useState<string | null>(null);
-
-  useEffect(() => {
-    onFinishedRef.current = onFinished;
-  }, [onFinished]);
-
-  useEffect(() => {
-    let disposed = false;
-    let createdPlayer: YouTubePlayer | null = null;
-
-    function clearStopTimer() {
-      if (stopTimerRef.current !== null) {
-        window.clearTimeout(stopTimerRef.current);
-        stopTimerRef.current = null;
-      }
-    }
-
-    loadYouTubeApi()
-      .then((youtube) => {
-        if (disposed || !playerContainerRef.current) {
-          return;
-        }
-
-        createdPlayer = new youtube.Player(playerContainerRef.current, {
-          width: "100%",
-          height: "100%",
-          videoId,
-          playerVars: {
-            autoplay: 0,
-            controls: 1,
-            playsinline: 1,
-            rel: 0,
-            start: startSeconds,
-            enablejsapi: 1,
-            origin: window.location.origin,
-          },
-          events: {
-            onReady: (event) => {
-              playerRef.current = event.target;
-
-              if (muted) {
-                event.target.mute();
-              } else {
-                event.target.unMute();
-              }
-
-              event.target.seekTo(startSeconds, true);
-
-              setIsReady(true);
-              setStatus("Bereit");
-            },
-
-            onStateChange: (event) => {
-              clearStopTimer();
-
-              if (event.data === youtube.PlayerState.PLAYING) {
-                setIsPlaying(true);
-                setStatus(muted ? "Stummes Video läuft ..." : "Video läuft ...");
-
-                const durationSeconds = Math.max(
-                  1,
-                  endSeconds - startSeconds
-                );
-
-                stopTimerRef.current = window.setTimeout(() => {
-                  event.target.pauseVideo();
-                  event.target.seekTo(startSeconds, true);
-
-                  setIsPlaying(false);
-                  setStatus("Ausschnitt beendet");
-
-                  onFinishedRef.current?.();
-                }, durationSeconds * 1000);
-              }
-
-              if (
-                event.data === youtube.PlayerState.PAUSED ||
-                event.data === youtube.PlayerState.ENDED
-              ) {
-                setIsPlaying(false);
-              }
-            },
-
-            onError: () => {
-              setError(
-                "Dieses Video konnte nicht eingebettet oder abgespielt werden."
-              );
-              setStatus("Fehler");
-            },
-          },
-        });
-
-        playerRef.current = createdPlayer;
-      })
-      .catch((loadError: unknown) => {
-        const message =
-          loadError instanceof Error
-            ? loadError.message
-            : "YouTube Player konnte nicht geladen werden.";
-
-        setError(message);
-        setStatus("Fehler");
-      });
-
-    return () => {
-      disposed = true;
-      clearStopTimer();
-
-      createdPlayer?.destroy();
-      playerRef.current = null;
-    };
-  }, [videoId, startSeconds, endSeconds, muted]);
+  const stopTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   function clearStopTimer() {
     if (stopTimerRef.current !== null) {
-      window.clearTimeout(stopTimerRef.current);
+      clearTimeout(stopTimerRef.current);
       stopTimerRef.current = null;
     }
   }
 
-  function playSnippet() {
-    const player = playerRef.current;
-
-    if (!player || !isReady) {
-      return;
-    }
-
+  function stopVideo() {
     clearStopTimer();
-
-    if (muted) {
-      player.mute();
-    } else {
-      player.unMute();
-    }
-
-    player.seekTo(startSeconds, true);
-    player.playVideo();
-  }
-
-  function stopSnippet() {
-    const player = playerRef.current;
-
-    if (!player) {
-      return;
-    }
-
-    clearStopTimer();
-
-    player.pauseVideo();
-    player.seekTo(startSeconds, true);
-
-    setIsPlaying(false);
+    setSrc(null);
     setStatus("Gestoppt");
+    onFinished?.();
   }
+
+  function startVideo() {
+    try {
+      clearStopTimer();
+      setError(null);
+
+      const params = new URLSearchParams({
+        autoplay: "1",
+        controls: "1",
+        playsinline: "1",
+        rel: "0",
+        start: String(startSeconds),
+        end: String(endSeconds),
+      });
+
+      if (muted) {
+        params.set("mute", "1");
+      }
+
+      setSrc(`https://www.youtube.com/embed/${videoId}?${params.toString()}`);
+      setStatus(muted ? "Video läuft stumm ..." : "Video läuft ...");
+
+      const durationMs = Math.max(1, endSeconds - startSeconds) * 1000;
+
+      stopTimerRef.current = setTimeout(() => {
+        stopVideo();
+      }, durationMs);
+    } catch {
+      setError("Video konnte nicht gestartet werden.");
+      setStatus("Fehler");
+    }
+  }
+
+  useEffect(() => {
+    return () => {
+      clearStopTimer();
+    };
+  }, []);
 
   return (
     <div className="rounded-3xl border border-white/10 bg-black/20 p-4">
       <div className="aspect-video min-h-[200px] w-full overflow-hidden rounded-2xl bg-black">
-        <div ref={playerContainerRef} className="h-full w-full" />
+        {src ? (
+          <iframe
+            width="100%"
+            height="100%"
+            src={src}
+            title="YouTube Quiz Player"
+            allow="autoplay; encrypted-media; picture-in-picture"
+            allowFullScreen
+            className="h-full w-full"
+          />
+        ) : (
+          <div className="flex h-full items-center justify-center text-gray-300">
+            Noch kein Video gestartet
+          </div>
+        )}
       </div>
 
-      <div className="mt-4 flex items-center gap-3">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <button
           type="button"
-          onClick={isPlaying ? stopSnippet : playSnippet}
-          disabled={!isReady || Boolean(error)}
-          className="rounded-2xl bg-purple-600 px-5 py-3 font-bold transition hover:bg-purple-500 disabled:cursor-not-allowed disabled:opacity-50"
+          onClick={src ? stopVideo : startVideo}
+          className="rounded-2xl bg-purple-600 px-5 py-3 font-bold transition hover:bg-purple-500"
         >
-          {isPlaying ? "Ausschnitt stoppen" : "Ausschnitt starten"}
+          {src ? "Ausschnitt stoppen" : "Ausschnitt starten"}
         </button>
 
         <span className="text-sm text-gray-300">{status}</span>

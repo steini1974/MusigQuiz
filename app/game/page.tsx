@@ -4,7 +4,6 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import AnswerButton from "@/components/quiz/AnswerButton";
 import AudioPlayer from "@/components/audio/AudioPlayer";
-import YouTubeQuizPlayer from "@/components/video/YouTubeQuizPlayer";
 
 type YouTubeQuestion = {
   videoId: string;
@@ -34,13 +33,13 @@ type SpotifyApiResponse = {
 
 const questions: Question[] = [
   {
-    prompt: "Welcher Song gehört zu diesem stummen Musikvideo?",
-    options: ["Beat It", "Thriller", "Billie Jean", "Bad"],
-    correct: "Beat It",
+    prompt: "Welcher Song gehört zu diesem Musikvideo?",
+    options: ["Never Gonna Give You Up", "Take On Me", "Beat It", "Africa"],
+    correct: "Never Gonna Give You Up",
     youtube: {
-      videoId: "oRdxUFDoQe0",
-      startSeconds: 60,
-      endSeconds: 67,
+      videoId: "dQw4w9WgXcQ",
+      startSeconds: 0,
+      endSeconds: 7,
       muted: true,
     },
   },
@@ -53,23 +52,13 @@ const questions: Question[] = [
   {
     prompt: "Welcher Song wird gespielt?",
     searchQuery: "Take On Me a-ha",
-    options: [
-      "Billie Jean",
-      "Take On Me",
-      "Like a Virgin",
-      "Eye of the Tiger",
-    ],
+    options: ["Billie Jean", "Take On Me", "Like a Virgin", "Eye of the Tiger"],
     correct: "Take On Me",
   },
   {
     prompt: "Welcher Song wird gespielt?",
     searchQuery: "Africa Toto",
-    options: [
-      "Africa",
-      "Girls Just Want to Have Fun",
-      "Blue Monday",
-      "Wonderwall",
-    ],
+    options: ["Africa", "Girls Just Want to Have Fun", "Blue Monday", "Wonderwall"],
     correct: "Africa",
   },
 ];
@@ -93,6 +82,7 @@ export default function GamePage() {
   const [index, setIndex] = useState(0);
   const [score, setScore] = useState(0);
   const [selected, setSelected] = useState<string | null>(null);
+  const [videoStarted, setVideoStarted] = useState(false);
 
   const [message, setMessage] = useState(
     "Starte den Ausschnitt und wähle die richtige Antwort."
@@ -142,9 +132,7 @@ export default function GamePage() {
         );
 
         if (!cancelled) {
-          setAudioSrc(
-            trackWithPreview?.previewUrl ?? "/audio/test.mp3"
-          );
+          setAudioSrc(trackWithPreview?.previewUrl ?? "/audio/test.mp3");
         }
       } catch (error) {
         console.error("Audio konnte nicht geladen werden:", error);
@@ -166,6 +154,10 @@ export default function GamePage() {
     };
   }, [question.searchQuery, question.youtube]);
 
+  useEffect(() => {
+    setShuffledOptions(shuffleOptions(question.options));
+  }, [question.options, index]);
+
   function handleAnswer(option: string) {
     if (selected !== null) {
       return;
@@ -186,14 +178,10 @@ export default function GamePage() {
     const nextQuestionData = questions[nextIndex];
 
     setSelected(null);
-    setMessage(
-      "Starte den Ausschnitt und wähle die richtige Antwort."
-    );
+    setVideoStarted(false);
+    setMessage("Starte den Ausschnitt und wähle die richtige Antwort.");
 
-    setShuffledOptions(
-      shuffleOptions(nextQuestionData.options)
-    );
-
+    setShuffledOptions(shuffleOptions(nextQuestionData.options));
     setIndex(nextIndex);
   }
 
@@ -208,58 +196,60 @@ export default function GamePage() {
             ← Zurück
           </Link>
 
-          <div className="text-sm text-gray-400">
-            Punkte: {score}
-          </div>
+          <div className="text-sm text-gray-400">Punkte: {score}</div>
         </div>
 
         <div className="rounded-3xl border border-white/10 bg-white/10 p-8 shadow-2xl backdrop-blur-xl">
-          <p className="font-bold text-purple-300">
-            Music & Video Challenge
-          </p>
+          <p className="font-bold text-purple-300">Music & Video Challenge</p>
 
           <h1 className="mt-2 text-3xl font-black">
             Frage {index + 1} von {questions.length}
           </h1>
 
           <div className="mt-8">
-            {question.youtube ? (
-              <YouTubeQuizPlayer
-                key={`${index}-${question.youtube.videoId}`}
-                videoId={question.youtube.videoId}
-                startSeconds={question.youtube.startSeconds}
-                endSeconds={question.youtube.endSeconds}
-                muted={question.youtube.muted}
-                onFinished={() => {
-                  setMessage(
-                    "Der Ausschnitt ist beendet. Deine Antwort?"
-                  );
-                }}
+          {question.youtube ? (
+            <div>
+              {!videoStarted ? (
+                <button
+                  type="button"
+                  onClick={() => setVideoStarted(true)}
+                  className="w-full rounded-2xl bg-purple-600 py-4 text-xl font-bold transition hover:bg-purple-500"
+                >
+                  Video starten
+                </button>
+              ) : (
+                <div className="overflow-hidden rounded-2xl border border-white/10 bg-black">
+                  <iframe
+                    width="100%"
+                    height="420"
+                    src={`https://www.youtube.com/embed/${question.youtube.videoId}?autoplay=1&mute=1&playsinline=1&controls=1&rel=0`}
+                    title="YouTube Quiz"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="block w-full"
+                  />
+                </div>
+              )}
+            </div>
+          ) : (
+            <div>
+              {isAudioLoading && (
+                <p className="mb-3 text-sm text-gray-400">Musik wird geladen ...</p>
+              )}
+
+              <AudioPlayer
+                key={`${index}-${audioSrc}`}
+                src={audioSrc}
+                autoStopAfterSeconds={5}
               />
-            ) : (
-              <div>
-                {isAudioLoading && (
-                  <p className="mb-3 text-sm text-gray-400">
-                    Musik wird geladen ...
-                  </p>
-                )}
 
-                <AudioPlayer
-                  key={`${index}-${audioSrc}`}
-                  src={audioSrc}
-                  autoStopAfterSeconds={5}
-                />
-
-                {audioSrc === "/audio/test.mp3" &&
-                  !isAudioLoading && (
-                    <p className="mt-3 text-xs text-amber-300">
-                      Für diesen Song ist kein Spotify-Preview
-                      verfügbar. Die lokale Testdatei wird
-                      verwendet.
-                    </p>
-                  )}
-              </div>
-            )}
+              {audioSrc === "/audio/test.mp3" && !isAudioLoading && (
+                <p className="mt-3 text-xs text-amber-300">
+                  Für diesen Song ist kein Spotify-Preview verfügbar. Die lokale Testdatei wird verwendet.
+                </p>
+              )}
+            </div>
+          )}
           </div>
 
           <div className="mt-4 rounded-2xl bg-black/20 p-4 text-center text-lg text-gray-200">
@@ -273,14 +263,8 @@ export default function GamePage() {
                 text={option}
                 onClick={() => handleAnswer(option)}
                 disabled={selected !== null}
-                isCorrect={
-                  selected !== null &&
-                  option === question.correct
-                }
-                isWrong={
-                  selected === option &&
-                  option !== question.correct
-                }
+                isCorrect={selected !== null && option === question.correct}
+                isWrong={selected === option && option !== question.correct}
               />
             ))}
           </div>
