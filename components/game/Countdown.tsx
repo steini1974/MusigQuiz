@@ -45,9 +45,9 @@ export default function Countdown({
   }
 
   return (
-    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-36 short:gap-1.5 short:p-3 text-paper">
+    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-36 short:gap-1.5 short:p-3 tablet:min-h-72 tablet:p-8 wide:min-h-0 text-paper">
       <div role="status">
-        <h1 className="font-display text-2xl short:text-xl leading-tight font-extrabold text-blush [font-stretch:75%]">
+        <h1 className="font-display text-2xl short:text-xl tablet:text-4xl leading-tight font-extrabold text-blush [font-stretch:75%]">
           {label}
         </h1>
       </div>
@@ -56,30 +56,32 @@ export default function Countdown({
         <div role="status">
           <p
             className={`font-display leading-none font-black ${
-              isCorrect ? "text-6xl text-lime" : "text-3xl [font-stretch:62%] hyphens-auto"
+              isCorrect
+                ? "text-6xl text-lime tablet:text-9xl"
+                : "text-3xl [font-stretch:62%] hyphens-auto tablet:text-6xl"
             }`}
           >
             {isCorrect ? `+${points}` : correctAnswer}
           </p>
-          <p className="mt-2 font-semibold">
+          <p className="mt-2 font-semibold tablet:text-2xl">
             {isCorrect ? `${correctAnswer}, ${composer}` : composer}
           </p>
         </div>
       ) : (
         <p
           role="timer"
-          className="font-display text-[min(5.75rem,22vw)] short:text-[min(5rem,19vw)] leading-[0.95] font-black whitespace-nowrap tabular-nums"
+          className="font-display text-[min(5.75rem,22vw)] short:text-[min(5rem,19vw)] tablet:text-[11rem] wide:text-[min(12vw,28svh,11rem)] leading-[0.95] font-black whitespace-nowrap tabular-nums"
           style={{ fontStretch: `${50 + share * 80}%` }}
         >
           {remaining.toFixed(1).replace(".", ",")}
         </p>
       )}
 
-      <div aria-hidden="true" className="flex flex-col gap-1">
+      <div aria-hidden="true" className="flex flex-col gap-1 tablet:gap-1.5">
         {strips.map(([left, width], position) => (
           <div
             key={left}
-            className={`h-2 short:h-1 ${stripColor(position)}`}
+            className={`h-2 short:h-1 tablet:h-4 ${stripColor(position)}`}
             style={{ marginLeft: `${left}%`, width: `${width}%` }}
           />
         ))}

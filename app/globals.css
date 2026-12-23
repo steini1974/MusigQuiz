@@ -39,16 +39,45 @@ a {
   outline-color: var(--color-blush);
 }
 
-/* Kleine Handys und Browser mit grossen Leisten. */
-@custom-variant short (@media (max-height: 700px));
+/*
+ * Bildschirmgrössen, von klein nach gross. Spätere Regeln gewinnen.
+ * short: wenig Höhe, auch Handys im Querformat · tablet: genug Platz in beide
+ * Richtungen · wide: Querformat, zwei Spalten nebeneinander
+ */
+@custom-variant short {
+  @media (max-height: 700px) and (max-width: 699px), (max-height: 500px) {
+    @slot;
+  }
+}
+
+@custom-variant tablet {
+  @media (min-width: 700px) and (min-height: 600px) {
+    @slot;
+  }
+}
+
+@custom-variant wide {
+  @media (orientation: landscape) and (min-width: 560px) {
+    @slot;
+  }
+}
 
 @utility screen {
   display: flex;
   flex-direction: column;
   width: 100%;
-  max-width: 30rem;
+  max-width: 34rem;
   min-height: 100svh;
   margin-inline: auto;
   padding: max(1rem, env(safe-area-inset-top)) max(1.25rem, env(safe-area-inset-right))
     max(1.25rem, env(safe-area-inset-bottom)) max(1.25rem, env(safe-area-inset-left));
+
+  @media (min-width: 700px) and (min-height: 600px) {
+    max-width: 48rem;
+    padding: 2rem;
+  }
+
+  @media (orientation: landscape) and (min-width: 560px) {
+    max-width: 80rem;
+  }
 }

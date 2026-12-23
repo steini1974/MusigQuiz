@@ -13,7 +13,7 @@ import Result from "./Result";
 import { useSnippet } from "./useSnippet";
 
 const actionClass =
-  "min-h-16 w-full short:min-h-12 bg-ink px-4 font-display text-[1.35rem] font-black text-paper disabled:text-blush";
+  "min-h-16 w-full short:min-h-12 bg-ink px-4 font-display text-[1.35rem] font-black text-paper disabled:text-blush tablet:min-h-22 tablet:text-3xl wide:short:text-xl";
 
 export default function Game({
   genre,
@@ -34,12 +34,10 @@ export default function Game({
       onTimeUp: () => dispatch({ type: "timeUp" }),
       onError: () => dispatch({ type: "mediaFailed" }),
     }),
-    []
+    [],
   );
-  const { audioRef, remaining, isPlaying, isInterrupted, play, resume, stop } = useSnippet(
-    question.media,
-    handlers
-  );
+  const { audioRef, remaining, isPlaying, isInterrupted, play, resume, stop } =
+    useSnippet(question.media, handlers);
 
   function start() {
     dispatch({ type: "load" });
@@ -63,7 +61,8 @@ export default function Game({
 
   function markFor(option: string) {
     if (phase !== "answered") return null;
-    if (option === question.correctAnswer) return option === selected ? "correct" : "missed";
+    if (option === question.correctAnswer)
+      return option === selected ? "correct" : "missed";
     return option === selected ? "wrong" : null;
   }
 
@@ -84,11 +83,13 @@ export default function Game({
           score={state.score}
           correctCount={state.correctCount}
           total={state.questions.length}
-          onRestart={() => dispatch({ type: "restart", questions: buildRound(songs, genre) })}
+          onRestart={() =>
+            dispatch({ type: "restart", questions: buildRound(songs, genre) })
+          }
         />
       ) : (
-        <main className="screen gap-3 short:gap-2 short:py-2">
-          <div className="flex min-h-11 shrink-0 items-center justify-between font-bold">
+        <main className="screen gap-3 short:gap-2 short:py-2 tablet:gap-5 wide:grid wide:grid-cols-2 wide:grid-rows-[auto_1fr]">
+          <div className="flex min-h-11 shrink-0 items-center justify-between font-bold tablet:text-xl wide:col-span-2">
             <Link href="/" className="flex min-h-11 items-center">
               {t.game.quit}
             </Link>
@@ -99,7 +100,9 @@ export default function Game({
           <Countdown
             phase={phase}
             remaining={
-              phase === "ready" || phase === "loading" ? question.media.durationSeconds : remaining
+              phase === "ready" || phase === "loading"
+                ? question.media.durationSeconds
+                : remaining
             }
             duration={question.media.durationSeconds}
             isCorrect={isCorrect}
@@ -109,57 +112,63 @@ export default function Game({
             mediaFailed={mediaFailed}
           />
 
-          <div className="flex flex-col gap-2">
-            {question.answers.map((option) => (
-              <AnswerButton
-                key={option}
-                text={option}
-                onClick={() => answer(option)}
-                disabled={!canAnswer}
-                mark={markFor(option)}
-              />
-            ))}
+          <div className="flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center">
+            <div className="flex flex-col gap-2 tablet:gap-3">
+              {question.answers.map((option) => (
+                <AnswerButton
+                  key={option}
+                  text={option}
+                  onClick={() => answer(option)}
+                  disabled={!canAnswer}
+                  mark={markFor(option)}
+                />
+              ))}
+            </div>
+
+            {answered ? (
+              <button type="button" onClick={next} className={actionClass}>
+                {isLast ? t.game.result : t.game.next}
+              </button>
+            ) : isPlaying && isInterrupted ? (
+              <button type="button" onClick={resume} className={actionClass}>
+                {t.game.resume}
+              </button>
+            ) : phase === "timeUp" ? (
+              <button
+                type="button"
+                onClick={() => play()}
+                disabled={isPlaying}
+                className={actionClass}
+              >
+                {isPlaying ? t.game.playing : t.game.replay}
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={start}
+                disabled={phase !== "ready"}
+                className={actionClass}
+              >
+                {phase === "loading"
+                  ? t.game.loading
+                  : phase === "playing"
+                    ? t.game.playing
+                    : mediaFailed
+                      ? t.game.retry
+                      : t.game.start}
+              </button>
+            )}
+
+            {mediaFailed && (
+              <button
+                type="button"
+                onClick={next}
+                className="min-h-11 font-bold underline"
+              >
+                {t.game.skip}
+              </button>
+            )}
           </div>
-
-          {answered ? (
-            <button type="button" onClick={next} className={actionClass}>
-              {isLast ? t.game.result : t.game.next}
-            </button>
-          ) : isPlaying && isInterrupted ? (
-            <button type="button" onClick={resume} className={actionClass}>
-              {t.game.resume}
-            </button>
-          ) : phase === "timeUp" ? (
-            <button
-              type="button"
-              onClick={() => play()}
-              disabled={isPlaying}
-              className={actionClass}
-            >
-              {isPlaying ? t.game.playing : t.game.replay}
-            </button>
-          ) : (
-            <button
-              type="button"
-              onClick={start}
-              disabled={phase !== "ready"}
-              className={actionClass}
-            >
-              {phase === "loading"
-                ? t.game.loading
-                : phase === "playing"
-                  ? t.game.playing
-                  : mediaFailed
-                    ? t.game.retry
-                    : t.game.start}
-            </button>
-          )}
-
-          {mediaFailed && (
-            <button type="button" onClick={next} className="min-h-11 font-bold underline">
-              {t.game.skip}
-            </button>
-          )}
         </main>
       )}
     </div>
