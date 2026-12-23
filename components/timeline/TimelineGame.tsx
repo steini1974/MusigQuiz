@@ -73,51 +73,55 @@ function Timeline() {
 
   return (
     <div className={`min-h-svh ${ground}`}>
-      <main className={gameScreenClass}>
-        <GameBar
-          progress={t.timeline.score(timelineScore(state))}
-          score={t.timeline.mistakes(mistakes, TIMELINE_MISTAKES)}
-        />
-
-        <VideoPanel
-          prompt={t.timeline.prompt}
-          song={song}
-          videoId={findYearSafeVideo(song)?.videoId}
-          verdict={
-            answered && (
-              <p className="leading-tight font-bold tablet:text-2xl">
-                {isCorrect ? t.timeline.correct : t.timeline.wrong}
-                <br />
-                {t.year.answer(song.year)}
-              </p>
-            )
-          }
-        />
-
-        <div className="flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center">
-          {answered ? (
-            <button
-              type="button"
-              onClick={() => dispatch({ type: "next" })}
-              className={actionClass}
-            >
-              {mistakes >= TIMELINE_MISTAKES || queue.length === 1
-                ? t.game.result
-                : t.timeline.next}
-            </button>
-          ) : (
-            <p className="leading-tight font-semibold tablet:text-xl">
-              {t.timeline.promptHint}
-            </p>
-          )}
-
-          <TimelineList
-            placed={placed}
-            newest={isCorrect ? song : null}
-            onPlace={answered ? null : place}
+      <TapGuard screen={`${song.title} ${answered}`}>
+        <main className={gameScreenClass}>
+          <GameBar
+            progress={t.timeline.score(timelineScore(state))}
+            score={t.timeline.mistakes(mistakes, TIMELINE_MISTAKES)}
           />
-        </div>
-      </main>
+
+          <VideoPanel
+            // Im Querformat bleibt der Player stehen, auch wenn die Liste wächst.
+            className="wide:sticky wide:top-2 wide:self-start"
+            prompt={t.timeline.prompt}
+            song={song}
+            videoId={findYearSafeVideo(song)?.videoId}
+            verdict={
+              answered && (
+                <p className="leading-tight font-bold tablet:text-2xl">
+                  {isCorrect ? t.timeline.correct : t.timeline.wrong}
+                  <br />
+                  {t.year.answer(song.year)}
+                </p>
+              )
+            }
+          />
+
+          <div className="flex flex-col gap-3 short:gap-2 tablet:gap-5">
+            {answered ? (
+              <button
+                type="button"
+                onClick={() => dispatch({ type: "next" })}
+                className={actionClass}
+              >
+                {mistakes >= TIMELINE_MISTAKES || queue.length === 1
+                  ? t.game.result
+                  : t.timeline.next}
+              </button>
+            ) : (
+              <p className="leading-tight font-semibold tablet:text-xl">
+                {t.timeline.promptHint}
+              </p>
+            )}
+
+            <TimelineList
+              placed={placed}
+              newest={isCorrect ? song : null}
+              onPlace={answered ? null : place}
+            />
+          </div>
+        </main>
+      </TapGuard>
     </div>
   );
 }

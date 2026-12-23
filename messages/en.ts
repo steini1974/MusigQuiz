@@ -85,7 +85,7 @@ const en: Messages = {
     fallback: "Video not playing? Open it on YouTube.",
     search: "Listen on YouTube",
     consent:
-      "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. By using the player, you accept the YouTube Terms of Service.",
+      "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. YouTube may also store cookies or similar data on your device. By using the player, you accept the YouTube Terms of Service.",
     accept: "Agree and load player",
     decline: "Continue without player",
     enable: "Turn on player",
@@ -121,6 +121,7 @@ const en: Messages = {
     choose: "Which song was that?",
     failed: "The song won't start.",
     failedHint: "Try again or skip it. You won't lose any points.",
+    tapPlay: "On the next try, tap play yourself if nothing starts.",
     apiFailed: "YouTube won't load. Are you online?",
     skip: "Skip song",
     songs: "These were the songs",
@@ -234,7 +235,7 @@ const en: Messages = {
     title: "Privacy",
     device: "BeatRush stores names, scores, songs and your consent only on your device.",
     youtube:
-      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). By using the player, you accept the YouTube Terms of Service.",
+      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). YouTube may also store cookies or similar data on your device. “Guess the title” additionally loads a script from YouTube that controls the player. By using the player, you accept the YouTube Terms of Service.",
     consent: {
       granted: "You have agreed to the YouTube player.",
       declined: "The YouTube player is turned off.",

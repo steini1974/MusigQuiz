@@ -11,7 +11,6 @@ interface PlayerEvents {
   onReady: () => void;
   onStateChange: (event: { data: number }) => void;
   onError: () => void;
-  onAutoplayBlocked: () => void;
 }
 
 interface YouTubeApi {
@@ -38,7 +37,8 @@ declare global {
 export const STATE_PLAYING = 1;
 
 const SCRIPT_URL = "https://www.youtube.com/iframe_api";
-const LOAD_TIMEOUT_MS = 15000;
+/** So lange dürfen das Skript und danach der Player je zum Laden brauchen. */
+export const LOAD_TIMEOUT_MS = 15000;
 
 let loading: Promise<YouTubeApi> | null = null;
 

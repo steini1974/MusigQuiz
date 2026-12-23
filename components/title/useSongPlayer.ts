@@ -1,9 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
-import { TITLE_LISTEN_SECONDS, TITLE_STALL_MS, TITLE_START_SECONDS } from "@/lib/config";
+import { TITLE_START_SECONDS } from "@/lib/config";
+import { startListening, trackListening } from "@/lib/listening";
 import type { SongVideo } from "@/types";
-import { loadYouTubeApi, STATE_PLAYING, type YouTubeApiPlayer } from "@/lib/youtubeApi";
+import {
+  LOAD_TIMEOUT_MS,
+  loadYouTubeApi,
+  STATE_PLAYING,
+  type YouTubeApiPlayer,
+} from "@/lib/youtubeApi";
 
 type SongHandlers = {
   onHeard: () => void;
@@ -18,11 +24,16 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubeApiPlayer | null>(null);
   const isListeningRef = useRef(false);
+  /** Nur beim Probelied und beim Hören darf etwas laufen. */
+  const mayPlayRef = useRef(true);
+  /** Der geladene Song ist seit dem Laden angelaufen. */
+  const hasStartedRef = useRef(false);
   const handlersRef = useRef(handlers);
   /** Das Probelied ist mindestens einmal gelaufen. */
   const [hasPlayed, setHasPlayed] = useState(false);
   const [apiFailed, setApiFailed] = useState(false);
   const [isListening, setIsListening] = useState(false);
+  const [neverStarted, setNeverStarted] = useState(false);
   // Der Player entsteht einmal. Eine neue Runde lädt nur andere Videos hinein.
   const [sampleIds] = useState(() => samples.map(({ videoId }) => videoId));
 
@@ -32,6 +43,7 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
 
   const stop = useCallback(() => {
     isListeningRef.current = false;
+    mayPlayRef.current = false;
     setIsListening(false);
     playerRef.current?.pauseVideo();
   }, []);
@@ -47,6 +59,7 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
     let cancelled = false;
     const container = containerRef.current;
     let sample = 0;
+    let readyTimeout: number | undefined;
 
     loadYouTubeApi()
       .then((api) => {
@@ -56,6 +69,9 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
         const target = document.createElement("div");
         container.append(target);
 
+        // Ohne Netz meldet sich der Player nie, auch nicht mit einem Fehler.
+        readyTimeout = window.setTimeout(() => setApiFailed(true), LOAD_TIMEOUT_MS);
+
         const player = new api.Player(target, {
           host: "https://www.youtube-nocookie.com",
           width: "100%",
@@ -64,10 +80,20 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
           playerVars: { playsinline: 1, rel: 0, origin: window.location.origin },
           events: {
             onReady: () => {
-              if (!cancelled) playerRef.current = player;
+              if (cancelled) return;
+
+              window.clearTimeout(readyTimeout);
+              playerRef.current = player;
+              setApiFailed(false);
             },
             onStateChange: ({ data }) => {
-              if (data === STATE_PLAYING) setHasPlayed(true);
+              if (data !== STATE_PLAYING) return;
+
+              // Ein Song kann nach dem Stoppen noch verspätet starten.
+              if (!mayPlayRef.current) return player.pauseVideo();
+
+              hasStartedRef.current = true;
+              setHasPlayed(true);
             },
             onError: () => {
               if (isListeningRef.current) return fail();
@@ -77,7 +103,6 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
               if (sample < sampleIds.length) player.cueVideoById(sampleIds[sample]);
               else setApiFailed(true);
             },
-            onAutoplayBlocked: fail,
           },
         });
       })
@@ -87,6 +112,7 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
 
     return () => {
       cancelled = true;
+      window.clearTimeout(readyTimeout);
       playerRef.current?.destroy();
       playerRef.current = null;
       container?.replaceChildren();
@@ -96,21 +122,24 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
   useEffect(() => {
     if (!isListening) return;
 
-    let lastTime = -1;
-    let movedAt = performance.now();
+    let listening = startListening(performance.now());
 
     const timer = window.setInterval(() => {
       const time = playerRef.current?.getCurrentTime() ?? 0;
 
-      if (time !== lastTime) {
-        lastTime = time;
-        movedAt = performance.now();
-      }
+      const step = trackListening(
+        listening,
+        time,
+        hasStartedRef.current,
+        performance.now(),
+      );
+      listening = step.listening;
 
-      if (time >= TITLE_START_SECONDS + TITLE_LISTEN_SECONDS) {
+      if (step.result === "heard") {
         stop();
         handlersRef.current.onHeard();
-      } else if (performance.now() - movedAt > TITLE_STALL_MS) {
+      } else if (step.result !== "running") {
+        setNeverStarted(step.result === "neverStarted");
         fail();
       }
     }, 200);
@@ -123,9 +152,12 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
     if (!player) return handlersRef.current.onFailed();
 
     isListeningRef.current = true;
+    mayPlayRef.current = true;
+    hasStartedRef.current = false;
+    setNeverStarted(false);
     setIsListening(true);
     player.loadVideoById({ videoId, startSeconds: TITLE_START_SECONDS });
   }, []);
 
-  return { containerRef, hasPlayed, apiFailed, listen, stop };
+  return { containerRef, hasPlayed, apiFailed, neverStarted, listen, stop };
 }

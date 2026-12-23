@@ -18,18 +18,20 @@ export default function VideoPanel({
   song,
   videoId,
   verdict,
+  className = "",
 }: {
   prompt: string;
   song: SongName;
   videoId: string | undefined;
   /** Auflösung nach der Antwort. */
   verdict: ReactNode;
+  className?: string;
 }) {
   const consent = useYouTubeConsent();
   const showsPlayer = videoId !== undefined && consent !== "declined";
 
   return (
-    <section className={panelClass}>
+    <section className={`${panelClass} ${className}`}>
       {/* Neben dem Player ist wenig Platz: Dort ersetzt die Auflösung die Frage. */}
       <div
         role="status"

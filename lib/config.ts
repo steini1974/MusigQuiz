@@ -47,6 +47,8 @@ export const TITLE_LISTEN_SECONDS = 20;
 export const TITLE_POINTS = 100;
 /** So lange darf der Song stillstehen, auch wegen Werbung, bevor er als defekt gilt. */
 export const TITLE_STALL_MS = 40000;
+/** So lange wartet das Spiel, wenn der Song gar nie zu laufen beginnt. */
+export const TITLE_NO_START_MS = 15000;
 
 /** So viele Fehler beenden den «Zeitstrahl». */
 export const TIMELINE_MISTAKES = 3;

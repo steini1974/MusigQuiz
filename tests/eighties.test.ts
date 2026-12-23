@@ -42,6 +42,7 @@ import {
   type TitleGameAction,
   type TitleGameState,
 } from "../lib/titleGame.ts";
+import { startListening, trackListening } from "../lib/listening.ts";
 import { createVideoFinder } from "../lib/videos.ts";
 import { youtubeEmbedUrl, youtubeSearchUrl } from "../lib/youtube.ts";
 import type { Cover, EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
@@ -304,6 +305,45 @@ test("«Titel raten»: Probelied kommt nicht vor, übersprungene Songs zählen n
   assert.equal(state.phase, "finished");
   assert.equal(titlePlayedCount(state), 9);
   assert.equal(titleCorrectCount(state), 8);
+});
+
+test("«Titel raten»: die Zeit des vorigen Videos beendet den neuen Song nicht", () => {
+  const run = (steps: [time: number, hasStarted: boolean, now: number][]) => {
+    let listening = startListening(0);
+    return steps.map(([time, hasStarted, now]) => {
+      const step = trackListening(listening, time, hasStarted, now);
+      listening = step.listening;
+      return step.result;
+    });
+  };
+
+  assert.deepEqual(
+    run([
+      [70, false, 200],
+      [70, true, 600],
+      [40, true, 800],
+      [59.9, true, 20700],
+      [60, true, 20800],
+    ]),
+    ["running", "running", "running", "running", "heard"],
+  );
+  // Startet der Song nie, wartet das Spiel weniger lang als bei einem Unterbruch.
+  assert.deepEqual(
+    run([
+      [70, false, 200],
+      [70, false, 15000],
+      [70, false, 15300],
+    ]),
+    ["running", "running", "neverStarted"],
+  );
+  assert.deepEqual(
+    run([
+      [45, true, 200],
+      [45, true, 40000],
+      [45, true, 40300],
+    ]),
+    ["running", "running", "stalled"],
+  );
 });
 
 test("Zeitstrahl: gleiches Jahr passt auf beide Seiten, drei Fehler beenden", () => {

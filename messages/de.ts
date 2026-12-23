@@ -84,7 +84,7 @@ const de = {
     fallback: "Läuft das Video nicht? Öffne es auf YouTube.",
     search: "Auf YouTube anhören",
     consent:
-      "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+      "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     accept: "Einverstanden, Player laden",
     decline: "Lieber ohne Player",
     enable: "Player einschalten",
@@ -98,8 +98,7 @@ const de = {
     answer: (year: number) => `Nummer 1 in der Schweiz: ${year}`,
     choose: "Tippe auf ein Jahr",
     exact: "Genau richtig!",
-    off: (years: number) =>
-      years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`,
+    off: (years: number) => (years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`),
   },
 
   original: {
@@ -121,6 +120,7 @@ const de = {
     choose: "Welcher Song war das?",
     failed: "Der Song startet nicht.",
     failedHint: "Versuch es nochmals oder überspring ihn. Du verlierst keine Punkte.",
+    tapPlay: "Tippe beim nächsten Versuch selbst auf Play, falls nichts läuft.",
     apiFailed: "YouTube lädt nicht. Bist du online?",
     skip: "Song überspringen",
     songs: "Das waren die Songs",
@@ -239,7 +239,7 @@ const de = {
     device:
       "BeatRush speichert Namen, Punkte, Songs und deine Zustimmung nur auf deinem Gerät.",
     youtube:
-      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Bei «Titel raten» lädt zusätzlich ein Skript von YouTube, das den Player steuert. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     consent: {
       granted: "Du hast dem YouTube-Player zugestimmt.",
       declined: "Der YouTube-Player ist ausgeschaltet.",

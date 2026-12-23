@@ -49,10 +49,8 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
     }),
     [signal],
   );
-  const { containerRef, hasPlayed, apiFailed, listen, stop } = useSongPlayer(
-    firstRound.samples,
-    handlers,
-  );
+  const { containerRef, hasPlayed, apiFailed, neverStarted, listen, stop } =
+    useSongPlayer(firstRound.samples, handlers);
 
   const looksAway = phase === "countdown" || phase === "listening";
   const showsPlayer = phase === "warmup" || looksAway;
@@ -108,7 +106,9 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
   const hints: Partial<Record<typeof phase, string>> = {
     warmup: apiFailed ? undefined : t.title.warmupHint,
     ready: t.title.readyHint,
-    failed: t.title.failedHint,
+    failed: neverStarted
+      ? `${t.title.failedHint} ${t.title.tapPlay}`
+      : t.title.failedHint,
   };
 
   return (
