@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import TapGuard from "@/components/game/TapGuard";
 import { hits } from "@/data";
 import { createDjGame, parseDjGame, parseNames, type DjGameState } from "@/lib/dj/game";
 import { readStorage, removeStorage, writeStorage } from "@/lib/storage";
@@ -37,7 +38,13 @@ function DjTable() {
     setGame(null);
   }
 
-  if (!game) return <DjSetup initialNames={names} onStart={start} />;
+  if (!game) {
+    return (
+      <TapGuard screen="setup">
+        <DjSetup initialNames={names} onStart={start} />
+      </TapGuard>
+    );
+  }
 
   return (
     <DjGame

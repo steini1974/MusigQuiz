@@ -1,5 +1,6 @@
 import type { GamePhase } from "@/lib/game";
 import { t } from "@/lib/i18n";
+import EmojiRow from "./EmojiRow";
 import { panelClass, panelHeadingClass } from "./styles";
 
 type CountdownProps = {
@@ -74,9 +75,7 @@ export default function Countdown({
           </p>
         </div>
       ) : showsEmoji ? (
-        <p className="text-center text-[min(5rem,20vw)] leading-tight whitespace-nowrap short:text-[min(4rem,17vw)] tablet:text-[8rem] wide:text-[min(8vw,28svh,8rem)]">
-          {emoji}
-        </p>
+        <EmojiRow emoji={emoji} />
       ) : (
         <p
           role="timer"

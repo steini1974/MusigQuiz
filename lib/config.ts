@@ -44,3 +44,6 @@ export const DJ_MAX_PLAYERS = 8;
 export const DJ_TARGET_SONGS = 10;
 export const DJ_GUESS_SECONDS = 30;
 export const DJ_POINTS = { title: 2, artist: 1, year: 1 };
+
+/** So lange nach einem Bildschirmwechsel zählt kein Tipp. */
+export const TAP_GUARD_MS = 500;

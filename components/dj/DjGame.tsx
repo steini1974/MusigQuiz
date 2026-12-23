@@ -2,6 +2,7 @@
 
 import { useEffect, useReducer, type ReactNode } from "react";
 import GameBar from "@/components/game/GameBar";
+import TapGuard from "@/components/game/TapGuard";
 import {
   actionClass,
   gameScreenClass,
@@ -50,7 +51,11 @@ export default function DjGame({
   useEffect(() => onChange(state), [state, onChange]);
 
   if (phase === "finished") {
-    return <Ranking state={state} onRestart={onRestart} onLeave={onLeave} />;
+    return (
+      <TapGuard screen={phase}>
+        <Ranking state={state} onRestart={onRestart} onLeave={onLeave} />
+      </TapGuard>
+    );
   }
 
   const song = state.queue[0];
@@ -143,15 +148,17 @@ export default function DjGame({
   const { panel, actions } = screens[phase];
 
   return (
-    <div className="min-h-svh bg-ground">
-      <main className={gameScreenClass}>
-        <GameBar progress={t.dj.song(turn + 1, total)} />
-        <section className={panelClass}>{panel}</section>
-        <div className="flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center">
-          {actions}
-        </div>
-      </main>
-    </div>
+    <TapGuard screen={`${turn} ${phase}`}>
+      <div className="min-h-svh bg-ground">
+        <main className={gameScreenClass}>
+          <GameBar progress={t.dj.song(turn + 1, total)} />
+          <section className={panelClass}>{panel}</section>
+          <div className="flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center">
+            {actions}
+          </div>
+        </main>
+      </div>
+    </TapGuard>
   );
 }
 

@@ -47,7 +47,7 @@ export default function DjSetup({
       </p>
 
       {names.length > 0 && (
-        <ul className="grid gap-2 wide:grid-cols-2">
+        <ul className="grid grid-cols-1 gap-2 wide:grid-cols-2">
           {names.map((player) => (
             <li
               key={player}
