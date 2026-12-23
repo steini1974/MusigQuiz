@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useReducer } from "react";
+import { flushSync } from "react-dom";
 import AnswerButton from "@/components/game/AnswerButton";
 import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
@@ -14,7 +15,7 @@ import {
   secondaryActionClass,
 } from "@/components/game/styles";
 import { hits, videos } from "@/data";
-import { TITLE_COUNTDOWN_SECONDS, TITLE_GENRE, TITLE_POINTS } from "@/lib/config";
+import { TITLE_GENRE, TITLE_POINTS } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import {
   buildTitleRound,
@@ -25,7 +26,6 @@ import {
   titleScore,
   type TitleRound as Round,
 } from "@/lib/titleGame";
-import CountdownNumber from "./CountdownNumber";
 import SongList from "./SongList";
 import { useSignal } from "./useSignal";
 import { useSongPlayer } from "./useSongPlayer";
@@ -49,26 +49,22 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
     }),
     [signal],
   );
-  const { containerRef, hasPlayed, apiFailed, neverStarted, listen, stop } =
+  const { containerRef, isReady, hasFailed, hasStarted, needsTap, playSample, listen } =
     useSongPlayer(firstRound.samples, handlers);
 
-  const looksAway = phase === "countdown" || phase === "listening";
-  const showsPlayer = phase === "warmup" || looksAway;
-  useWakeLock(looksAway);
+  const isListening = phase === "listening";
+  // Vor «Los» zeigt der Player noch das Probelied oder den letzten Song.
+  const showsPlayer = phase === "warmup" || phase === "ready" || isListening;
+  const isWarmup = phase === "warmup" && !hasFailed;
+  useWakeLock(isListening);
+
+  // Wer die Augen zu hat, soll merken, dass der Song nicht von selbst startet.
+  const isWaiting = isListening && needsTap;
+  useEffect(() => {
+    if (isWaiting) signal();
+  }, [isWaiting, signal]);
 
   const question = questions[index];
-  const { videoId } = question.video;
-
-  useEffect(() => {
-    if (phase !== "countdown") return;
-
-    const timer = window.setTimeout(() => {
-      dispatch({ type: "listen" });
-      listen(videoId);
-    }, TITLE_COUNTDOWN_SECONDS * 1000);
-
-    return () => window.clearTimeout(timer);
-  }, [phase, listen, videoId]);
 
   const answered = phase === "answered";
   const selected = results[index];
@@ -80,36 +76,34 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
     return option === selected ? "wrong" : null;
   }
 
-  function warmedUp() {
-    stop();
-    dispatch({ type: "warmedUp" });
-  }
-
   function go() {
     unlock();
-    dispatch({ type: "go" });
+    // Ein Player darf erst starten, wenn er zu sehen ist.
+    flushSync(() => dispatch({ type: "go" }));
+    window.scrollTo({ top: 0 });
+    listen(question.video.videoId);
   }
 
   let ground = "bg-ground";
   if (answered) ground = isCorrect ? "bg-lime" : "bg-blush";
 
+  const questionHeading = t.game.question(index + 1, questions.length);
+  const warmupHeading = hasStarted ? questionHeading : t.title.warmup;
   const headings = {
-    warmup: apiFailed ? t.title.apiFailed : t.title.warmup,
-    ready: t.game.question(index + 1, questions.length),
-    countdown: t.title.lookAway,
-    listening: t.title.listening,
+    warmup: hasFailed ? t.title.apiFailed : warmupHeading,
+    ready: questionHeading,
+    listening: needsTap ? t.youtube.tapPlay : t.title.lookAway,
     choosing: t.title.choose,
     answered: "",
     failed: t.title.failed,
     finished: "",
   };
   const hints: Partial<Record<typeof phase, string>> = {
-    warmup: apiFailed ? undefined : t.title.warmupHint,
     ready: t.title.readyHint,
-    failed: neverStarted
-      ? `${t.title.failedHint} ${t.title.tapPlay}`
-      : t.title.failedHint,
+    failed: t.title.failedHint,
   };
+
+  if (isWarmup) hints.warmup = hasStarted ? t.title.readyHint : t.title.warmupHint;
 
   return (
     <div className={`min-h-svh ${ground}`}>
@@ -135,9 +129,7 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
             score={t.game.points(titleScore(state))}
           />
 
-          <section
-            className={`${panelClass} ${showsPlayer && phase !== "warmup" ? "wide:col-span-2" : ""}`}
-          >
+          <section className={`${panelClass} ${isListening ? "wide:col-span-2" : ""}`}>
             <div role="status" className="flex items-center justify-between gap-4">
               {answered ? (
                 <div className="grow">
@@ -149,9 +141,6 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
                 </div>
               ) : (
                 <h1 className={panelHeadingClass}>{headings[phase]}</h1>
-              )}
-              {phase === "countdown" && (
-                <CountdownNumber from={TITLE_COUNTDOWN_SECONDS} />
               )}
             </div>
 
@@ -172,9 +161,9 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
           </section>
 
           <div
-            className={`flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center ${looksAway ? "hidden" : ""}`}
+            className={`flex flex-col gap-3 short:gap-2 tablet:gap-5 wide:justify-center ${isListening ? "hidden" : ""}`}
           >
-            {phase === "warmup" && apiFailed && (
+            {phase === "warmup" && hasFailed && (
               <button
                 type="button"
                 onClick={() => window.location.reload()}
@@ -184,18 +173,18 @@ export default function TitleRound({ firstRound }: { firstRound: Round }) {
               </button>
             )}
 
-            {phase === "warmup" && !apiFailed && (
+            {isWarmup && !hasStarted && (
               <button
                 type="button"
-                disabled={!hasPlayed}
-                onClick={warmedUp}
+                disabled={!isReady}
+                onClick={playSample}
                 className={actionClass}
               >
-                {t.title.warmedUp}
+                {needsTap ? t.youtube.tapPlay : t.title.playSample}
               </button>
             )}
 
-            {phase === "ready" && (
+            {((isWarmup && hasStarted) || phase === "ready") && (
               <button type="button" onClick={go} className={actionClass}>
                 {t.title.go}
               </button>

@@ -285,12 +285,11 @@ test("«Titel raten»: Probelied kommt nicht vor, übersprungene Songs zählen n
 
   const play = (state: TitleGameState, ...actions: TitleGameAction[]) =>
     actions.reduce(titleGameReducer, state);
-  let state = play(createTitleGame(round), { type: "go" });
-  assert.equal(state.phase, "warmup");
+  let state = createTitleGame(round);
+  assert.equal(play(state, { type: "answer", answer: "x" }).phase, "warmup");
 
-  state = play(state, { type: "warmedUp" });
   for (const [index, { correctAnswer }] of round.questions.entries()) {
-    state = play(state, { type: "go" }, { type: "listen" });
+    state = play(state, { type: "go" });
     state =
       index === 0
         ? play(state, { type: "failed" }, { type: "skip" })
@@ -331,8 +330,8 @@ test("«Titel raten»: die Zeit des vorigen Videos beendet den neuen Song nicht"
   assert.deepEqual(
     run([
       [70, false, 200],
-      [70, false, 15000],
-      [70, false, 15300],
+      [70, false, 30000],
+      [70, false, 30300],
     ]),
     ["running", "running", "neverStarted"],
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useReducer } from "react";
+import { flushSync } from "react-dom";
 import GameBar from "@/components/game/GameBar";
 import TapGuard from "@/components/game/TapGuard";
 import { actionClass, gameScreenClass } from "@/components/game/styles";
@@ -101,7 +102,8 @@ function Timeline() {
             {answered ? (
               <button
                 type="button"
-                onClick={() => dispatch({ type: "next" })}
+                // Der nächste Song startet noch im Tipp, sonst sperrt das iPhone den Ton.
+                onClick={() => flushSync(() => dispatch({ type: "next" }))}
                 className={actionClass}
               >
                 {mistakes >= TIMELINE_MISTAKES || queue.length === 1

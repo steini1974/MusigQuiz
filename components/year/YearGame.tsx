@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
 import Verdict from "@/components/game/Verdict";
@@ -116,7 +117,8 @@ function YearRound() {
           <button
             type="button"
             disabled={!answered}
-            onClick={() => dispatch({ type: "next" })}
+            // Der nächste Song startet noch im Tipp, sonst sperrt das iPhone den Ton.
+            onClick={() => flushSync(() => dispatch({ type: "next" }))}
             className={actionClass}
           >
             {!answered

@@ -1,15 +1,10 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import { useYouTubePlayer } from "@/components/youtube/useYouTubePlayer";
 import { TITLE_START_SECONDS } from "@/lib/config";
 import { startListening, trackListening } from "@/lib/listening";
 import type { SongVideo } from "@/types";
-import {
-  LOAD_TIMEOUT_MS,
-  loadYouTubeApi,
-  STATE_PLAYING,
-  type YouTubeApiPlayer,
-} from "@/lib/youtubeApi";
 
 type SongHandlers = {
   onHeard: () => void;
@@ -17,107 +12,53 @@ type SongHandlers = {
 };
 
 /**
- * Steuert den Player über die Schnittstelle von YouTube. Die gehörte Zeit folgt
- * dem Video selbst, darum zählen Laden und Werbung nicht mit.
+ * Spielt ein Probelied und danach die Ausschnitte. Die gehörte Zeit folgt dem
+ * Video selbst, darum zählen Laden und Werbung nicht mit.
  */
-export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
-  const containerRef = useRef<HTMLDivElement | null>(null);
-  const playerRef = useRef<YouTubeApiPlayer | null>(null);
+export function useSongPlayer(samples: SongVideo[], { onHeard, onFailed }: SongHandlers) {
   const isListeningRef = useRef(false);
-  /** Nur beim Probelied und beim Hören darf etwas laufen. */
-  const mayPlayRef = useRef(true);
   /** Der geladene Song ist seit dem Laden angelaufen. */
   const hasStartedRef = useRef(false);
-  const handlersRef = useRef(handlers);
-  /** Das Probelied ist mindestens einmal gelaufen. */
-  const [hasPlayed, setHasPlayed] = useState(false);
-  const [apiFailed, setApiFailed] = useState(false);
+  const sampleRef = useRef(0);
   const [isListening, setIsListening] = useState(false);
-  const [neverStarted, setNeverStarted] = useState(false);
-  // Der Player entsteht einmal. Eine neue Runde lädt nur andere Videos hinein.
-  const [sampleIds] = useState(() => samples.map(({ videoId }) => videoId));
+  const [samplesFailed, setSamplesFailed] = useState(false);
 
-  useEffect(() => {
-    handlersRef.current = handlers;
-  }, [handlers]);
+  // Erst nach dem Player bekannt, die Antworten auf seine Meldungen brauchen beide.
+  const stopRef = useRef<() => void>(() => {});
+  const cueRef = useRef<(videoId: string) => void>(() => {});
+
+  const { containerRef, status, hasStarted, needsTap, controls } = useYouTubePlayer(
+    samples[0].videoId,
+    {
+      onPlaying: () => {
+        hasStartedRef.current = true;
+      },
+      onError: () => {
+        if (isListeningRef.current) {
+          stopRef.current();
+          onFailed();
+          return;
+        }
+
+        // Ein gesperrtes Probelied darf das Spiel nicht aufhalten.
+        sampleRef.current++;
+        const next = samples[sampleRef.current];
+        if (next) cueRef.current(next.videoId);
+        else setSamplesFailed(true);
+      },
+    },
+  );
 
   const stop = useCallback(() => {
     isListeningRef.current = false;
-    mayPlayRef.current = false;
     setIsListening(false);
-    playerRef.current?.pauseVideo();
-  }, []);
-
-  const fail = useCallback(() => {
-    if (!isListeningRef.current) return;
-
-    stop();
-    handlersRef.current.onFailed();
-  }, [stop]);
+    controls.pause();
+  }, [controls]);
 
   useEffect(() => {
-    let cancelled = false;
-    const container = containerRef.current;
-    let sample = 0;
-    let readyTimeout: number | undefined;
-
-    loadYouTubeApi()
-      .then((api) => {
-        if (cancelled || !container) return;
-
-        // YouTube ersetzt dieses Element. React darf es darum nicht kennen.
-        const target = document.createElement("div");
-        container.append(target);
-
-        // Ohne Netz meldet sich der Player nie, auch nicht mit einem Fehler.
-        readyTimeout = window.setTimeout(() => setApiFailed(true), LOAD_TIMEOUT_MS);
-
-        const player = new api.Player(target, {
-          host: "https://www.youtube-nocookie.com",
-          width: "100%",
-          height: "100%",
-          videoId: sampleIds[0],
-          playerVars: { playsinline: 1, rel: 0, origin: window.location.origin },
-          events: {
-            onReady: () => {
-              if (cancelled) return;
-
-              window.clearTimeout(readyTimeout);
-              playerRef.current = player;
-              setApiFailed(false);
-            },
-            onStateChange: ({ data }) => {
-              if (data !== STATE_PLAYING) return;
-
-              // Ein Song kann nach dem Stoppen noch verspätet starten.
-              if (!mayPlayRef.current) return player.pauseVideo();
-
-              hasStartedRef.current = true;
-              setHasPlayed(true);
-            },
-            onError: () => {
-              if (isListeningRef.current) return fail();
-
-              // Ein gesperrtes Probelied darf das Spiel nicht aufhalten.
-              sample++;
-              if (sample < sampleIds.length) player.cueVideoById(sampleIds[sample]);
-              else setApiFailed(true);
-            },
-          },
-        });
-      })
-      .catch(() => {
-        if (!cancelled) setApiFailed(true);
-      });
-
-    return () => {
-      cancelled = true;
-      window.clearTimeout(readyTimeout);
-      playerRef.current?.destroy();
-      playerRef.current = null;
-      container?.replaceChildren();
-    };
-  }, [sampleIds, fail]);
+    stopRef.current = stop;
+    cueRef.current = controls.cue;
+  }, [stop, controls]);
 
   useEffect(() => {
     if (!isListening) return;
@@ -125,39 +66,41 @@ export function useSongPlayer(samples: SongVideo[], handlers: SongHandlers) {
     let listening = startListening(performance.now());
 
     const timer = window.setInterval(() => {
-      const time = playerRef.current?.getCurrentTime() ?? 0;
-
       const step = trackListening(
         listening,
-        time,
+        controls.currentTime(),
         hasStartedRef.current,
         performance.now(),
       );
       listening = step.listening;
+      if (step.result === "running") return;
 
-      if (step.result === "heard") {
-        stop();
-        handlersRef.current.onHeard();
-      } else if (step.result !== "running") {
-        setNeverStarted(step.result === "neverStarted");
-        fail();
-      }
+      stop();
+      if (step.result === "heard") onHeard();
+      else onFailed();
     }, 200);
 
     return () => window.clearInterval(timer);
-  }, [isListening, stop, fail]);
+  }, [isListening, stop, controls, onHeard, onFailed]);
 
-  const listen = useCallback((videoId: string) => {
-    const player = playerRef.current;
-    if (!player) return handlersRef.current.onFailed();
+  /** Direkt im Tipp aufrufen, siehe `useYouTubePlayer`. */
+  const listen = useCallback(
+    (videoId: string) => {
+      isListeningRef.current = true;
+      hasStartedRef.current = false;
+      setIsListening(true);
+      controls.load(videoId, TITLE_START_SECONDS);
+    },
+    [controls],
+  );
 
-    isListeningRef.current = true;
-    mayPlayRef.current = true;
-    hasStartedRef.current = false;
-    setNeverStarted(false);
-    setIsListening(true);
-    player.loadVideoById({ videoId, startSeconds: TITLE_START_SECONDS });
-  }, []);
-
-  return { containerRef, hasPlayed, apiFailed, neverStarted, listen, stop };
+  return {
+    containerRef,
+    isReady: status === "ready",
+    hasFailed: status === "failed" || samplesFailed,
+    hasStarted,
+    needsTap,
+    playSample: controls.play,
+    listen,
+  };
 }

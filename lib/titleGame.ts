@@ -19,14 +19,13 @@ export interface TitleRound {
 }
 
 /**
- * warmup: Probelied · ready: wartet auf «Los» · countdown: Handy umdrehen
- * listening: Song lädt und läuft · choosing: Antworten stehen zur Wahl
+ * warmup: Probelied · ready: wartet auf «Los» · listening: Song lädt und läuft
+ * choosing: Antworten stehen zur Wahl
  * answered: aufgelöst · failed: Song startet nicht · finished: Ende
  */
 export type TitlePhase =
   | "warmup"
   | "ready"
-  | "countdown"
   | "listening"
   | "choosing"
   | "answered"
@@ -41,9 +40,7 @@ export interface TitleGameState extends TitleRound {
 }
 
 export type TitleGameAction =
-  | { type: "warmedUp" }
   | { type: "go" }
-  | { type: "listen" }
   | { type: "heard" }
   | { type: "failed" }
   | { type: "answer"; answer: string }
@@ -95,16 +92,10 @@ export function titleGameReducer(
   const { phase, results } = state;
 
   switch (action.type) {
-    case "warmedUp":
-      return phase === "warmup" ? { ...state, phase: "ready" } : state;
-
     case "go":
-      return phase === "ready" || phase === "failed"
-        ? { ...state, phase: "countdown" }
+      return phase === "warmup" || phase === "ready" || phase === "failed"
+        ? { ...state, phase: "listening" }
         : state;
-
-    case "listen":
-      return phase === "countdown" ? { ...state, phase: "listening" } : state;
 
     case "heard":
       return phase === "listening" ? { ...state, phase: "choosing" } : state;
