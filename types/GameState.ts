@@ -1,4 +1,18 @@
-import { GameState } from "@/types";
+export type GameStatus = "idle" | "playing" | "answered" | "finished";
+
+export interface GameState {
+  score: number;
+
+  round: number;
+
+  currentQuestion: number;
+
+  selectedAnswer: string | null;
+
+  message: string;
+
+  status: GameStatus;
+}
 
 export function createNewGameState(): GameState {
   return {
