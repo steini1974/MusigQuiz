@@ -15,11 +15,16 @@ export interface OwnSong {
   included: boolean;
 }
 
-/** Ein Eintrag aus data/hits-80er.json. */
+/** Ein Eintrag aus data/hits-80er.json oder data/jahr-raten.json. */
 export interface Hit {
   title: string;
 
   artist: string;
 
   year: number;
+}
+
+/** Ein Eintrag aus data/emoji-80er.json. */
+export interface EmojiPuzzle extends Hit {
+  emoji: string;
 }

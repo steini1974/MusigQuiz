@@ -1,17 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { useMemo, useReducer } from "react";
 import { createGame, gameReducer } from "@/lib/game";
 import { t } from "@/lib/i18n";
-import type { Question } from "@/types";
+import type { Media, Question } from "@/types";
 import AnswerButton from "./AnswerButton";
 import Countdown from "./Countdown";
+import GameBar from "./GameBar";
 import Result from "./Result";
+import { actionClass, gameScreenClass } from "./styles";
+import { useSilentClock } from "./useSilentClock";
 import { useSnippet } from "./useSnippet";
-
-const actionClass =
-  "min-h-16 w-full short:min-h-12 bg-ink px-4 font-display text-[1.35rem] font-black text-paper disabled:text-blush tablet:min-h-22 tablet:text-3xl wide:short:text-xl";
 
 export default function Game({
   genre,
@@ -36,8 +35,23 @@ export default function Game({
     }),
     [],
   );
-  const { audioRef, remaining, isPlaying, isInterrupted, play, resume, stop } =
-    useSnippet(question.media, handlers);
+  const { media } = question;
+  const isSilent = media.type === "emoji";
+  const clock = useSilentClock(media.durationSeconds, handlers);
+  const { audioRef, isPlaying, isInterrupted, resume, ...snippet } = useSnippet(
+    media.type === "audio" ? media : null,
+    handlers,
+  );
+  const remaining = isSilent ? clock.remaining : snippet.remaining;
+
+  function play(source: Media = media) {
+    if (source.type === "audio") snippet.play(source);
+    else clock.start();
+  }
+
+  function stop() {
+    return isSilent ? clock.stop() : snippet.stop();
+  }
 
   function start() {
     dispatch({ type: "load" });
@@ -91,23 +105,21 @@ export default function Game({
           onRestart={restart}
         />
       ) : (
-        <main className="screen gap-3 short:gap-2 short:py-2 tablet:gap-5 wide:grid wide:grid-cols-2 wide:grid-rows-[auto_1fr]">
-          <div className="flex min-h-11 shrink-0 items-center justify-between font-bold tablet:text-xl wide:col-span-2">
-            <Link href="/" className="flex min-h-11 items-center">
-              {t.game.quit}
-            </Link>
-            <span>{t.game.question(state.index + 1, state.questions.length)}</span>
-            <span>{t.game.points(state.score)}</span>
-          </div>
+        <main className={gameScreenClass}>
+          <GameBar
+            progress={t.game.question(state.index + 1, state.questions.length)}
+            score={t.game.points(state.score)}
+          />
 
           <Countdown
             phase={phase}
             remaining={
               phase === "ready" || phase === "loading"
-                ? question.media.durationSeconds
+                ? media.durationSeconds
                 : remaining
             }
-            duration={question.media.durationSeconds}
+            duration={media.durationSeconds}
+            emoji={media.type === "emoji" ? media.emoji : null}
             isCorrect={isCorrect}
             points={state.points}
             correctAnswer={question.correctAnswer}
@@ -131,6 +143,10 @@ export default function Game({
             {answered ? (
               <button type="button" onClick={next} className={actionClass}>
                 {isLast ? t.game.result : t.game.next}
+              </button>
+            ) : isSilent && canAnswer ? (
+              <button type="button" disabled className={actionClass}>
+                {t.game.choose}
               </button>
             ) : isPlaying && isInterrupted ? (
               <button type="button" onClick={resume} className={actionClass}>
@@ -158,7 +174,9 @@ export default function Game({
                     ? t.game.playing
                     : mediaFailed
                       ? t.game.retry
-                      : t.game.start}
+                      : isSilent
+                        ? t.game.startSilent
+                        : t.game.start}
               </button>
             )}
 

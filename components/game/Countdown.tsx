@@ -1,5 +1,7 @@
 import type { GamePhase } from "@/lib/game";
 import { t } from "@/lib/i18n";
+import EmojiRow from "./EmojiRow";
+import { panelClass, panelHeadingClass } from "./styles";
 
 type CountdownProps = {
   phase: GamePhase;
@@ -10,6 +12,8 @@ type CountdownProps = {
   correctAnswer: string;
   detail: string;
   mediaFailed: boolean;
+  /** Rätsel ohne Ton. Es erscheint erst mit dem Start der Zeit. */
+  emoji: string | null;
 };
 
 /** Breite und Einzug der fünf Tonspuren in Prozent. */
@@ -30,11 +34,14 @@ export default function Countdown({
   correctAnswer,
   detail,
   mediaFailed,
+  emoji,
 }: CountdownProps) {
   const answered = phase === "answered";
   const share = remaining / duration;
 
-  let label = t.game.prompt;
+  const showsEmoji = emoji !== null && (phase === "playing" || phase === "timeUp");
+
+  let label = emoji === null ? t.game.prompt : t.game.promptSilent;
   if (mediaFailed) label = t.game.failed;
   else if (answered) label = isCorrect ? t.game.correct : t.game.wrong;
   else if (phase === "timeUp") label = t.game.timeUp;
@@ -45,9 +52,9 @@ export default function Countdown({
   }
 
   return (
-    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-36 short:gap-1.5 short:p-3 tablet:min-h-72 tablet:p-8 wide:min-h-0 text-paper">
+    <section className={panelClass}>
       <div role="status">
-        <h1 className="font-display text-2xl short:text-xl tablet:text-4xl leading-tight font-extrabold text-blush [font-stretch:75%]">
+        <h1 className={panelHeadingClass}>
           {label}
         </h1>
       </div>
@@ -67,6 +74,8 @@ export default function Countdown({
             {[isCorrect && correctAnswer, detail].filter(Boolean).join(", ")}
           </p>
         </div>
+      ) : showsEmoji ? (
+        <EmojiRow emoji={emoji} />
       ) : (
         <p
           role="timer"

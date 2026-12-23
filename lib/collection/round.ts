@@ -6,7 +6,7 @@ import {
   SNIPPET_SECONDS,
 } from "../config.ts";
 import { shuffle } from "../shuffle.ts";
-import { normalize } from "./match.ts";
+import { addWrongAnswers, songLabel, type SongName } from "../wrongAnswers.ts";
 
 /** Spielbar sind zugelassene Songs mit vollständigen Angaben. */
 export function isPlayable(song: OwnSong): boolean {
@@ -15,10 +15,6 @@ export function isPlayable(song: OwnSong): boolean {
 
 export function pickSongs(songs: readonly OwnSong[], random = Math.random): OwnSong[] {
   return shuffle(songs.filter(isPlayable), random).slice(0, QUESTIONS_PER_ROUND);
-}
-
-function label(song: { title: string; artist: string }): string {
-  return `${song.title}, ${song.artist}`;
 }
 
 /** Ausschnitt aus der Mitte des Songs. Kurze Dateien beginnen entsprechend früher. */
@@ -47,26 +43,9 @@ export function buildOwnRound(
   const own = songs.filter(isPlayable);
 
   return picked.map((song) => {
-    const used = new Set([normalize(song.title)]);
-    const wrongAnswers: string[] = [];
-
-    function take(
-      candidates: readonly { title: string; artist: string }[],
-      limit: number,
-    ) {
-      for (const candidate of shuffle(candidates, random)) {
-        if (wrongAnswers.length >= limit) return;
-
-        const key = normalize(candidate.title);
-        if (used.has(key)) continue;
-
-        used.add(key);
-        wrongAnswers.push(label(candidate));
-      }
-    }
-
-    take(own, ANSWERS_PER_QUESTION - 2);
-    take(hits, ANSWERS_PER_QUESTION - 1);
+    const answers: SongName[] = [song];
+    addWrongAnswers(answers, own, ANSWERS_PER_QUESTION - 1, random);
+    addWrongAnswers(answers, hits, ANSWERS_PER_QUESTION, random);
 
     return {
       id: song.id,
@@ -75,8 +54,8 @@ export function buildOwnRound(
         url: urls.get(song.id) ?? "",
         ...snippetOf(song.durationSeconds),
       },
-      answers: shuffle([label(song), ...wrongAnswers], random),
-      correctAnswer: label(song),
+      answers: shuffle(answers.map(songLabel), random),
+      correctAnswer: songLabel(song),
       detail: song.year ? String(song.year) : "",
     };
   });

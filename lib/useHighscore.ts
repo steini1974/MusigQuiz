@@ -3,30 +3,18 @@
 import { useMemo, useSyncExternalStore } from "react";
 import type { HighscoreEntry } from "@/types";
 import { addEntry, parseEntries } from "./highscore";
+import { readStorage, writeStorage } from "./storage";
 
 const ENTRIES_KEY = "beatrush.highscore";
 const NAME_KEY = "beatrush.name";
 
 const listeners = new Set<() => void>();
 
-// Im privaten Modus kann der Speicher gesperrt sein. Dann läuft das Spiel ohne Highscore.
-function read(key: string): string | null {
-  try {
-    return window.localStorage.getItem(key);
-  } catch {
-    return null;
-  }
-}
-
 function write(key: string, value: string): boolean {
-  try {
-    window.localStorage.setItem(key, value);
-  } catch {
-    return false;
-  }
+  const saved = writeStorage(key, value);
+  if (saved) listeners.forEach((listener) => listener());
 
-  listeners.forEach((listener) => listener());
-  return true;
+  return saved;
 }
 
 function subscribe(listener: () => void) {
@@ -43,7 +31,7 @@ function subscribe(listener: () => void) {
 export function useHighscore(): HighscoreEntry[] | null {
   const raw = useSyncExternalStore(
     subscribe,
-    () => read(ENTRIES_KEY) ?? "[]",
+    () => readStorage(ENTRIES_KEY) ?? "[]",
     () => null
   );
 
@@ -52,7 +40,7 @@ export function useHighscore(): HighscoreEntry[] | null {
 
 /** Meldet, ob der Browser das Speichern zugelassen hat. */
 export function saveHighscore(entry: HighscoreEntry): boolean {
-  const entries = addEntry(parseEntries(read(ENTRIES_KEY)), entry);
+  const entries = addEntry(parseEntries(readStorage(ENTRIES_KEY)), entry);
   const saved = write(ENTRIES_KEY, JSON.stringify(entries));
   write(NAME_KEY, entry.name);
 
@@ -60,5 +48,5 @@ export function saveHighscore(entry: HighscoreEntry): boolean {
 }
 
 export function readLastName(): string {
-  return read(NAME_KEY) ?? "";
+  return readStorage(NAME_KEY) ?? "";
 }

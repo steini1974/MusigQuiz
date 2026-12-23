@@ -1,11 +1,18 @@
 const de = {
   home: {
     subtitle: "Erkenne Songs schneller als alle anderen.",
+    eighties: "80er-Hits",
+    year: "Jahr raten",
+    yearHint: "Mit echten Hits",
+    emoji: "Emoji-80er",
+    emojiHint: "Rätsel ohne Ton",
+    dj: "DJ-Modus",
+    djHint: "Für 2 bis 8 Personen",
     ownSongs: "Meine 80er",
-    ownSongsHint: "Spiel mit deinen eigenen Songs",
+    ownSongsHint: "Mit eigenen Songs",
     ownSongsReady: (count: number) =>
       count === 1 ? "1 Song bereit" : `${count} Songs bereit`,
-    genre: "Genre",
+    genre: "Melodien",
     play: "Spielen",
     highscore: "Highscore",
     noHighscore: "Noch leer. Spiel die erste Runde!",
@@ -20,6 +27,8 @@ const de = {
     weihnachten: "Weihnachten",
     synthpop: "Synthpop-Remix",
     "meine-80er": "Meine 80er",
+    "jahr-raten": "Jahr raten",
+    "emoji-80er": "Emoji-80er",
   } as Record<string, string>,
 
   game: {
@@ -27,7 +36,10 @@ const de = {
     question: (current: number, total: number) => `Frage ${current} von ${total}`,
     points: (points: number) => `${points} Punkte`,
     prompt: "Was hörst du?",
+    promptSilent: "Welcher Hit ist das?",
     start: "Ausschnitt starten",
+    startSilent: "Rätsel starten",
+    choose: "Wähle eine Antwort",
     loading: "Lädt …",
     playing: "Läuft …",
     resume: "Weiter hören",
@@ -54,7 +66,68 @@ const de = {
     saved: "Gespeichert.",
     notSaved: "Dieser Browser lässt das Speichern nicht zu.",
     again: "Nochmals spielen",
-    home: "Genre wechseln",
+    home: "Zur Startseite",
+  },
+
+  youtube: "Auf YouTube anhören",
+
+  year: {
+    title: "Jahr raten",
+    prompt: "Wann war das Nummer 1 in der Schweiz?",
+    answer: (year: number) => `Nummer 1 in der Schweiz: ${year}`,
+    choose: "Tippe auf ein Jahr",
+    exact: "Genau richtig!",
+    off: (years: number) =>
+      years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`,
+  },
+
+  dj: {
+    title: "DJ-Modus",
+    intro:
+      "Eine Person ist DJ und spielt den Song, die anderen raten. Nach jedem Song wechselt der DJ.",
+    private: "Für den privaten Kreis gedacht.",
+    name: "Name",
+    add: "Hinzufügen",
+    remove: (name: string) => `${name} entfernen`,
+    nameTaken: "Diesen Namen gibt es schon.",
+    needPlayers: "Es braucht mindestens 2 Personen.",
+    plan: (songs: number, times: number) =>
+      `${songs} Songs, alle sind ${times === 1 ? "einmal" : `${times}-mal`} DJ.`,
+    start: "Los gehts",
+    song: (current: number, total: number) => `Song ${current} von ${total}`,
+    handover: (name: string) => `Gib das Gerät an ${name}`,
+    handoverHint: (name: string) => `Nur ${name} darf den nächsten Song sehen.`,
+    takeDevice: (name: string) => `Ich bin ${name}`,
+    secret: (name: string) => `Nur für ${name}`,
+    help: "Spiel den Song kostenlos über YouTube, ab CD oder summ ihn.",
+    copy: "Titel kopieren",
+    copied: "Kopiert",
+    copyFailed: "Geht hier nicht",
+    otherSong: "Anderer Song",
+    musicPlays: "Musik läuft",
+    alreadyHeard: "Schon gehört und geraten",
+    alreadyHeardHint:
+      "YouTube stoppt oft, wenn du zu BeatRush zurückkommst. Lass die anderen dann schon vorher raten.",
+    guess: "Welcher Song ist das?",
+    guessHint: "Titel, Interpret und Jahr laut sagen.",
+    timeUp: "Zeit um!",
+    reveal: "Auflösen",
+    who: (name: string) => `${name}, wer wusste es?`,
+    categories: {
+      title: "Titel, 2 Punkte",
+      artist: "Interpret, 1 Punkt",
+      year: "Jahr, 1 Punkt",
+    },
+    yearHint: "Ein Jahr daneben zählt auch.",
+    next: "Nächster Song",
+    ranking: "Zur Rangliste",
+    result: "Rangliste",
+    points: (points: number) => (points === 1 ? "1 Punkt" : `${points} Punkte`),
+    again: "Nochmals spielen",
+    changePlayers: "Namen ändern",
+    abort: "Spiel abbrechen",
+    confirmAbort: "Wirklich abbrechen? Der Punktestand geht verloren.",
+    keepPlaying: "Weiterspielen",
   },
 
   own: {
@@ -103,7 +176,11 @@ const de = {
       "Alle mitgelieferten Melodien sind gemeinfrei. Eigene Einspielungen für BeatRush. Klänge: FluidR3 GM von Frank Wen, MIT-Lizenz.",
     composerDied: (year: string) => `Komponist † ${year}, Werk gemeinfrei`,
     privacy:
-      "Deine eigenen Songs und dein Highscore bleiben auf diesem Gerät. BeatRush überträgt nichts davon und verfolgt dich nicht.",
+      "Deine eigenen Songs, die Namen und alle Punkte bleiben auf diesem Gerät. BeatRush überträgt nichts davon und verfolgt dich nicht.",
+    youtube:
+      "«Auf YouTube anhören» öffnet YouTube mit einer Suche nach dem Song. Dort gelten die Bedingungen und der Datenschutz von YouTube.",
+    yearSource: "Quelle der Jahre bei «Jahr raten»:",
+    yearSourceName: "Wikipedia, Nummer-1-Hits der 1980er in der Schweiz",
   },
 };
 

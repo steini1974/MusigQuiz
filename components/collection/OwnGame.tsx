@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import Game from "@/components/game/Game";
-import hits from "@/data/hits-80er.json";
+import { hits } from "@/data";
 import { readFile } from "@/lib/collection/database";
 import { buildOwnRound, pickSongs } from "@/lib/collection/round";
 import { loadCollection } from "@/lib/collection/useCollection";

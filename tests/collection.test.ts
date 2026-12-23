@@ -97,8 +97,12 @@ test("eine Runde geht ab einem Song und verrät die Lösung nicht", () => {
 
   assert.equal(new Set(question.answers).size, 4);
   assert.ok(question.answers.includes("Eins, Band"));
-  assert.equal(question.media.url, "blob:1");
-  assert.equal(question.media.startSeconds, 60);
+  assert.deepEqual(question.media, {
+    type: "audio",
+    url: "blob:1",
+    startSeconds: 60,
+    durationSeconds: 10,
+  });
 });
 
 test("nur zugelassene Songs mit vollen Angaben spielen mit, höchstens zehn", () => {
