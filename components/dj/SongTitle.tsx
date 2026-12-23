@@ -1,3 +1,4 @@
+import { compactTitleClass } from "@/components/game/styles";
 import type { Hit } from "@/types";
 
 export default function SongTitle({
@@ -9,7 +10,7 @@ export default function SongTitle({
   isCompact?: boolean;
 }) {
   return (
-    <div>
+    <div className={isCompact ? compactTitleClass : ""}>
       <p
         className={`font-display leading-none font-black [font-stretch:62%] hyphens-auto break-words ${
           isCompact
@@ -21,7 +22,9 @@ export default function SongTitle({
       </p>
       <p
         className={`leading-tight font-semibold ${
-          isCompact ? "mt-1 tablet:text-2xl" : "mt-2 text-lg tablet:text-3xl"
+          isCompact
+            ? "mt-1 tablet:text-2xl wide:short:mt-0"
+            : "mt-2 text-lg tablet:text-3xl"
         }`}
       >
         {song.artist}, {song.year}

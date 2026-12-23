@@ -5,6 +5,7 @@ import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
 import {
   actionClass,
+  compactTitleClass,
   gameScreenClass,
   panelClass,
   panelHeadingClass,
@@ -125,7 +126,10 @@ function YearRound() {
 
         <section className={panelClass}>
           {/* Neben dem Player ist wenig Platz: Dort ersetzt die Auflösung die Frage. */}
-          <div role="status" className={showsPlayer ? "min-h-15 tablet:min-h-24" : ""}>
+          <div
+            role="status"
+            className={showsPlayer ? "min-h-15 tablet:min-h-24 wide:short:min-h-12" : ""}
+          >
             {showsPlayer && answered ? (
               verdict
             ) : (
@@ -133,7 +137,7 @@ function YearRound() {
             )}
           </div>
 
-          <div>
+          <div className={showsPlayer ? compactTitleClass : ""}>
             <p
               className={`font-display leading-none font-black [font-stretch:62%] hyphens-auto break-words ${
                 showsPlayer
@@ -145,7 +149,9 @@ function YearRound() {
             </p>
             <p
               className={`leading-tight font-semibold ${
-                showsPlayer ? "mt-1 tablet:text-2xl" : "mt-2 text-lg tablet:text-3xl"
+                showsPlayer
+                  ? "mt-1 tablet:text-2xl wide:short:mt-0"
+                  : "mt-2 text-lg tablet:text-3xl"
               }`}
             >
               {song.artist}

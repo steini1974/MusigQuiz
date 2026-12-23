@@ -71,6 +71,7 @@ const de = {
 
   youtube: {
     open: "Auf YouTube öffnen",
+    fallback: "Läuft das Video nicht? Öffne es auf YouTube.",
     search: "Auf YouTube anhören",
     consent:
       "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
@@ -110,6 +111,7 @@ const de = {
     takeDevice: (name: string) => `Ich bin ${name}`,
     secret: (name: string) => `Nur für ${name}`,
     helpPlayer: "Starte den Song. Nur du darfst den Bildschirm sehen.",
+    helpPlaying: "Nur du darfst den Bildschirm sehen.",
     help: "Spiel den Song kostenlos über YouTube, ab CD oder summ ihn.",
     copy: "Titel kopieren",
     copied: "Kopiert",

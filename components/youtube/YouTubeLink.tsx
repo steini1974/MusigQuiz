@@ -1,4 +1,7 @@
+"use client";
+
 import { t } from "@/lib/i18n";
+import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
 import { youtubeSearchUrl, youtubeWatchUrl } from "@/lib/youtube";
 import type { Hit } from "@/types";
 
@@ -12,6 +15,12 @@ export default function YouTubeLink({
   videoId?: string;
   className: string;
 }) {
+  const consent = useYouTubeConsent();
+
+  let label = t.youtube.search;
+  // BeatRush erfährt nicht, ob ein Video gesperrt ist. Darum steht der Hinweis immer da.
+  if (videoId) label = consent === "granted" ? t.youtube.fallback : t.youtube.open;
+
   return (
     <a
       href={videoId ? youtubeWatchUrl(videoId) : youtubeSearchUrl(song)}
@@ -19,7 +28,7 @@ export default function YouTubeLink({
       rel="noopener"
       className={className}
     >
-      {videoId ? t.youtube.open : t.youtube.search}
+      {label}
     </a>
   );
 }

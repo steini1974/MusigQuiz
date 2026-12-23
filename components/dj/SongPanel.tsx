@@ -23,6 +23,9 @@ export default function SongPanel({
   /** `null`, solange die Zeit noch nicht läuft. */
   guessUntil: number | null;
 }) {
+  let help = t.dj.help;
+  if (showsPlayer) help = guessUntil === null ? t.dj.helpPlayer : t.dj.helpPlaying;
+
   return (
     <>
       <div className="flex items-center justify-between gap-4">
@@ -38,7 +41,7 @@ export default function SongPanel({
           showsPlayer ? "leading-tight tablet:text-xl" : "font-semibold tablet:text-2xl"
         }
       >
-        {showsPlayer ? t.dj.helpPlayer : t.dj.help}
+        {help}
       </p>
     </>
   );

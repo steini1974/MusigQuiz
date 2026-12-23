@@ -72,6 +72,7 @@ const en: Messages = {
 
   youtube: {
     open: "Open on YouTube",
+    fallback: "Video not playing? Open it on YouTube.",
     search: "Listen on YouTube",
     consent:
       "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. By using the player, you accept the YouTube Terms of Service.",
@@ -110,6 +111,7 @@ const en: Messages = {
     takeDevice: (name) => `I'm ${name}`,
     secret: (name) => `For ${name} only`,
     helpPlayer: "Start the song. Only you may see the screen.",
+    helpPlaying: "Only you may see the screen.",
     help: "Play the song for free on YouTube, from a CD, or hum it.",
     copy: "Copy title",
     copied: "Copied",
