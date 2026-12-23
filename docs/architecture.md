@@ -121,8 +121,9 @@ Media stammt später aus unterschiedlichen Quellen.
 Beispiele:
 
 - Local: eigene Einspielungen gemeinfreier Melodien
+- Eigene Songs: Dateien, die auf dem Gerät bleiben
 
-Warum keine anderen Quellen in Frage kommen, steht in [musik-und-rechte.md](musik-und-rechte.md).
+Warum keine anderen Quellen in Frage kommen, steht in [musik-und-rechte.md](musik-und-rechte.md) und [80er-entscheid.md](80er-entscheid.md).
 
 Die Quiz-Engine kennt niemals den Provider.
 

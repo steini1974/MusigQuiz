@@ -1,4 +1,4 @@
-import Game from "@/components/game/Game";
+import CatalogGame from "@/components/game/CatalogGame";
 import { songs } from "@/data";
 import { buildRound, resolveGenre } from "@/lib/round";
 
@@ -7,5 +7,5 @@ export default async function GamePage({ searchParams }: PageProps<"/game">) {
   const genre = resolveGenre(songs, typeof requested === "string" ? requested : undefined);
 
   // Die Runde entsteht auf dem Server, damit Server und Browser dasselbe anzeigen.
-  return <Game genre={genre} firstRound={buildRound(songs, genre)} />;
+  return <CatalogGame genre={genre} firstRound={buildRound(songs, genre)} />;
 }

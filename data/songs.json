@@ -439,5 +439,149 @@
     "file": "/audio/t49.mp3",
     "durationSeconds": 10.3,
     "rights": "überliefert, 19. Jh. oder älter"
+  },
+  {
+    "id": "r01",
+    "title": "Ode an die Freude (9. Sinfonie)",
+    "composer": "Ludwig van Beethoven",
+    "genre": "synthpop",
+    "file": "/audio/r01.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1827"
+  },
+  {
+    "id": "r02",
+    "title": "Türkischer Marsch",
+    "composer": "Wolfgang Amadeus Mozart",
+    "genre": "synthpop",
+    "file": "/audio/r02.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1791"
+  },
+  {
+    "id": "r03",
+    "title": "Kanon in D-Dur",
+    "composer": "Johann Pachelbel",
+    "genre": "synthpop",
+    "file": "/audio/r03.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1706"
+  },
+  {
+    "id": "r04",
+    "title": "Der Frühling (Die vier Jahreszeiten)",
+    "composer": "Antonio Vivaldi",
+    "genre": "synthpop",
+    "file": "/audio/r04.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1741"
+  },
+  {
+    "id": "r05",
+    "title": "The Entertainer",
+    "composer": "Scott Joplin",
+    "genre": "synthpop",
+    "file": "/audio/r05.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1917"
+  },
+  {
+    "id": "r06",
+    "title": "Auf in den Kampf, Torero (Carmen)",
+    "composer": "Georges Bizet",
+    "genre": "synthpop",
+    "file": "/audio/r06.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1875"
+  },
+  {
+    "id": "r07",
+    "title": "Schwanensee (Hauptthema)",
+    "composer": "Pjotr Iljitsch Tschaikowski",
+    "genre": "synthpop",
+    "file": "/audio/r07.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1893"
+  },
+  {
+    "id": "r08",
+    "title": "Can-Can (Orpheus in der Unterwelt)",
+    "composer": "Jacques Offenbach",
+    "genre": "synthpop",
+    "file": "/audio/r08.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1880"
+  },
+  {
+    "id": "r09",
+    "title": "In der Halle des Bergkönigs (Peer Gynt)",
+    "composer": "Edvard Grieg",
+    "genre": "synthpop",
+    "file": "/audio/r09.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1907"
+  },
+  {
+    "id": "r10",
+    "title": "Largo aus der Sinfonie «Aus der Neuen Welt»",
+    "composer": "Antonín Dvořák",
+    "genre": "synthpop",
+    "file": "/audio/r10.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1904"
+  },
+  {
+    "id": "r11",
+    "title": "Auld Lang Syne (Nehmt Abschied, Brüder)",
+    "composer": "Schottisches Volkslied",
+    "genre": "synthpop",
+    "file": "/audio/r11.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "r12",
+    "title": "Oh! Susanna",
+    "composer": "Stephen Foster",
+    "genre": "synthpop",
+    "file": "/audio/r12.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1864"
+  },
+  {
+    "id": "r13",
+    "title": "O du fröhliche",
+    "composer": "Sizilianische Volksweise",
+    "genre": "synthpop",
+    "file": "/audio/r13.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "r14",
+    "title": "Jingle Bells",
+    "composer": "James Lord Pierpont",
+    "genre": "synthpop",
+    "file": "/audio/r14.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1893"
+  },
+  {
+    "id": "r15",
+    "title": "Morgen kommt der Weihnachtsmann",
+    "composer": "Volkslied, französische Melodie",
+    "genre": "synthpop",
+    "file": "/audio/r15.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "r16",
+    "title": "Joy to the World (Freue dich, Welt)",
+    "composer": "Lowell Mason, nach G. F. Händel",
+    "genre": "synthpop",
+    "file": "/audio/r16.mp3",
+    "durationSeconds": 14,
+    "rights": "Mason † 1872, Händel † 1759"
   }
 ]

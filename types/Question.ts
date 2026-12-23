@@ -9,6 +9,6 @@ export interface Question {
 
   correctAnswer: string;
 
-  /** Wird erst nach der Antwort gezeigt. */
-  composer: string;
+  /** Komponist oder Jahr, wird erst nach der Antwort gezeigt. */
+  detail: string;
 }

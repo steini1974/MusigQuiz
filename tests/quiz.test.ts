@@ -148,11 +148,24 @@ test("der Katalog ist vollständig und verrät keine Lösung", () => {
   const catalog: Song[] = JSON.parse(readFileSync("data/songs.json", "utf8"));
 
   assert.equal(new Set(catalog.map((song) => song.id)).size, catalog.length);
-  assert.equal(new Set(catalog.map((song) => song.title)).size, catalog.length);
+  assert.equal(
+    new Set(catalog.map((song) => `${song.genre} ${song.title}`)).size,
+    catalog.length
+  );
 
   for (const song of catalog) {
     assert.ok(existsSync(`public${song.file}`), `${song.file} fehlt`);
-    assert.match(song.file, /^\/audio\/t\d+\.mp3$/);
+    assert.match(song.file, /^\/audio\/[tr]\d+\.mp3$/);
     assert.ok(song.composer && song.rights && song.durationSeconds > 0, song.id);
   }
+});
+
+test("Remixe spielen nur in ihrem eigenen Genre", () => {
+  const withRemix = [...songs, ...makeSongs("synthpop", 6)];
+
+  for (let run = 0; run < 20; run++) {
+    const round = buildRound(withRemix, ALL_GENRES);
+    assert.ok(round.every((question) => !question.id.startsWith("synthpop")));
+  }
+  assert.equal(buildRound(withRemix, "synthpop").length, 6);
 });

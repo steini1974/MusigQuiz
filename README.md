@@ -26,6 +26,10 @@ Es braucht keine Zugangsdaten und keine externen Dienste.
 | Fragen pro Runde, Hördauer, Punkte | `lib/config.ts` |
 | Melodien | `data/songs.json`, Tondateien in `public/audio/` |
 
+## Eigene 80er-Songs
+
+Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speicher des Browsers (IndexedDB) und werden nie übertragen. Der Code dazu liegt in `lib/collection/` und `components/collection/`. `data/hits-80er.json` hilft beim Erkennen der Songs. Warum es keine eingebauten Hits gibt, steht in [docs/80er-entscheid.md](docs/80er-entscheid.md).
+
 ## Neue Melodie
 
 1. Tondatei mit neutralem Namen nach `public/audio/` legen, zum Beispiel `t41.mp3`.

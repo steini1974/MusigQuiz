@@ -2,6 +2,7 @@ import type { Question, Song } from "../types/index.ts";
 import {
   ALL_GENRES,
   ANSWERS_PER_QUESTION,
+  GENRES_OUTSIDE_ALL,
   QUESTIONS_PER_ROUND,
   SNIPPET_SECONDS,
 } from "./config.ts";
@@ -25,7 +26,9 @@ export function buildRound(
   genre: string,
   random = Math.random
 ): Question[] {
-  const pool = genre === ALL_GENRES ? songs : songs.filter((song) => song.genre === genre);
+  const pool = songs.filter((song) =>
+    genre === ALL_GENRES ? !GENRES_OUTSIDE_ALL.includes(song.genre) : song.genre === genre
+  );
 
   return shuffle(pool, random)
     .slice(0, QUESTIONS_PER_ROUND)
@@ -42,11 +45,12 @@ export function buildRound(
         media: {
           type: "audio" as const,
           url: song.file,
+          startSeconds: 0,
           durationSeconds: Math.min(SNIPPET_SECONDS, song.durationSeconds),
         },
         answers: shuffle([song.title, ...wrongAnswers], random),
         correctAnswer: song.title,
-        composer: song.composer,
+        detail: song.composer,
       };
     });
 }

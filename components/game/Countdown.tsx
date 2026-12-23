@@ -8,7 +8,7 @@ type CountdownProps = {
   isCorrect: boolean;
   points: number;
   correctAnswer: string;
-  composer: string;
+  detail: string;
   mediaFailed: boolean;
 };
 
@@ -28,7 +28,7 @@ export default function Countdown({
   isCorrect,
   points,
   correctAnswer,
-  composer,
+  detail,
   mediaFailed,
 }: CountdownProps) {
   const answered = phase === "answered";
@@ -64,7 +64,7 @@ export default function Countdown({
             {isCorrect ? `+${points}` : correctAnswer}
           </p>
           <p className="mt-2 font-semibold tablet:text-2xl">
-            {isCorrect ? `${correctAnswer}, ${composer}` : composer}
+            {[isCorrect && correctAnswer, detail].filter(Boolean).join(", ")}
           </p>
         </div>
       ) : (
