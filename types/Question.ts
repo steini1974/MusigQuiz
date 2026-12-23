@@ -1,11 +1,7 @@
-import { Media } from "./Media";
+import type { Media } from "./Media.ts";
 
 export interface Question {
-  id: number;
-
-  category: string;
-
-  question: string;
+  id: string;
 
   media: Media;
 
@@ -13,7 +9,6 @@ export interface Question {
 
   correctAnswer: string;
 
-  difficulty: "easy" | "medium" | "hard";
-
-  points: number;
+  /** Wird erst nach der Antwort gezeigt. */
+  composer: string;
 }

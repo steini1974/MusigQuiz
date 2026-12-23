@@ -1,29 +1,9 @@
-export type MediaType =
-  | "audio"
-  | "video"
-  | "image"
-  | "text";
-
-export type MediaSource =
-  | "local"
-  | "youtube"
-  | "spotify"
-  | "jamendo";
-
+/** Das Medium einer Frage. Das Spiel kennt nur die Adresse, nie die Quelle. */
 export interface Media {
-  type: MediaType;
-
-  source: MediaSource;
+  type: "audio";
 
   url: string;
 
-  startTime?: number;
-
-  endTime?: number;
-
-  muted?: boolean;
-
-  thumbnail?: string;
-
-  attribution?: string;
+  /** So lange läuft der Ausschnitt höchstens. */
+  durationSeconds: number;
 }

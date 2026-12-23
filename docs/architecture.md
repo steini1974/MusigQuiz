@@ -23,8 +23,7 @@ Jede Datei besitzt genau eine Verantwortung.
 Beispiele:
 
 - AnswerButton zeigt Antworten an.
-- AudioPlayer spielt Audio.
-- YouTubePlayer spielt Videos.
+- useSnippet spielt Audio und misst die Zeit.
 - Score berechnet Punkte.
 
 Keine Komponente übernimmt mehrere Aufgaben.
@@ -121,11 +120,9 @@ Media stammt später aus unterschiedlichen Quellen.
 
 Beispiele:
 
-- Local
-- YouTube
-- Spotify (Metadaten)
-- Jamendo
-- Feed.fm
+- Local: eigene Einspielungen gemeinfreier Melodien
+
+Warum keine anderen Quellen in Frage kommen, steht in [musik-und-rechte.md](musik-und-rechte.md).
 
 Die Quiz-Engine kennt niemals den Provider.
 
@@ -149,7 +146,7 @@ Keine Geschäftslogik.
 
 data/
 
-Demo-Daten.
+Katalog der Melodien.
 
 Kann später durch Datenbank ersetzt werden.
 
@@ -161,8 +158,10 @@ Hilfsfunktionen.
 
 Zum Beispiel:
 
-- shuffle
+- round (stellt Fragen zusammen)
+- game (Ablauf einer Runde)
 - score
+- highscore
 - i18n
 
 ---
