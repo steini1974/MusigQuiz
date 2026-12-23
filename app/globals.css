@@ -40,7 +40,7 @@ a {
 }
 
 /* Kleine Handys und Browser mit grossen Leisten. */
-@custom-variant short (@media (max-height: 620px));
+@custom-variant short (@media (max-height: 700px));
 
 @utility screen {
   display: flex;

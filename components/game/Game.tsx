@@ -14,7 +14,7 @@ import Result from "./Result";
 import { useSnippet } from "./useSnippet";
 
 const actionClass =
-  "min-h-16 w-full short:min-h-14 bg-ink px-4 font-display text-[1.35rem] font-black text-paper disabled:text-blush";
+  "min-h-16 w-full short:min-h-12 bg-ink px-4 font-display text-[1.35rem] font-black text-paper disabled:text-blush";
 
 export default function Game({
   genre,
@@ -85,7 +85,7 @@ export default function Game({
           onRestart={() => dispatch({ type: "restart", questions: buildRound(songs, genre) })}
         />
       ) : (
-        <main className="screen gap-3">
+        <main className="screen gap-3 short:gap-2 short:py-2">
           <div className="flex min-h-11 shrink-0 items-center justify-between font-bold">
             <Link href="/" className="flex min-h-11 items-center">
               {t.game.quit}

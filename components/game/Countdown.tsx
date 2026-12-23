@@ -44,7 +44,7 @@ export default function Countdown({
   }
 
   return (
-    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-40 short:gap-2 short:p-4 text-paper">
+    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-40 short:gap-1.5 short:p-3 text-paper">
       <div role="status">
         <h1 className="font-display text-2xl short:text-xl leading-tight font-extrabold text-blush [font-stretch:75%]">
           {label}
@@ -67,7 +67,7 @@ export default function Countdown({
       ) : (
         <p
           role="timer"
-          className="font-display text-[min(5.75rem,22vw)] short:text-6xl leading-[0.95] font-black whitespace-nowrap tabular-nums"
+          className="font-display text-[min(5.75rem,22vw)] short:text-[min(5rem,19vw)] leading-[0.95] font-black whitespace-nowrap tabular-nums"
           style={{ fontStretch: `${50 + share * 80}%` }}
         >
           {remaining.toFixed(1).replace(".", ",")}

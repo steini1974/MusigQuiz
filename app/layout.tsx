@@ -16,6 +16,8 @@ const figtree = Figtree({
 export const metadata: Metadata = {
   title: "BeatRush",
   description: "Das Musikquiz: Erkenne Songs schneller als alle anderen.",
+  // Vorerst privat: Suchmaschinen sollen die App nicht aufnehmen.
+  robots: { index: false, follow: false },
   appleWebApp: { capable: true, title: "BeatRush", statusBarStyle: "default" },
 };
 

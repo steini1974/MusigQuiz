@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { SNIPPET_SECONDS } from "@/lib/config";
+import { LOAD_TIMEOUT_MS, SNIPPET_SECONDS } from "@/lib/config";
 
 type SnippetHandlers = {
   onPlaying: () => void;
@@ -18,6 +18,17 @@ export function useSnippet(url: string, handlers: SnippetHandlers) {
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const [remaining, setRemaining] = useState(SNIPPET_SECONDS);
   const [isPlaying, setIsPlaying] = useState(false);
+
+  useEffect(() => {
+    const audio = audioRef.current;
+
+    // Sperrbildschirm und Mediensteuerung sollen die Lösung nicht verraten.
+    if ("mediaSession" in navigator) {
+      navigator.mediaSession.metadata = new MediaMetadata({ title: "BeatRush" });
+    }
+
+    return () => audio?.pause();
+  }, []);
 
   useEffect(() => {
     if (!isPlaying) return;
@@ -43,13 +54,19 @@ export function useSnippet(url: string, handlers: SnippetHandlers) {
     const audio = audioRef.current;
     if (!audio) return;
 
-    if (audio.getAttribute("src") !== source || audio.error) {
+    if (audio.getAttribute("src") !== source || audio.readyState < 2) {
       audio.src = source;
     } else {
       audio.currentTime = 0;
     }
 
     setRemaining(SNIPPET_SECONDS);
+
+    // pause() bricht das hängende play() mit einem AbortError ab.
+    const timeout = window.setTimeout(() => {
+      audio.pause();
+      handlers.onError();
+    }, LOAD_TIMEOUT_MS);
 
     try {
       await audio.play();
@@ -59,6 +76,8 @@ export function useSnippet(url: string, handlers: SnippetHandlers) {
       // AbortError: Der Ausschnitt wurde absichtlich gestoppt oder gewechselt.
       if (error instanceof DOMException && error.name === "AbortError") return;
       handlers.onError();
+    } finally {
+      window.clearTimeout(timeout);
     }
   }
 
