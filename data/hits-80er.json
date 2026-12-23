@@ -1,0 +1,972 @@
+[
+ {
+  "title": "Another One Bites the Dust",
+  "artist": "Queen",
+  "year": 1980
+ },
+ {
+  "title": "Upside Down",
+  "artist": "Diana Ross",
+  "year": 1980
+ },
+ {
+  "title": "Super Trouper",
+  "artist": "ABBA",
+  "year": 1980
+ },
+ {
+  "title": "The Winner Takes It All",
+  "artist": "ABBA",
+  "year": 1980
+ },
+ {
+  "title": "Woman in Love",
+  "artist": "Barbra Streisand",
+  "year": 1980
+ },
+ {
+  "title": "Call Me",
+  "artist": "Blondie",
+  "year": 1980
+ },
+ {
+  "title": "Funkytown",
+  "artist": "Lipps Inc.",
+  "year": 1980
+ },
+ {
+  "title": "Ashes to Ashes",
+  "artist": "David Bowie",
+  "year": 1980
+ },
+ {
+  "title": "Back in Black",
+  "artist": "AC/DC",
+  "year": 1980
+ },
+ {
+  "title": "You Shook Me All Night Long",
+  "artist": "AC/DC",
+  "year": 1980
+ },
+ {
+  "title": "Enola Gay",
+  "artist": "Orchestral Manoeuvres in the Dark",
+  "year": 1980
+ },
+ {
+  "title": "Fade to Grey",
+  "artist": "Visage",
+  "year": 1980
+ },
+ {
+  "title": "Celebration",
+  "artist": "Kool & The Gang",
+  "year": 1980
+ },
+ {
+  "title": "Master Blaster",
+  "artist": "Stevie Wonder",
+  "year": 1980
+ },
+ {
+  "title": "Don't Stop Believin'",
+  "artist": "Journey",
+  "year": 1981
+ },
+ {
+  "title": "In the Air Tonight",
+  "artist": "Phil Collins",
+  "year": 1981
+ },
+ {
+  "title": "Bette Davis Eyes",
+  "artist": "Kim Carnes",
+  "year": 1981
+ },
+ {
+  "title": "Tainted Love",
+  "artist": "Soft Cell",
+  "year": 1981
+ },
+ {
+  "title": "Under Pressure",
+  "artist": "Queen & David Bowie",
+  "year": 1981
+ },
+ {
+  "title": "Down Under",
+  "artist": "Men at Work",
+  "year": 1981
+ },
+ {
+  "title": "Don't You Want Me",
+  "artist": "The Human League",
+  "year": 1981
+ },
+ {
+  "title": "Just Can't Get Enough",
+  "artist": "Depeche Mode",
+  "year": 1981
+ },
+ {
+  "title": "Kids in America",
+  "artist": "Kim Wilde",
+  "year": 1981
+ },
+ {
+  "title": "Start Me Up",
+  "artist": "The Rolling Stones",
+  "year": 1981
+ },
+ {
+  "title": "Every Little Thing She Does Is Magic",
+  "artist": "The Police",
+  "year": 1981
+ },
+ {
+  "title": "Physical",
+  "artist": "Olivia Newton-John",
+  "year": 1981
+ },
+ {
+  "title": "Da Da Da",
+  "artist": "Trio",
+  "year": 1981
+ },
+ {
+  "title": "Skandal im Sperrbezirk",
+  "artist": "Spider Murphy Gang",
+  "year": 1981
+ },
+ {
+  "title": "Eye of the Tiger",
+  "artist": "Survivor",
+  "year": 1982
+ },
+ {
+  "title": "Africa",
+  "artist": "Toto",
+  "year": 1982
+ },
+ {
+  "title": "Rosanna",
+  "artist": "Toto",
+  "year": 1982
+ },
+ {
+  "title": "Billie Jean",
+  "artist": "Michael Jackson",
+  "year": 1982
+ },
+ {
+  "title": "Beat It",
+  "artist": "Michael Jackson",
+  "year": 1982
+ },
+ {
+  "title": "Thriller",
+  "artist": "Michael Jackson",
+  "year": 1982
+ },
+ {
+  "title": "Ebony and Ivory",
+  "artist": "Paul McCartney & Stevie Wonder",
+  "year": 1982
+ },
+ {
+  "title": "Come On Eileen",
+  "artist": "Dexys Midnight Runners",
+  "year": 1982
+ },
+ {
+  "title": "Do You Really Want to Hurt Me",
+  "artist": "Culture Club",
+  "year": 1982
+ },
+ {
+  "title": "Hungry Like the Wolf",
+  "artist": "Duran Duran",
+  "year": 1982
+ },
+ {
+  "title": "Rio",
+  "artist": "Duran Duran",
+  "year": 1982
+ },
+ {
+  "title": "Maneater",
+  "artist": "Daryl Hall & John Oates",
+  "year": 1982
+ },
+ {
+  "title": "Words",
+  "artist": "F.R. David",
+  "year": 1982
+ },
+ {
+  "title": "Should I Stay or Should I Go",
+  "artist": "The Clash",
+  "year": 1982
+ },
+ {
+  "title": "Major Tom (völlig losgelöst)",
+  "artist": "Peter Schilling",
+  "year": 1982
+ },
+ {
+  "title": "Der Kommissar",
+  "artist": "Falco",
+  "year": 1982
+ },
+ {
+  "title": "Ein bisschen Frieden",
+  "artist": "Nicole",
+  "year": 1982
+ },
+ {
+  "title": "Carbonara",
+  "artist": "Spliff",
+  "year": 1982
+ },
+ {
+  "title": "Sweet Dreams (Are Made of This)",
+  "artist": "Eurythmics",
+  "year": 1983
+ },
+ {
+  "title": "Every Breath You Take",
+  "artist": "The Police",
+  "year": 1983
+ },
+ {
+  "title": "Let's Dance",
+  "artist": "David Bowie",
+  "year": 1983
+ },
+ {
+  "title": "Flashdance... What a Feeling",
+  "artist": "Irene Cara",
+  "year": 1983
+ },
+ {
+  "title": "Total Eclipse of the Heart",
+  "artist": "Bonnie Tyler",
+  "year": 1983
+ },
+ {
+  "title": "Karma Chameleon",
+  "artist": "Culture Club",
+  "year": 1983
+ },
+ {
+  "title": "Girls Just Want to Have Fun",
+  "artist": "Cyndi Lauper",
+  "year": 1983
+ },
+ {
+  "title": "Time After Time",
+  "artist": "Cyndi Lauper",
+  "year": 1983
+ },
+ {
+  "title": "99 Luftballons",
+  "artist": "Nena",
+  "year": 1983
+ },
+ {
+  "title": "Blue Monday",
+  "artist": "New Order",
+  "year": 1983
+ },
+ {
+  "title": "Moonlight Shadow",
+  "artist": "Mike Oldfield",
+  "year": 1983
+ },
+ {
+  "title": "Uptown Girl",
+  "artist": "Billy Joel",
+  "year": 1983
+ },
+ {
+  "title": "All Night Long (All Night)",
+  "artist": "Lionel Richie",
+  "year": 1983
+ },
+ {
+  "title": "I'm Still Standing",
+  "artist": "Elton John",
+  "year": 1983
+ },
+ {
+  "title": "Gold",
+  "artist": "Spandau Ballet",
+  "year": 1983
+ },
+ {
+  "title": "True",
+  "artist": "Spandau Ballet",
+  "year": 1983
+ },
+ {
+  "title": "Relax",
+  "artist": "Frankie Goes to Hollywood",
+  "year": 1983
+ },
+ {
+  "title": "Holiday",
+  "artist": "Madonna",
+  "year": 1983
+ },
+ {
+  "title": "Sunday Bloody Sunday",
+  "artist": "U2",
+  "year": 1983
+ },
+ {
+  "title": "Bruttosozialprodukt",
+  "artist": "Geier Sturzflug",
+  "year": 1983
+ },
+ {
+  "title": "Codo ... düse im Sauseschritt",
+  "artist": "DÖF",
+  "year": 1983
+ },
+ {
+  "title": "Wake Me Up Before You Go-Go",
+  "artist": "Wham!",
+  "year": 1984
+ },
+ {
+  "title": "Careless Whisper",
+  "artist": "George Michael",
+  "year": 1984
+ },
+ {
+  "title": "Last Christmas",
+  "artist": "Wham!",
+  "year": 1984
+ },
+ {
+  "title": "Like a Virgin",
+  "artist": "Madonna",
+  "year": 1984
+ },
+ {
+  "title": "Jump",
+  "artist": "Van Halen",
+  "year": 1984
+ },
+ {
+  "title": "Forever Young",
+  "artist": "Alphaville",
+  "year": 1984
+ },
+ {
+  "title": "Big in Japan",
+  "artist": "Alphaville",
+  "year": 1984
+ },
+ {
+  "title": "Smalltown Boy",
+  "artist": "Bronski Beat",
+  "year": 1984
+ },
+ {
+  "title": "I Want to Break Free",
+  "artist": "Queen",
+  "year": 1984
+ },
+ {
+  "title": "Radio Ga Ga",
+  "artist": "Queen",
+  "year": 1984
+ },
+ {
+  "title": "Footloose",
+  "artist": "Kenny Loggins",
+  "year": 1984
+ },
+ {
+  "title": "Ghostbusters",
+  "artist": "Ray Parker Jr.",
+  "year": 1984
+ },
+ {
+  "title": "What's Love Got to Do with It",
+  "artist": "Tina Turner",
+  "year": 1984
+ },
+ {
+  "title": "When Doves Cry",
+  "artist": "Prince",
+  "year": 1984
+ },
+ {
+  "title": "Purple Rain",
+  "artist": "Prince",
+  "year": 1984
+ },
+ {
+  "title": "I Just Called to Say I Love You",
+  "artist": "Stevie Wonder",
+  "year": 1984
+ },
+ {
+  "title": "Hello",
+  "artist": "Lionel Richie",
+  "year": 1984
+ },
+ {
+  "title": "Self Control",
+  "artist": "Laura Branigan",
+  "year": 1984
+ },
+ {
+  "title": "People Are People",
+  "artist": "Depeche Mode",
+  "year": 1984
+ },
+ {
+  "title": "Such a Shame",
+  "artist": "Talk Talk",
+  "year": 1984
+ },
+ {
+  "title": "It's My Life",
+  "artist": "Talk Talk",
+  "year": 1984
+ },
+ {
+  "title": "Born in the U.S.A.",
+  "artist": "Bruce Springsteen",
+  "year": 1984
+ },
+ {
+  "title": "Dancing in the Dark",
+  "artist": "Bruce Springsteen",
+  "year": 1984
+ },
+ {
+  "title": "The NeverEnding Story",
+  "artist": "Limahl",
+  "year": 1984
+ },
+ {
+  "title": "You Spin Me Round (Like a Record)",
+  "artist": "Dead or Alive",
+  "year": 1984
+ },
+ {
+  "title": "Summer of '69",
+  "artist": "Bryan Adams",
+  "year": 1984
+ },
+ {
+  "title": "I Want to Know What Love Is",
+  "artist": "Foreigner",
+  "year": 1984
+ },
+ {
+  "title": "Männer",
+  "artist": "Herbert Grönemeyer",
+  "year": 1984
+ },
+ {
+  "title": "Shout",
+  "artist": "Tears for Fears",
+  "year": 1984
+ },
+ {
+  "title": "You're My Heart, You're My Soul",
+  "artist": "Modern Talking",
+  "year": 1984
+ },
+ {
+  "title": "Take On Me",
+  "artist": "a-ha",
+  "year": 1985
+ },
+ {
+  "title": "The Sun Always Shines on T.V.",
+  "artist": "a-ha",
+  "year": 1985
+ },
+ {
+  "title": "Everybody Wants to Rule the World",
+  "artist": "Tears for Fears",
+  "year": 1985
+ },
+ {
+  "title": "Money for Nothing",
+  "artist": "Dire Straits",
+  "year": 1985
+ },
+ {
+  "title": "Walk of Life",
+  "artist": "Dire Straits",
+  "year": 1985
+ },
+ {
+  "title": "Live Is Life",
+  "artist": "Opus",
+  "year": 1985
+ },
+ {
+  "title": "Rock Me Amadeus",
+  "artist": "Falco",
+  "year": 1985
+ },
+ {
+  "title": "Into the Groove",
+  "artist": "Madonna",
+  "year": 1985
+ },
+ {
+  "title": "Material Girl",
+  "artist": "Madonna",
+  "year": 1985
+ },
+ {
+  "title": "Don't You (Forget About Me)",
+  "artist": "Simple Minds",
+  "year": 1985
+ },
+ {
+  "title": "The Power of Love",
+  "artist": "Jennifer Rush",
+  "year": 1985
+ },
+ {
+  "title": "The Power of Love",
+  "artist": "Huey Lewis and the News",
+  "year": 1985
+ },
+ {
+  "title": "A View to a Kill",
+  "artist": "Duran Duran",
+  "year": 1985
+ },
+ {
+  "title": "Running Up That Hill",
+  "artist": "Kate Bush",
+  "year": 1985
+ },
+ {
+  "title": "We Built This City",
+  "artist": "Starship",
+  "year": 1985
+ },
+ {
+  "title": "West End Girls",
+  "artist": "Pet Shop Boys",
+  "year": 1985
+ },
+ {
+  "title": "Cheri Cheri Lady",
+  "artist": "Modern Talking",
+  "year": 1985
+ },
+ {
+  "title": "Part-Time Lover",
+  "artist": "Stevie Wonder",
+  "year": 1985
+ },
+ {
+  "title": "Saving All My Love for You",
+  "artist": "Whitney Houston",
+  "year": 1985
+ },
+ {
+  "title": "How Will I Know",
+  "artist": "Whitney Houston",
+  "year": 1985
+ },
+ {
+  "title": "We Are the World",
+  "artist": "USA for Africa",
+  "year": 1985
+ },
+ {
+  "title": "Maria Magdalena",
+  "artist": "Sandra",
+  "year": 1985
+ },
+ {
+  "title": "Nikita",
+  "artist": "Elton John",
+  "year": 1985
+ },
+ {
+  "title": "Brothers in Arms",
+  "artist": "Dire Straits",
+  "year": 1985
+ },
+ {
+  "title": "Märchenprinz",
+  "artist": "Erste Allgemeine Verunsicherung",
+  "year": 1985
+ },
+ {
+  "title": "The Final Countdown",
+  "artist": "Europe",
+  "year": 1986
+ },
+ {
+  "title": "Livin' on a Prayer",
+  "artist": "Bon Jovi",
+  "year": 1986
+ },
+ {
+  "title": "You Give Love a Bad Name",
+  "artist": "Bon Jovi",
+  "year": 1986
+ },
+ {
+  "title": "Papa Don't Preach",
+  "artist": "Madonna",
+  "year": 1986
+ },
+ {
+  "title": "Venus",
+  "artist": "Bananarama",
+  "year": 1986
+ },
+ {
+  "title": "Take My Breath Away",
+  "artist": "Berlin",
+  "year": 1986
+ },
+ {
+  "title": "Walk Like an Egyptian",
+  "artist": "The Bangles",
+  "year": 1986
+ },
+ {
+  "title": "Kiss",
+  "artist": "Prince",
+  "year": 1986
+ },
+ {
+  "title": "Sledgehammer",
+  "artist": "Peter Gabriel",
+  "year": 1986
+ },
+ {
+  "title": "Brother Louie",
+  "artist": "Modern Talking",
+  "year": 1986
+ },
+ {
+  "title": "Atlantis Is Calling (S.O.S. for Love)",
+  "artist": "Modern Talking",
+  "year": 1986
+ },
+ {
+  "title": "In the Army Now",
+  "artist": "Status Quo",
+  "year": 1986
+ },
+ {
+  "title": "Holding Out for a Hero",
+  "artist": "Bonnie Tyler",
+  "year": 1986
+ },
+ {
+  "title": "Lessons in Love",
+  "artist": "Level 42",
+  "year": 1986
+ },
+ {
+  "title": "Touch Me (I Want Your Body)",
+  "artist": "Samantha Fox",
+  "year": 1986
+ },
+ {
+  "title": "Jeanny",
+  "artist": "Falco",
+  "year": 1986
+ },
+ {
+  "title": "Midnight Lady",
+  "artist": "Chris Norman",
+  "year": 1986
+ },
+ {
+  "title": "Geil",
+  "artist": "Bruce & Bongo",
+  "year": 1986
+ },
+ {
+  "title": "Don't Leave Me This Way",
+  "artist": "The Communards",
+  "year": 1986
+ },
+ {
+  "title": "A Question of Lust",
+  "artist": "Depeche Mode",
+  "year": 1986
+ },
+ {
+  "title": "Never Gonna Give You Up",
+  "artist": "Rick Astley",
+  "year": 1987
+ },
+ {
+  "title": "I Wanna Dance with Somebody (Who Loves Me)",
+  "artist": "Whitney Houston",
+  "year": 1987
+ },
+ {
+  "title": "With or Without You",
+  "artist": "U2",
+  "year": 1987
+ },
+ {
+  "title": "I Still Haven't Found What I'm Looking For",
+  "artist": "U2",
+  "year": 1987
+ },
+ {
+  "title": "La Bamba",
+  "artist": "Los Lobos",
+  "year": 1987
+ },
+ {
+  "title": "Voyage, voyage",
+  "artist": "Desireless",
+  "year": 1987
+ },
+ {
+  "title": "It's a Sin",
+  "artist": "Pet Shop Boys",
+  "year": 1987
+ },
+ {
+  "title": "Always on My Mind",
+  "artist": "Pet Shop Boys",
+  "year": 1987
+ },
+ {
+  "title": "(I've Had) The Time of My Life",
+  "artist": "Bill Medley & Jennifer Warnes",
+  "year": 1987
+ },
+ {
+  "title": "Bad",
+  "artist": "Michael Jackson",
+  "year": 1987
+ },
+ {
+  "title": "Smooth Criminal",
+  "artist": "Michael Jackson",
+  "year": 1987
+ },
+ {
+  "title": "The Way You Make Me Feel",
+  "artist": "Michael Jackson",
+  "year": 1987
+ },
+ {
+  "title": "Nothing's Gonna Stop Us Now",
+  "artist": "Starship",
+  "year": 1987
+ },
+ {
+  "title": "Who's That Girl",
+  "artist": "Madonna",
+  "year": 1987
+ },
+ {
+  "title": "La Isla Bonita",
+  "artist": "Madonna",
+  "year": 1987
+ },
+ {
+  "title": "Never Let Me Down Again",
+  "artist": "Depeche Mode",
+  "year": 1987
+ },
+ {
+  "title": "Here I Go Again",
+  "artist": "Whitesnake",
+  "year": 1987
+ },
+ {
+  "title": "Sweet Child o' Mine",
+  "artist": "Guns N' Roses",
+  "year": 1987
+ },
+ {
+  "title": "Heaven Is a Place on Earth",
+  "artist": "Belinda Carlisle",
+  "year": 1987
+ },
+ {
+  "title": "Faith",
+  "artist": "George Michael",
+  "year": 1987
+ },
+ {
+  "title": "Don't Worry, Be Happy",
+  "artist": "Bobby McFerrin",
+  "year": 1988
+ },
+ {
+  "title": "A Groovy Kind of Love",
+  "artist": "Phil Collins",
+  "year": 1988
+ },
+ {
+  "title": "Fast Car",
+  "artist": "Tracy Chapman",
+  "year": 1988
+ },
+ {
+  "title": "Ella, elle l'a",
+  "artist": "France Gall",
+  "year": 1988
+ },
+ {
+  "title": "I Should Be So Lucky",
+  "artist": "Kylie Minogue",
+  "year": 1988
+ },
+ {
+  "title": "The Loco-Motion",
+  "artist": "Kylie Minogue",
+  "year": 1988
+ },
+ {
+  "title": "Orinoco Flow",
+  "artist": "Enya",
+  "year": 1988
+ },
+ {
+  "title": "Teardrops",
+  "artist": "Womack & Womack",
+  "year": 1988
+ },
+ {
+  "title": "Yeke Yeke",
+  "artist": "Mory Kanté",
+  "year": 1988
+ },
+ {
+  "title": "Gimme Hope Jo'anna",
+  "artist": "Eddy Grant",
+  "year": 1988
+ },
+ {
+  "title": "Desire",
+  "artist": "U2",
+  "year": 1988
+ },
+ {
+  "title": "One Moment in Time",
+  "artist": "Whitney Houston",
+  "year": 1988
+ },
+ {
+  "title": "Perfect",
+  "artist": "Fairground Attraction",
+  "year": 1988
+ },
+ {
+  "title": "First We Take Manhattan",
+  "artist": "Leonard Cohen",
+  "year": 1988
+ },
+ {
+  "title": "The Only Way Is Up",
+  "artist": "Yazz",
+  "year": 1988
+ },
+ {
+  "title": "Like a Prayer",
+  "artist": "Madonna",
+  "year": 1989
+ },
+ {
+  "title": "Eternal Flame",
+  "artist": "The Bangles",
+  "year": 1989
+ },
+ {
+  "title": "The Look",
+  "artist": "Roxette",
+  "year": 1989
+ },
+ {
+  "title": "Listen to Your Heart",
+  "artist": "Roxette",
+  "year": 1989
+ },
+ {
+  "title": "Another Day in Paradise",
+  "artist": "Phil Collins",
+  "year": 1989
+ },
+ {
+  "title": "Lambada",
+  "artist": "Kaoma",
+  "year": 1989
+ },
+ {
+  "title": "Ride on Time",
+  "artist": "Black Box",
+  "year": 1989
+ },
+ {
+  "title": "Personal Jesus",
+  "artist": "Depeche Mode",
+  "year": 1989
+ },
+ {
+  "title": "If I Could Turn Back Time",
+  "artist": "Cher",
+  "year": 1989
+ },
+ {
+  "title": "I Want It All",
+  "artist": "Queen",
+  "year": 1989
+ },
+ {
+  "title": "Lullaby",
+  "artist": "The Cure",
+  "year": 1989
+ },
+ {
+  "title": "Lovesong",
+  "artist": "The Cure",
+  "year": 1989
+ },
+ {
+  "title": "Love Shack",
+  "artist": "The B-52's",
+  "year": 1989
+ },
+ {
+  "title": "Swing the Mood",
+  "artist": "Jive Bunny and the Mastermixers",
+  "year": 1989
+ },
+ {
+  "title": "Looking for Freedom",
+  "artist": "David Hasselhoff",
+  "year": 1989
+ },
+ {
+  "title": "Straight Up",
+  "artist": "Paula Abdul",
+  "year": 1989
+ },
+ {
+  "title": "We Didn't Start the Fire",
+  "artist": "Billy Joel",
+  "year": 1989
+ }
+]

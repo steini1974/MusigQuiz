@@ -10,6 +10,12 @@ type SnippetHandlers = {
   onError: () => void;
 };
 
+function remainingOf(media: Media, audio: HTMLAudioElement): number {
+  const elapsed = Math.max(0, audio.currentTime - media.startSeconds);
+
+  return Math.max(0, media.durationSeconds - elapsed);
+}
+
 /**
  * Spielt einen Ausschnitt ab und misst die Restzeit an der Tonspur selbst.
  * Stockt der Ton, steht damit auch die Uhr still.
@@ -42,7 +48,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
       const audio = audioRef.current;
       if (!audio) return;
 
-      const left = audio.ended ? 0 : Math.max(0, media.durationSeconds - audio.currentTime);
+      const left = audio.ended ? 0 : remainingOf(media, audio);
       setRemaining(left);
       setIsInterrupted(audio.paused && left > 0);
 
@@ -54,7 +60,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
     }, 50);
 
     return () => window.clearInterval(timer);
-  }, [isPlaying, handlers, media.durationSeconds]);
+  }, [isPlaying, handlers, media]);
 
   async function play(source = media) {
     const audio = audioRef.current;
@@ -62,9 +68,8 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
 
     if (audio.getAttribute("src") !== source.url || audio.readyState < 2) {
       audio.src = source.url;
-    } else {
-      audio.currentTime = 0;
     }
+    audio.currentTime = source.startSeconds;
 
     setRemaining(source.durationSeconds);
 
@@ -78,6 +83,10 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
     try {
       await audio.play();
       if (attempt !== attemptRef.current) return;
+      // Manche Browser merken sich den Startpunkt erst, wenn die Datei geladen ist.
+      if (audio.currentTime < source.startSeconds - 0.5) {
+        audio.currentTime = source.startSeconds;
+      }
       setIsInterrupted(false);
       setIsPlaying(true);
       handlers.onPlaying();
@@ -96,7 +105,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
   function stop() {
     attemptRef.current++;
     const audio = audioRef.current;
-    const left = audio ? Math.max(0, media.durationSeconds - audio.currentTime) : 0;
+    const left = audio ? remainingOf(media, audio) : 0;
 
     audio?.pause();
     setIsPlaying(false);

@@ -15,3 +15,12 @@ export const MAX_NAME_LENGTH = 16;
 
 /** Auswahl über alle Genres hinweg. */
 export const ALL_GENRES = "alle";
+
+/** Diese Genres enthalten Titel, die es unter «alle» schon gibt. */
+export const GENRES_OUTSIDE_ALL = ["synthpop"];
+
+/** Kürzel der eigenen Songs, unter anderem im Highscore. */
+export const OWN_SONGS_GENRE = "meine-80er";
+
+/** Eigene Songs starten nicht am Anfang, sondern bei diesem Anteil der Länge. */
+export const OWN_SONG_START = 0.3;

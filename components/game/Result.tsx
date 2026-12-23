@@ -62,7 +62,9 @@ export default function Result({
           qualifies(entries, score) && (
             <form onSubmit={save} className="flex flex-col gap-2">
               <p className="text-lg font-bold tablet:text-2xl">{t.result.newHighscore}</p>
-              <label htmlFor="name" className="tablet:text-xl">{t.result.name}</label>
+              <label htmlFor="name" className="tablet:text-xl">
+                {t.result.name}
+              </label>
               <div className="flex gap-2">
                 <input
                   id="name"

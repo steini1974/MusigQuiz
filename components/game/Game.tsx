@@ -2,10 +2,8 @@
 
 import Link from "next/link";
 import { useMemo, useReducer } from "react";
-import { songs } from "@/data";
 import { createGame, gameReducer } from "@/lib/game";
 import { t } from "@/lib/i18n";
-import { buildRound } from "@/lib/round";
 import type { Question } from "@/types";
 import AnswerButton from "./AnswerButton";
 import Countdown from "./Countdown";
@@ -18,9 +16,11 @@ const actionClass =
 export default function Game({
   genre,
   firstRound,
+  newRound,
 }: {
   genre: string;
   firstRound: Question[];
+  newRound: () => Question[] | Promise<Question[]>;
 }) {
   const [state, dispatch] = useReducer(gameReducer, firstRound, createGame);
   const { phase, selected, mediaFailed } = state;
@@ -59,6 +59,10 @@ export default function Game({
     }
   }
 
+  async function restart() {
+    dispatch({ type: "restart", questions: await newRound() });
+  }
+
   function markFor(option: string) {
     if (phase !== "answered") return null;
     if (option === question.correctAnswer)
@@ -83,9 +87,7 @@ export default function Game({
           score={state.score}
           correctCount={state.correctCount}
           total={state.questions.length}
-          onRestart={() =>
-            dispatch({ type: "restart", questions: buildRound(songs, genre) })
-          }
+          onRestart={restart}
         />
       ) : (
         <main className="screen gap-3 short:gap-2 short:py-2 tablet:gap-5 wide:grid wide:grid-cols-2 wide:grid-rows-[auto_1fr]">
@@ -108,7 +110,7 @@ export default function Game({
             isCorrect={isCorrect}
             points={state.points}
             correctAnswer={question.correctAnswer}
-            composer={question.composer}
+            detail={question.detail}
             mediaFailed={mediaFailed}
           />
 
