@@ -11,7 +11,7 @@ const de = {
   genres: {
     alle: "Alle gemischt",
     klassik: "Klassik",
-    "oper-ballett": "Oper & Ballett",
+    "oper-ballett": "Oper, Ballett & Bühne",
     volkslied: "Volks- & Kinderlieder",
     weihnachten: "Weihnachten",
   } as Record<string, string>,
@@ -24,6 +24,7 @@ const de = {
     start: "Ausschnitt starten",
     loading: "Lädt …",
     playing: "Läuft …",
+    resume: "Weiter hören",
     replay: "Nochmals hören",
     next: "Nächste Frage",
     result: "Zum Ergebnis",
@@ -45,6 +46,7 @@ const de = {
     name: "Dein Name",
     save: "Speichern",
     saved: "Gespeichert.",
+    notSaved: "Dieser Browser lässt das Speichern nicht zu.",
     again: "Nochmals spielen",
     home: "Genre wechseln",
   },
@@ -53,7 +55,8 @@ const de = {
     back: "Zurück",
     title: "Musik & Rechte",
     intro:
-      "Alle Melodien im Quiz sind gemeinfrei. Die Aufnahmen wurden eigens für BeatRush erstellt.",
+      "Alle Melodien im Quiz sind gemeinfrei. Eigene Einspielungen für BeatRush. Klänge: FluidR3 GM von Frank Wen, MIT-Lizenz.",
+    composerDied: (year: string) => `Komponist † ${year}, Werk gemeinfrei`,
     privacy:
       "Dein Highscore bleibt auf diesem Gerät. BeatRush überträgt ihn nicht und verfolgt dich nicht.",
   },

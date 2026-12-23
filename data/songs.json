@@ -1,1 +1,443 @@
-[]
+[
+  {
+    "id": "t01",
+    "title": "La donna è mobile (Rigoletto)",
+    "composer": "Giuseppe Verdi",
+    "genre": "oper-ballett",
+    "file": "/audio/t01.mp3",
+    "durationSeconds": 10.3,
+    "rights": "† 1901"
+  },
+  {
+    "id": "t02",
+    "title": "Fuchs, du hast die Gans gestohlen",
+    "composer": "Volkslied, Text: Ernst Anschütz",
+    "genre": "volkslied",
+    "file": "/audio/t02.mp3",
+    "durationSeconds": 10.3,
+    "rights": "überliefert; Anschütz † 1861"
+  },
+  {
+    "id": "t03",
+    "title": "Oh! Susanna",
+    "composer": "Stephen Foster",
+    "genre": "volkslied",
+    "file": "/audio/t03.mp3",
+    "durationSeconds": 9.4,
+    "rights": "† 1864"
+  },
+  {
+    "id": "t04",
+    "title": "Jingle Bells",
+    "composer": "James Lord Pierpont",
+    "genre": "weihnachten",
+    "file": "/audio/t04.mp3",
+    "durationSeconds": 11.2,
+    "rights": "† 1893"
+  },
+  {
+    "id": "t05",
+    "title": "Morgen kommt der Weihnachtsmann",
+    "composer": "Volkslied, französische Melodie",
+    "genre": "weihnachten",
+    "file": "/audio/t05.mp3",
+    "durationSeconds": 12.2,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "t06",
+    "title": "Auld Lang Syne (Nehmt Abschied, Brüder)",
+    "composer": "Schottisches Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t06.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "t07",
+    "title": "Alle Jahre wieder",
+    "composer": "Friedrich Silcher",
+    "genre": "weihnachten",
+    "file": "/audio/t07.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1860"
+  },
+  {
+    "id": "t08",
+    "title": "Muss i denn zum Städtele hinaus",
+    "composer": "Volkslied, Satz: Friedrich Silcher",
+    "genre": "volkslied",
+    "file": "/audio/t08.mp3",
+    "durationSeconds": 11.5,
+    "rights": "überliefert; Silcher † 1860"
+  },
+  {
+    "id": "t09",
+    "title": "Auf in den Kampf, Torero (Carmen)",
+    "composer": "Georges Bizet",
+    "genre": "oper-ballett",
+    "file": "/audio/t09.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1875"
+  },
+  {
+    "id": "t10",
+    "title": "We Wish You a Merry Christmas",
+    "composer": "Englisches Volkslied",
+    "genre": "weihnachten",
+    "file": "/audio/t10.mp3",
+    "durationSeconds": 9.8,
+    "rights": "überliefert, 19. Jh. oder älter"
+  },
+  {
+    "id": "t11",
+    "title": "Türkischer Marsch",
+    "composer": "Wolfgang Amadeus Mozart",
+    "genre": "klassik",
+    "file": "/audio/t11.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1791"
+  },
+  {
+    "id": "t12",
+    "title": "Kanon in D-Dur",
+    "composer": "Johann Pachelbel",
+    "genre": "klassik",
+    "file": "/audio/t12.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1706"
+  },
+  {
+    "id": "t13",
+    "title": "Schwanensee (Hauptthema)",
+    "composer": "Pjotr Iljitsch Tschaikowski",
+    "genre": "oper-ballett",
+    "file": "/audio/t13.mp3",
+    "durationSeconds": 12.2,
+    "rights": "† 1893"
+  },
+  {
+    "id": "t14",
+    "title": "Stille Nacht, heilige Nacht",
+    "composer": "Franz Xaver Gruber",
+    "genre": "weihnachten",
+    "file": "/audio/t14.mp3",
+    "durationSeconds": 12.5,
+    "rights": "† 1863"
+  },
+  {
+    "id": "t15",
+    "title": "Ode an die Freude (9. Sinfonie)",
+    "composer": "Ludwig van Beethoven",
+    "genre": "klassik",
+    "file": "/audio/t15.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1827"
+  },
+  {
+    "id": "t16",
+    "title": "Eine kleine Nachtmusik",
+    "composer": "Wolfgang Amadeus Mozart",
+    "genre": "klassik",
+    "file": "/audio/t16.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1791"
+  },
+  {
+    "id": "t17",
+    "title": "Der Frühling (Die vier Jahreszeiten)",
+    "composer": "Antonio Vivaldi",
+    "genre": "klassik",
+    "file": "/audio/t17.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1741"
+  },
+  {
+    "id": "t18",
+    "title": "Guten Abend, gut’ Nacht (Wiegenlied)",
+    "composer": "Johannes Brahms",
+    "genre": "volkslied",
+    "file": "/audio/t18.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1897"
+  },
+  {
+    "id": "t19",
+    "title": "Der Mond ist aufgegangen",
+    "composer": "Johann Abraham Peter Schulz",
+    "genre": "volkslied",
+    "file": "/audio/t19.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1800"
+  },
+  {
+    "id": "t20",
+    "title": "Walkürenritt (Die Walküre)",
+    "composer": "Richard Wagner",
+    "genre": "oper-ballett",
+    "file": "/audio/t20.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1883"
+  },
+  {
+    "id": "t21",
+    "title": "Deck the Halls",
+    "composer": "Walisisches Volkslied",
+    "genre": "weihnachten",
+    "file": "/audio/t21.mp3",
+    "durationSeconds": 13.4,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "t22",
+    "title": "Tanz der Zuckerfee (Der Nussknacker)",
+    "composer": "Pjotr Iljitsch Tschaikowski",
+    "genre": "oper-ballett",
+    "file": "/audio/t22.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1893"
+  },
+  {
+    "id": "t23",
+    "title": "In der Halle des Bergkönigs (Peer Gynt)",
+    "composer": "Edvard Grieg",
+    "genre": "oper-ballett",
+    "file": "/audio/t23.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1907"
+  },
+  {
+    "id": "t24",
+    "title": "Süsser die Glocken nie klingen",
+    "composer": "Volkslied",
+    "genre": "weihnachten",
+    "file": "/audio/t24.mp3",
+    "durationSeconds": 10.4,
+    "rights": "überliefert, 19. Jh."
+  },
+  {
+    "id": "t25",
+    "title": "Für Elise",
+    "composer": "Ludwig van Beethoven",
+    "genre": "klassik",
+    "file": "/audio/t25.mp3",
+    "durationSeconds": 10.8,
+    "rights": "† 1827"
+  },
+  {
+    "id": "t26",
+    "title": "Ihr Kinderlein, kommet",
+    "composer": "Johann Abraham Peter Schulz",
+    "genre": "weihnachten",
+    "file": "/audio/t26.mp3",
+    "durationSeconds": 10.0,
+    "rights": "† 1800"
+  },
+  {
+    "id": "t27",
+    "title": "Kuckuck, Kuckuck, ruft’s aus dem Wald",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t27.mp3",
+    "durationSeconds": 10.8,
+    "rights": "überliefert, 19. Jh. oder älter"
+  },
+  {
+    "id": "t28",
+    "title": "Greensleeves",
+    "composer": "Englisches Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t28.mp3",
+    "durationSeconds": 11.2,
+    "rights": "überliefert, 16. Jh."
+  },
+  {
+    "id": "t29",
+    "title": "Largo aus der Sinfonie «Aus der Neuen Welt»",
+    "composer": "Antonín Dvořák",
+    "genre": "klassik",
+    "file": "/audio/t29.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1904"
+  },
+  {
+    "id": "t30",
+    "title": "An der schönen blauen Donau",
+    "composer": "Johann Strauss (Sohn)",
+    "genre": "klassik",
+    "file": "/audio/t30.mp3",
+    "durationSeconds": 13.1,
+    "rights": "† 1899"
+  },
+  {
+    "id": "t31",
+    "title": "Hänschen klein",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t31.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 19. Jh. oder älter"
+  },
+  {
+    "id": "t32",
+    "title": "The Entertainer",
+    "composer": "Scott Joplin",
+    "genre": "klassik",
+    "file": "/audio/t32.mp3",
+    "durationSeconds": 13.1,
+    "rights": "† 1917"
+  },
+  {
+    "id": "t33",
+    "title": "O Tannenbaum",
+    "composer": "Volkslied",
+    "genre": "weihnachten",
+    "file": "/audio/t33.mp3",
+    "durationSeconds": 11.1,
+    "rights": "überliefert, 16. bis 18. Jh."
+  },
+  {
+    "id": "t34",
+    "title": "Menuett in G-Dur",
+    "composer": "Christian Petzold",
+    "genre": "klassik",
+    "file": "/audio/t34.mp3",
+    "durationSeconds": 12.1,
+    "rights": "† 1733"
+  },
+  {
+    "id": "t35",
+    "title": "Vom Himmel hoch, da komm ich her",
+    "composer": "Martin Luther (zugeschrieben)",
+    "genre": "weihnachten",
+    "file": "/audio/t35.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1546"
+  },
+  {
+    "id": "t36",
+    "title": "Die Gedanken sind frei",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t36.mp3",
+    "durationSeconds": 11.2,
+    "rights": "überliefert, um 1800"
+  },
+  {
+    "id": "t37",
+    "title": "Alle Vögel sind schon da",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t37.mp3",
+    "durationSeconds": 10.4,
+    "rights": "überliefert, 19. Jh. oder älter"
+  },
+  {
+    "id": "t38",
+    "title": "Kling, Glöckchen, klingelingeling",
+    "composer": "Volkslied",
+    "genre": "weihnachten",
+    "file": "/audio/t38.mp3",
+    "durationSeconds": 11.5,
+    "rights": "überliefert, 19. Jh."
+  },
+  {
+    "id": "t39",
+    "title": "Bruder Jakob (Frère Jacques)",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t39.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "t40",
+    "title": "Can-Can (Orpheus in der Unterwelt)",
+    "composer": "Jacques Offenbach",
+    "genre": "oper-ballett",
+    "file": "/audio/t40.mp3",
+    "durationSeconds": 13.4,
+    "rights": "† 1880"
+  },
+  {
+    "id": "t41",
+    "title": "Brautchor «Treulich geführt» (Lohengrin)",
+    "composer": "Richard Wagner",
+    "genre": "oper-ballett",
+    "file": "/audio/t41.mp3",
+    "durationSeconds": 12.8,
+    "rights": "† 1883"
+  },
+  {
+    "id": "t42",
+    "title": "Joy to the World (Freue dich, Welt)",
+    "composer": "Lowell Mason, nach G. F. Händel",
+    "genre": "weihnachten",
+    "file": "/audio/t42.mp3",
+    "durationSeconds": 14,
+    "rights": "Mason † 1872, Händel † 1759"
+  },
+  {
+    "id": "t43",
+    "title": "5. Sinfonie («Schicksalssinfonie»)",
+    "composer": "Ludwig van Beethoven",
+    "genre": "klassik",
+    "file": "/audio/t43.mp3",
+    "durationSeconds": 9.7,
+    "rights": "† 1827"
+  },
+  {
+    "id": "t44",
+    "title": "O du lieber Augustin",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t44.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, um 1800"
+  },
+  {
+    "id": "t45",
+    "title": "O du fröhliche",
+    "composer": "Sizilianische Volksweise",
+    "genre": "weihnachten",
+    "file": "/audio/t45.mp3",
+    "durationSeconds": 14,
+    "rights": "überliefert, 18. Jh."
+  },
+  {
+    "id": "t46",
+    "title": "Mondscheinsonate",
+    "composer": "Ludwig van Beethoven",
+    "genre": "klassik",
+    "file": "/audio/t46.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1827"
+  },
+  {
+    "id": "t47",
+    "title": "Morgenstimmung (Peer Gynt)",
+    "composer": "Edvard Grieg",
+    "genre": "oper-ballett",
+    "file": "/audio/t47.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1907"
+  },
+  {
+    "id": "t48",
+    "title": "Toccata und Fuge d-Moll",
+    "composer": "Johann Sebastian Bach",
+    "genre": "klassik",
+    "file": "/audio/t48.mp3",
+    "durationSeconds": 14,
+    "rights": "† 1750"
+  },
+  {
+    "id": "t49",
+    "title": "Alle meine Entchen",
+    "composer": "Volkslied",
+    "genre": "volkslied",
+    "file": "/audio/t49.mp3",
+    "durationSeconds": 10.3,
+    "rights": "überliefert, 19. Jh. oder älter"
+  }
+]

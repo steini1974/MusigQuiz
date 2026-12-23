@@ -120,11 +120,9 @@ Media stammt später aus unterschiedlichen Quellen.
 
 Beispiele:
 
-- Local (heute: eigene Einspielungen gemeinfreier Melodien)
-- Jamendo
-- Feed.fm
+- Local: eigene Einspielungen gemeinfreier Melodien
 
-Spotify scheidet aus: Die Entwicklerregeln verbieten Quizspiele.
+Warum keine anderen Quellen in Frage kommen, steht in [musik-und-rechte.md](musik-und-rechte.md).
 
 Die Quiz-Engine kennt niemals den Provider.
 

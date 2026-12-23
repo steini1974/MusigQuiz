@@ -20,7 +20,7 @@ export default function AnswerButton({ text, onClick, disabled, mark }: AnswerBu
       type="button"
       onClick={onClick}
       disabled={disabled}
-      className={`flex min-h-14 w-full short:min-h-12 items-center justify-between gap-3 px-4 py-2 text-left text-lg leading-tight font-bold ${
+      className={`flex min-h-14 w-full short:min-h-12 short:py-1 short:text-base items-center justify-between gap-3 px-4 py-2 text-left text-lg leading-tight font-bold ${
         mark ? colors[mark] : "bg-paper text-ink"
       }`}
     >

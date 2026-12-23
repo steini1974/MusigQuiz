@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { existsSync, readFileSync } from "node:fs";
 import { test } from "node:test";
 import { ALL_GENRES, HIGHSCORE_SIZE, QUESTIONS_PER_ROUND } from "../lib/config.ts";
 import { createGame, gameReducer, type GameState } from "../lib/game.ts";
@@ -61,10 +62,10 @@ test("unbekannte Genres fallen auf alle zurück", () => {
 });
 
 test("schnellere Antworten geben mehr Punkte", () => {
-  assert.equal(pointsFor(999), MAX_POINTS);
-  assert.ok(pointsFor(8) > pointsFor(3));
-  assert.equal(pointsFor(0), 50);
-  assert.equal(pointsFor(-1), 50);
+  assert.equal(pointsFor(999, 10), MAX_POINTS);
+  assert.ok(pointsFor(8, 10) > pointsFor(3, 10));
+  assert.equal(pointsFor(0, 10), 50);
+  assert.equal(pointsFor(-1, 10), 50);
 });
 
 function start(state: GameState) {
@@ -141,4 +142,17 @@ test("kaputte gespeicherte Daten werden ignoriert", () => {
   assert.deepEqual(parseEntries('[null,{"name":1}]'), []);
   assert.equal(parseEntries(JSON.stringify([entry("Test", 10)])).length, 1);
   assert.equal(cleanName("  Anna   Lena  "), "Anna Lena");
+});
+
+test("der Katalog ist vollständig und verrät keine Lösung", () => {
+  const catalog: Song[] = JSON.parse(readFileSync("data/songs.json", "utf8"));
+
+  assert.equal(new Set(catalog.map((song) => song.id)).size, catalog.length);
+  assert.equal(new Set(catalog.map((song) => song.title)).size, catalog.length);
+
+  for (const song of catalog) {
+    assert.ok(existsSync(`public${song.file}`), `${song.file} fehlt`);
+    assert.match(song.file, /^\/audio\/t\d+\.mp3$/);
+    assert.ok(song.composer && song.rights && song.durationSeconds > 0, song.id);
+  }
 });

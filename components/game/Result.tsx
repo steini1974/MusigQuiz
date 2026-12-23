@@ -24,7 +24,7 @@ export default function Result({
 }: ResultProps) {
   const entries = useHighscore();
   const [name, setName] = useState(readLastName);
-  const [saved, setSaved] = useState(false);
+  const [saved, setSaved] = useState<boolean | null>(null);
 
   function save(event: FormEvent) {
     event.preventDefault();
@@ -32,8 +32,9 @@ export default function Result({
     const cleaned = cleanName(name);
     if (!cleaned) return;
 
-    saveHighscore({ name: cleaned, score, genre, playedAt: new Date().toISOString() });
-    setSaved(true);
+    setSaved(
+      saveHighscore({ name: cleaned, score, genre, playedAt: new Date().toISOString() })
+    );
   }
 
   return (
@@ -51,9 +52,9 @@ export default function Result({
         </p>
       </section>
 
-      {saved ? (
+      {saved !== null ? (
         <p role="status" className="text-lg font-bold">
-          {t.result.saved}
+          {saved ? t.result.saved : t.result.notSaved}
         </p>
       ) : (
         entries !== null &&

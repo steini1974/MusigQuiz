@@ -3,7 +3,6 @@
 import Link from "next/link";
 import { useMemo, useReducer } from "react";
 import { songs } from "@/data";
-import { SNIPPET_SECONDS } from "@/lib/config";
 import { createGame, gameReducer } from "@/lib/game";
 import { t } from "@/lib/i18n";
 import { buildRound } from "@/lib/round";
@@ -37,7 +36,10 @@ export default function Game({
     }),
     []
   );
-  const { audioRef, remaining, isPlaying, play, stop } = useSnippet(question.media.url, handlers);
+  const { audioRef, remaining, isPlaying, isInterrupted, play, resume, stop } = useSnippet(
+    question.media,
+    handlers
+  );
 
   function start() {
     dispatch({ type: "load" });
@@ -55,7 +57,7 @@ export default function Game({
     // Direkt im Tipp weiterspielen, sonst blockiert das iPhone den Ton.
     if (!isLast) {
       dispatch({ type: "load" });
-      play(state.questions[state.index + 1].media.url);
+      play(state.questions[state.index + 1].media);
     }
   }
 
@@ -96,7 +98,10 @@ export default function Game({
 
           <Countdown
             phase={phase}
-            remaining={phase === "ready" || phase === "loading" ? SNIPPET_SECONDS : remaining}
+            remaining={
+              phase === "ready" || phase === "loading" ? question.media.durationSeconds : remaining
+            }
+            duration={question.media.durationSeconds}
             isCorrect={isCorrect}
             points={state.points}
             correctAnswer={question.correctAnswer}
@@ -119,6 +124,10 @@ export default function Game({
           {answered ? (
             <button type="button" onClick={next} className={actionClass}>
               {isLast ? t.game.result : t.game.next}
+            </button>
+          ) : isPlaying && isInterrupted ? (
+            <button type="button" onClick={resume} className={actionClass}>
+              {t.game.resume}
             </button>
           ) : phase === "timeUp" ? (
             <button

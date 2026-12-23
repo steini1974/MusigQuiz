@@ -1,10 +1,10 @@
-import { SNIPPET_SECONDS } from "@/lib/config";
 import type { GamePhase } from "@/lib/game";
 import { t } from "@/lib/i18n";
 
 type CountdownProps = {
   phase: GamePhase;
   remaining: number;
+  duration: number;
   isCorrect: boolean;
   points: number;
   correctAnswer: string;
@@ -24,6 +24,7 @@ const strips = [
 export default function Countdown({
   phase,
   remaining,
+  duration,
   isCorrect,
   points,
   correctAnswer,
@@ -31,7 +32,7 @@ export default function Countdown({
   mediaFailed,
 }: CountdownProps) {
   const answered = phase === "answered";
-  const share = remaining / SNIPPET_SECONDS;
+  const share = remaining / duration;
 
   let label = t.game.prompt;
   if (mediaFailed) label = t.game.failed;
@@ -44,7 +45,7 @@ export default function Countdown({
   }
 
   return (
-    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-40 short:gap-1.5 short:p-3 text-paper">
+    <section className="flex min-h-48 grow flex-col justify-between gap-3 overflow-hidden bg-ink p-5 short:min-h-36 short:gap-1.5 short:p-3 text-paper">
       <div role="status">
         <h1 className="font-display text-2xl short:text-xl leading-tight font-extrabold text-blush [font-stretch:75%]">
           {label}

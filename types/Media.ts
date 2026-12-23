@@ -3,4 +3,7 @@ export interface Media {
   type: "audio";
 
   url: string;
+
+  /** So lange läuft der Ausschnitt höchstens. */
+  durationSeconds: number;
 }

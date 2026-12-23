@@ -1,5 +1,10 @@
 import type { Question, Song } from "../types/index.ts";
-import { ALL_GENRES, ANSWERS_PER_QUESTION, QUESTIONS_PER_ROUND } from "./config.ts";
+import {
+  ALL_GENRES,
+  ANSWERS_PER_QUESTION,
+  QUESTIONS_PER_ROUND,
+  SNIPPET_SECONDS,
+} from "./config.ts";
 import { shuffle } from "./shuffle.ts";
 
 export function listGenres(songs: readonly Song[]): string[] {
@@ -34,7 +39,11 @@ export function buildRound(
 
       return {
         id: song.id,
-        media: { type: "audio" as const, url: song.file },
+        media: {
+          type: "audio" as const,
+          url: song.file,
+          durationSeconds: Math.min(SNIPPET_SECONDS, song.durationSeconds),
+        },
         answers: shuffle([song.title, ...wrongAnswers], random),
         correctAnswer: song.title,
         composer: song.composer,

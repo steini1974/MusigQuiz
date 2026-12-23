@@ -18,14 +18,15 @@ function read(key: string): string | null {
   }
 }
 
-function write(key: string, value: string) {
+function write(key: string, value: string): boolean {
   try {
     window.localStorage.setItem(key, value);
   } catch {
-    return;
+    return false;
   }
 
   listeners.forEach((listener) => listener());
+  return true;
 }
 
 function subscribe(listener: () => void) {
@@ -49,9 +50,13 @@ export function useHighscore(): HighscoreEntry[] | null {
   return useMemo(() => (raw === null ? null : parseEntries(raw)), [raw]);
 }
 
-export function saveHighscore(entry: HighscoreEntry) {
-  write(ENTRIES_KEY, JSON.stringify(addEntry(parseEntries(read(ENTRIES_KEY)), entry)));
+/** Meldet, ob der Browser das Speichern zugelassen hat. */
+export function saveHighscore(entry: HighscoreEntry): boolean {
+  const entries = addEntry(parseEntries(read(ENTRIES_KEY)), entry);
+  const saved = write(ENTRIES_KEY, JSON.stringify(entries));
   write(NAME_KEY, entry.name);
+
+  return saved;
 }
 
 export function readLastName(): string {

@@ -69,9 +69,10 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
         return state;
       }
 
-      const isCorrect = action.answer === state.questions[state.index].correctAnswer;
+      const question = state.questions[state.index];
+      const isCorrect = action.answer === question.correctAnswer;
       const remaining = state.phase === "playing" ? action.remainingSeconds : 0;
-      const points = isCorrect ? pointsFor(remaining) : 0;
+      const points = isCorrect ? pointsFor(remaining, question.media.durationSeconds) : 0;
 
       return {
         ...state,

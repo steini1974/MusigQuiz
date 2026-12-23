@@ -13,7 +13,7 @@ const en: Messages = {
   genres: {
     alle: "All mixed",
     klassik: "Classical",
-    "oper-ballett": "Opera & ballet",
+    "oper-ballett": "Opera, ballet & stage",
     volkslied: "Folk & children's songs",
     weihnachten: "Christmas",
   },
@@ -26,6 +26,7 @@ const en: Messages = {
     start: "Start clip",
     loading: "Loading …",
     playing: "Playing …",
+    resume: "Keep listening",
     replay: "Listen again",
     next: "Next question",
     result: "See result",
@@ -47,6 +48,7 @@ const en: Messages = {
     name: "Your name",
     save: "Save",
     saved: "Saved.",
+    notSaved: "This browser doesn't allow saving.",
     again: "Play again",
     home: "Change genre",
   },
@@ -55,7 +57,8 @@ const en: Messages = {
     back: "Back",
     title: "Music & rights",
     intro:
-      "All melodies in the quiz are in the public domain. The recordings were made for BeatRush.",
+      "All melodies in the quiz are in the public domain. Recordings made for BeatRush. Sounds: FluidR3 GM by Frank Wen, MIT license.",
+    composerDied: (year) => `Composer † ${year}, work in the public domain`,
     privacy:
       "Your high score stays on this device. BeatRush doesn't send it anywhere and doesn't track you.",
   },
