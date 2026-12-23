@@ -2,15 +2,18 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LOAD_TIMEOUT_MS } from "@/lib/config";
-import type { Media } from "@/types";
+import type { AudioMedia } from "@/types";
 
-type SnippetHandlers = {
+export type ClockHandlers = {
   onPlaying: () => void;
   onTimeUp: () => void;
+};
+
+type SnippetHandlers = ClockHandlers & {
   onError: () => void;
 };
 
-function remainingOf(media: Media, audio: HTMLAudioElement): number {
+function remainingOf(media: AudioMedia, audio: HTMLAudioElement): number {
   const elapsed = Math.max(0, audio.currentTime - media.startSeconds);
 
   return Math.max(0, media.durationSeconds - elapsed);
@@ -18,14 +21,14 @@ function remainingOf(media: Media, audio: HTMLAudioElement): number {
 
 /**
  * Spielt einen Ausschnitt ab und misst die Restzeit an der Tonspur selbst.
- * Stockt der Ton, steht damit auch die Uhr still.
+ * Stockt der Ton, steht damit auch die Uhr still. Ohne Medium bleibt er stumm.
  */
-export function useSnippet(media: Media, handlers: SnippetHandlers) {
+export function useSnippet(media: AudioMedia | null, handlers: SnippetHandlers) {
   // Ein einziges Element für die ganze Runde: iOS erlaubt den Ton erst nach einem Tipp.
   const audioRef = useRef<HTMLAudioElement | null>(null);
   // Zählt jeden Start und jeden eigenen Stopp. Ein Abbruch mit alter Nummer war gewollt.
   const attemptRef = useRef(0);
-  const [remaining, setRemaining] = useState(media.durationSeconds);
+  const [remaining, setRemaining] = useState(media?.durationSeconds ?? 0);
   const [isPlaying, setIsPlaying] = useState(false);
   /** Von aussen angehalten, etwa durch einen Anruf. */
   const [isInterrupted, setIsInterrupted] = useState(false);
@@ -42,7 +45,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
   }, []);
 
   useEffect(() => {
-    if (!isPlaying) return;
+    if (!isPlaying || !media) return;
 
     const timer = window.setInterval(() => {
       const audio = audioRef.current;
@@ -64,7 +67,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
 
   async function play(source = media) {
     const audio = audioRef.current;
-    if (!audio) return;
+    if (!audio || !source) return;
 
     if (audio.getAttribute("src") !== source.url || audio.readyState < 2) {
       audio.src = source.url;
@@ -105,7 +108,7 @@ export function useSnippet(media: Media, handlers: SnippetHandlers) {
   function stop() {
     attemptRef.current++;
     const audio = audioRef.current;
-    const left = audio ? remainingOf(media, audio) : 0;
+    const left = audio && media ? remainingOf(media, audio) : 0;
 
     audio?.pause();
     setIsPlaying(false);

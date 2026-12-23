@@ -5,7 +5,7 @@ import { useState } from "react";
 import StripeMark from "@/components/brand/StripeMark";
 import Wordmark from "@/components/brand/Wordmark";
 import HighscoreList from "@/components/home/HighscoreList";
-import OwnSongsLink from "@/components/home/OwnSongsLink";
+import EightiesLinks from "@/components/home/EightiesLinks";
 import { genreLabel, t } from "@/lib/i18n";
 
 export default function StartScreen({ genres }: { genres: string[] }) {
@@ -29,7 +29,7 @@ export default function StartScreen({ genres }: { genres: string[] }) {
           {t.home.subtitle}
         </p>
 
-        <OwnSongsLink />
+        <EightiesLinks />
 
         <div
           role="group"

@@ -13,6 +13,8 @@ type ResultProps = {
   correctCount: number;
   total: number;
   onRestart: () => void;
+  /** Das Ergebnis ist gespeichert oder verlassen und wird nicht mehr gebraucht. */
+  onDone?: () => void;
 };
 
 export default function Result({
@@ -21,6 +23,7 @@ export default function Result({
   correctCount,
   total,
   onRestart,
+  onDone,
 }: ResultProps) {
   const entries = useHighscore();
   const [name, setName] = useState(readLastName);
@@ -35,6 +38,7 @@ export default function Result({
     setSaved(
       saveHighscore({ name: cleaned, score, genre, playedAt: new Date().toISOString() }),
     );
+    onDone?.();
   }
 
   return (
@@ -96,6 +100,7 @@ export default function Result({
           </button>
           <Link
             href="/"
+            onClick={onDone}
             className="flex min-h-14 items-center justify-center bg-paper text-lg font-bold tablet:min-h-18 tablet:text-2xl wide:short:min-h-11"
           >
             {t.result.home}

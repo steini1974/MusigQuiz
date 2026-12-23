@@ -30,6 +30,16 @@ Es braucht keine Zugangsdaten und keine externen Dienste.
 
 Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speicher des Browsers (IndexedDB) und werden nie übertragen. Der Code dazu liegt in `lib/collection/` und `components/collection/`. `data/hits-80er.json` hilft beim Erkennen der Songs. Warum es keine eingebauten Hits gibt, steht in [docs/80er-entscheid.md](docs/80er-entscheid.md).
 
+## Weitere 80er-Spiele
+
+| Spiel | Seite | Code | Daten |
+| --- | --- | --- | --- |
+| Jahr raten | `/jahr-raten` | `lib/year/`, `components/year/` | `data/jahr-raten.json` |
+| Emoji-80er | `/emoji-80er` | `lib/emojiRound.ts`, `components/emoji/` | `data/emoji-80er.json` |
+| DJ-Modus | `/dj` | `lib/dj/`, `components/dj/` | `data/hits-80er.json` |
+
+Die Songs öffnet ein gewöhnlicher Link auf die YouTube-Suche. BeatRush bettet nichts ein und lädt nichts von YouTube. «Jahr raten» und der DJ-Modus speichern jeden Schritt auf dem Gerät, damit der Wechsel zu YouTube den Stand nicht löscht. Der Entscheid steht in [docs/weitere-ideen.md](docs/weitere-ideen.md).
+
 ## Neue Melodie
 
 1. Tondatei mit neutralem Namen nach `public/audio/` legen, zum Beispiel `t41.mp3`.

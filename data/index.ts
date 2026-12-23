@@ -1,4 +1,15 @@
-import type { Song } from "@/types";
+import type { EmojiPuzzle, Hit, Song } from "@/types";
+import emojiJson from "./emoji-80er.json";
+import hitsJson from "./hits-80er.json";
+import numberOnesJson from "./jahr-raten.json";
 import songsJson from "./songs.json";
 
 export const songs: Song[] = songsJson;
+
+/** Bekannte 80er-Hits mit Erscheinungsjahr, ungefähr. */
+export const hits: Hit[] = hitsJson;
+
+/** Nummer-1-Hits der Schweizer Hitparade mit dem Jahr an der Spitze. */
+export const numberOnes: Hit[] = numberOnesJson;
+
+export const emojiPuzzles: EmojiPuzzle[] = emojiJson;

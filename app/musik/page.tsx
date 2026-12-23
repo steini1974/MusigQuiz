@@ -6,6 +6,9 @@ import { listGenres } from "@/lib/round";
 
 export const metadata: Metadata = { title: "Musik & Rechte · BeatRush" };
 
+const YEAR_SOURCE_URL =
+  "https://en.wikipedia.org/wiki/List_of_number-one_singles_of_the_1980s_(Switzerland)";
+
 export default function MusicPage() {
   return (
     <main className="screen gap-4">
@@ -19,6 +22,18 @@ export default function MusicPage() {
 
       <p>{t.music.intro}</p>
       <p>{t.music.privacy}</p>
+      <p>{t.music.youtube}</p>
+      <p>
+        {t.music.yearSource}{" "}
+        <a
+          href={YEAR_SOURCE_URL}
+          target="_blank"
+          rel="noopener"
+          className="font-bold underline underline-offset-4"
+        >
+          {t.music.yearSourceName}
+        </a>
+      </p>
 
       <div className="grid items-start gap-4 md:grid-cols-2">
         {sortGenres(listGenres(songs)).map((genre) => (

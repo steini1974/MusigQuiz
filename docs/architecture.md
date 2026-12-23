@@ -24,6 +24,7 @@ Beispiele:
 
 - AnswerButton zeigt Antworten an.
 - useSnippet spielt Audio und misst die Zeit.
+- useSilentClock misst die Zeit bei Rätseln ohne Ton.
 - Score berechnet Punkte.
 
 Keine Komponente übernimmt mehrere Aufgaben.
@@ -161,6 +162,7 @@ Zum Beispiel:
 
 - round (stellt Fragen zusammen)
 - game (Ablauf einer Runde)
+- year/game (Jahr raten) und dj/game (DJ-Modus), jeweils mit eigenem Ablauf
 - score
 - highscore
 - i18n

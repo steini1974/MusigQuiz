@@ -24,3 +24,23 @@ export const OWN_SONGS_GENRE = "meine-80er";
 
 /** Eigene Songs starten nicht am Anfang, sondern bei diesem Anteil der Länge. */
 export const OWN_SONG_START = 0.3;
+
+/** Kürzel der weiteren 80er-Spiele im Highscore. */
+export const YEAR_GENRE = "jahr-raten";
+export const EMOJI_GENRE = "emoji-80er";
+
+/** Auswahl bei «Jahr raten». */
+export const YEARS = [1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989];
+
+/** Punkte bei «Jahr raten», nach Abstand zum richtigen Jahr. */
+export const YEAR_POINTS = [100, 60, 30];
+
+/** Bei «Emoji-80er» läuft die Zeit ohne Ton. */
+export const EMOJI_SECONDS = 10;
+
+export const DJ_MIN_PLAYERS = 2;
+export const DJ_MAX_PLAYERS = 8;
+/** Ungefähre Länge eines DJ-Spiels. Alle sind gleich oft DJ. */
+export const DJ_TARGET_SONGS = 10;
+export const DJ_GUESS_SECONDS = 30;
+export const DJ_POINTS = { title: 2, artist: 1, year: 1 };

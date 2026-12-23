@@ -3,10 +3,17 @@ import type { Messages } from "./de";
 const en: Messages = {
   home: {
     subtitle: "Recognize songs faster than everyone else.",
+    eighties: "80s hits",
+    year: "Guess the year",
+    yearHint: "With real hits",
+    emoji: "Emoji 80s",
+    emojiHint: "Puzzles without sound",
+    dj: "DJ mode",
+    djHint: "For 2 to 8 people",
     ownSongs: "My 80s",
-    ownSongsHint: "Play with your own songs",
+    ownSongsHint: "With your own songs",
     ownSongsReady: (count) => (count === 1 ? "1 song ready" : `${count} songs ready`),
-    genre: "Genre",
+    genre: "Melodies",
     play: "Play",
     highscore: "High scores",
     noHighscore: "Still empty. Play the first round!",
@@ -21,6 +28,8 @@ const en: Messages = {
     weihnachten: "Christmas",
     synthpop: "Synthpop remix",
     "meine-80er": "My 80s",
+    "jahr-raten": "Guess the year",
+    "emoji-80er": "Emoji 80s",
   },
 
   game: {
@@ -28,7 +37,10 @@ const en: Messages = {
     question: (current, total) => `Question ${current} of ${total}`,
     points: (points) => `${points} points`,
     prompt: "What are you hearing?",
+    promptSilent: "Which hit is this?",
     start: "Start clip",
+    startSilent: "Start puzzle",
+    choose: "Choose an answer",
     loading: "Loading …",
     playing: "Playing …",
     resume: "Keep listening",
@@ -55,7 +67,67 @@ const en: Messages = {
     saved: "Saved.",
     notSaved: "This browser doesn't allow saving.",
     again: "Play again",
-    home: "Change genre",
+    home: "Back to start",
+  },
+
+  youtube: "Listen on YouTube",
+
+  year: {
+    title: "Guess the year",
+    prompt: "When was this number 1 in Switzerland?",
+    answer: (year) => `Number 1 in Switzerland: ${year}`,
+    choose: "Tap a year",
+    exact: "Spot on!",
+    off: (years) => (years === 1 ? "One year off" : `${years} years off`),
+  },
+
+  dj: {
+    title: "DJ mode",
+    intro:
+      "One person is the DJ and plays the song, the others guess. The DJ changes after every song.",
+    private: "Intended for private gatherings.",
+    name: "Name",
+    add: "Add",
+    remove: (name) => `Remove ${name}`,
+    nameTaken: "This name is already taken.",
+    needPlayers: "You need at least 2 people.",
+    plan: (songs, times) =>
+      `${songs} songs, everyone is DJ ${times === 1 ? "once" : `${times} times`}.`,
+    start: "Let's go",
+    song: (current, total) => `Song ${current} of ${total}`,
+    handover: (name) => `Hand the device to ${name}`,
+    handoverHint: (name) => `Only ${name} may see the next song.`,
+    takeDevice: (name) => `I'm ${name}`,
+    secret: (name) => `For ${name} only`,
+    help: "Play the song for free on YouTube, from a CD, or hum it.",
+    copy: "Copy title",
+    copied: "Copied",
+    copyFailed: "Not possible here",
+    otherSong: "Different song",
+    musicPlays: "Music is playing",
+    alreadyHeard: "Already heard and guessed",
+    alreadyHeardHint:
+      "YouTube often stops when you return to BeatRush. In that case, let the others guess first.",
+    guess: "Which song is this?",
+    guessHint: "Call out title, artist and year.",
+    timeUp: "Time's up!",
+    reveal: "Reveal",
+    who: (name) => `${name}, who knew it?`,
+    categories: {
+      title: "Title, 2 points",
+      artist: "Artist, 1 point",
+      year: "Year, 1 point",
+    },
+    yearHint: "One year off counts too.",
+    next: "Next song",
+    ranking: "See ranking",
+    result: "Ranking",
+    points: (points) => (points === 1 ? "1 point" : `${points} points`),
+    again: "Play again",
+    changePlayers: "Change names",
+    abort: "Quit game",
+    confirmAbort: "Really quit? The score will be lost.",
+    keepPlaying: "Keep playing",
   },
 
   own: {
@@ -100,7 +172,11 @@ const en: Messages = {
       "All included melodies are in the public domain. Recordings made for BeatRush. Sounds: FluidR3 GM by Frank Wen, MIT license.",
     composerDied: (year) => `Composer † ${year}, work in the public domain`,
     privacy:
-      "Your own songs and your high score stay on this device. BeatRush doesn't send them anywhere and doesn't track you.",
+      "Your own songs, the names and all scores stay on this device. BeatRush doesn't send them anywhere and doesn't track you.",
+    youtube:
+      "“Listen on YouTube” opens YouTube with a search for the song. YouTube's own terms and privacy policy apply there.",
+    yearSource: "Source of the years in “Guess the year”:",
+    yearSourceName: "Wikipedia, number-one singles of the 1980s in Switzerland",
   },
 };
 
