@@ -21,8 +21,12 @@ export default function MusicPage() {
       </h1>
 
       <p>{t.music.intro}</p>
-      <p>{t.music.privacy}</p>
-      <p>{t.music.youtube}</p>
+      <p>
+        {t.music.privacy}{" "}
+        <Link href="/datenschutz" className="font-bold underline underline-offset-4">
+          {t.privacy.title}
+        </Link>
+      </p>
       <p>
         {t.music.yearSource}{" "}
         <a

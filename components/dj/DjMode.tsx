@@ -2,10 +2,11 @@
 
 import { useState } from "react";
 import TapGuard from "@/components/game/TapGuard";
-import { hits } from "@/data";
+import { findVideo, hits } from "@/data";
 import { createDjGame, parseDjGame, parseNames, type DjGameState } from "@/lib/dj/game";
 import { readStorage, removeStorage, writeStorage } from "@/lib/storage";
 import { useHydrated } from "@/lib/useHydrated";
+import { readYouTubeConsent } from "@/lib/useYouTubeConsent";
 import DjGame from "./DjGame";
 import DjSetup from "./DjSetup";
 
@@ -14,6 +15,11 @@ const NAMES_KEY = "beatrush.dj.names";
 
 function saveGame(game: DjGameState) {
   writeStorage(GAME_KEY, JSON.stringify(game));
+}
+
+/** Nur wer den Player ablehnt, bekommt auch Songs ohne Video. */
+function availableSongs() {
+  return readYouTubeConsent() === "declined" ? hits : hits.filter(findVideo);
 }
 
 export default function DjMode() {
@@ -29,7 +35,7 @@ function DjTable() {
   function start(players: string[]) {
     writeStorage(NAMES_KEY, JSON.stringify(players));
     setNames(players);
-    setGame(createDjGame(players, hits));
+    setGame(createDjGame(players, availableSongs()));
     setRound(round + 1);
   }
 

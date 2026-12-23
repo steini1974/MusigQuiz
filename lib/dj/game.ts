@@ -35,13 +35,15 @@ export interface DjGameState {
   queue: Hit[];
   /** Ende der Ratezeit als Zeitstempel, damit sie auch ein Neuladen übersteht. */
   guessUntil: number;
+  /** Der DJ behält das Gerät, weil der Player darauf läuft. Der Song bleibt sichtbar. */
+  djHolds: boolean;
   awards: DjAwards;
 }
 
 export type DjGameAction =
   | { type: "takeDevice" }
   | { type: "otherSong" }
-  | { type: "musicPlays"; now: number }
+  | { type: "musicPlays"; now: number; djHolds: boolean }
   | { type: "reveal" }
   | { type: "toggleAward"; category: DjCategory; player: number }
   | { type: "next" };
@@ -69,6 +71,7 @@ export function createDjGame(
     phase: "handover",
     queue: shuffle(hits, random),
     guessUntil: 0,
+    djHolds: false,
     awards: NO_AWARDS,
   };
 }
@@ -112,6 +115,7 @@ export function djGameReducer(state: DjGameState, action: DjGameAction): DjGameS
             ...state,
             phase: "guessing",
             guessUntil: action.now + DJ_GUESS_SECONDS * 1000,
+            djHolds: action.djHolds,
           }
         : state;
 
@@ -192,7 +196,10 @@ export function parseDjGame(raw: string | null): DjGameState | null {
       [awards.title, awards.artist, awards.year].every((list) => list.every(isPlayer));
     if (!isValid) return null;
 
-    return phase === "secret" ? { ...state, phase: "handover" } : state;
+    const djHolds = state.djHolds === true;
+    const showsSong = phase === "secret" || (phase === "guessing" && djHolds);
+
+    return { ...state, djHolds, phase: showsSong ? "handover" : phase };
   } catch {
     return null;
   }

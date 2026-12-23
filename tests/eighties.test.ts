@@ -25,8 +25,9 @@ import {
   yearPoints,
   yearScore,
 } from "../lib/year/game.ts";
-import { youtubeSearchUrl } from "../lib/youtube.ts";
-import type { EmojiPuzzle, Hit } from "../types/index.ts";
+import { createVideoFinder } from "../lib/videos.ts";
+import { youtubeEmbedUrl, youtubeSearchUrl } from "../lib/youtube.ts";
+import type { EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
 
 function readData<T>(name: string): T {
   return JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
@@ -109,7 +110,7 @@ test("im DJ-Modus sind alle gleich oft DJ und kein Song kommt doppelt", () => {
       played.push(state.queue[0]);
       state = run(
         state,
-        { type: "musicPlays", now: 0 },
+        { type: "musicPlays", now: 0, djHolds: false },
         { type: "reveal" },
         { type: "next" },
       );
@@ -164,7 +165,10 @@ test("nach dem Neuladen ist die Lösung zu und der Stand noch da", () => {
   assert.equal(reload(secret)?.phase, "handover");
   assert.deepEqual(reload(secret)?.queue[0], secret.queue[0]);
 
-  const guessing = run(secret, { type: "musicPlays", now: 1000 });
+  const held = run(secret, { type: "musicPlays", now: 1000, djHolds: true });
+  assert.equal(reload(held)?.phase, "handover");
+
+  const guessing = run(secret, { type: "musicPlays", now: 1000, djHolds: false });
   assert.deepEqual(reload(guessing), guessing);
   assert.equal(guessing.guessUntil, 31000);
 
@@ -178,4 +182,34 @@ test("Namen sind eindeutig und werden sicher gelesen", () => {
   assert.equal(isNameTaken(["Anna"], "Ann"), false);
   assert.deepEqual(parseNames('["A",1,"","B"]'), ["A", "B"]);
   assert.deepEqual(parseNames("{}"), []);
+});
+
+const videos = readData<SongVideo[]>("youtube-videos");
+
+test("jedes Video gehört zu einem bekannten Song", () => {
+  const findVideo = createVideoFinder(videos);
+  const found = new Set([...hits, ...numberOnes].map(findVideo));
+
+  for (const video of videos) {
+    assert.match(video.videoId, /^[\w-]{11}$/);
+    assert.equal(typeof video.showsYear, "boolean");
+    assert.ok(found.has(video), `${video.title}, ${video.artist}`);
+  }
+});
+
+test("Videos werden trotz anderer Schreibweise gefunden, der Player startet nicht selbst", () => {
+  const video = { title: "Take On Me", artist: "a-ha", videoId: "abc", showsYear: false };
+  const findVideo = createVideoFinder([video]);
+
+  assert.equal(findVideo({ title: "Take on me", artist: "A-ha" }), video);
+  assert.equal(findVideo({ title: "Take On Me", artist: "Andere" }), undefined);
+  assert.match(youtubeEmbedUrl("abc"), /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc/);
+  assert.doesNotMatch(youtubeEmbedUrl("abc"), /autoplay/);
+});
+
+test("«Jahr raten» hat genug Videos, deren Titel kein Jahr verrät", () => {
+  const findVideo = createVideoFinder(videos);
+  const playable = numberOnes.filter((song) => findVideo(song)?.showsYear === false);
+
+  assert.ok(playable.length >= 30, `nur ${playable.length}`);
 });
