@@ -1,23 +1,18 @@
-export type Song = {
-  id: number;
-  genre: string;
-  audio: string;
+/** Ein Titel aus data/songs.json. */
+export interface Song {
+  /** Neutral gehalten, damit der Dateiname die Lösung nicht verrät. */
+  id: string;
+
   title: string;
-  artist: string;
-  options: string[];
-  correct: string;
-};
 
-type Question = {
-  song: string;
-  searchQuery: string;
-  options: string[];
-  correct: string;
+  composer: string;
 
-  youtube?: {
-    videoId: string;
-    startSeconds: number;
-    endSeconds: number;
-    muted: boolean;
-  };
-};
+  genre: string;
+
+  file: string;
+
+  durationSeconds: number;
+
+  /** Schutzstatus in einem kurzen Text, sichtbar auf der Seite «Musik & Rechte». */
+  rights: string;
+}

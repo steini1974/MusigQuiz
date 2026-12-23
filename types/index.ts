@@ -1,3 +1,4 @@
-export * from "./Media";
-export * from "./Question";
-export * from "./GameState";
+export * from "./Media.ts";
+export * from "./Question.ts";
+export * from "./Score.ts";
+export * from "./Song.ts";

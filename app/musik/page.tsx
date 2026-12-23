@@ -1,0 +1,44 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { songs } from "@/data";
+import { genreLabel, t } from "@/lib/i18n";
+import { listGenres } from "@/lib/round";
+
+export const metadata: Metadata = { title: "Musik & Rechte · BeatRush" };
+
+export default function MusicPage() {
+  return (
+    <main className="screen gap-4">
+      <Link href="/" className="flex min-h-11 items-center self-start font-bold">
+        {t.music.back}
+      </Link>
+
+      <h1 className="font-display text-4xl leading-tight font-extrabold [font-stretch:75%]">
+        {t.music.title}
+      </h1>
+
+      <p>{t.music.intro}</p>
+      <p>{t.music.privacy}</p>
+
+      {listGenres(songs).map((genre) => (
+        <section key={genre} className="bg-paper p-5">
+          <h2 className="font-display text-2xl font-extrabold [font-stretch:75%]">
+            {genreLabel(genre)}
+          </h2>
+
+          <ul className="mt-3 flex flex-col gap-4">
+            {songs
+              .filter((song) => song.genre === genre)
+              .map((song) => (
+                <li key={song.id}>
+                  <p className="font-bold">{song.title}</p>
+                  <p>{song.composer}</p>
+                  <p className="text-sm text-ink-soft">{song.rights}</p>
+                </li>
+              ))}
+          </ul>
+        </section>
+      ))}
+    </main>
+  );
+}
