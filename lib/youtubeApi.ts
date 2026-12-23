@@ -1,6 +1,7 @@
 /** Der Teil der IFrame Player API, den BeatRush braucht. */
 export interface YouTubeApiPlayer {
   loadVideoById(video: { videoId: string; startSeconds: number }): void;
+  playVideo(): void;
   cueVideoById(videoId: string): void;
   pauseVideo(): void;
   getCurrentTime(): number;
@@ -11,6 +12,7 @@ interface PlayerEvents {
   onReady: () => void;
   onStateChange: (event: { data: number }) => void;
   onError: () => void;
+  onAutoplayBlocked: () => void;
 }
 
 interface YouTubeApi {

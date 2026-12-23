@@ -1,5 +1,6 @@
 "use client";
 
+import { flushSync } from "react-dom";
 import AnswerButton from "@/components/game/AnswerButton";
 import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
@@ -101,7 +102,8 @@ function OriginalRound() {
           <button
             type="button"
             disabled={!answered}
-            onClick={() => dispatch({ type: "next" })}
+            // Der nächste Song startet noch im Tipp, sonst sperrt das iPhone den Ton.
+            onClick={() => flushSync(() => dispatch({ type: "next" }))}
             className={actionClass}
           >
             {!answered

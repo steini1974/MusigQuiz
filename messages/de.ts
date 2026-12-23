@@ -81,11 +81,13 @@ const de = {
 
   youtube: {
     open: "Auf YouTube öffnen",
-    fallback: "Läuft das Video nicht? Öffne es auf YouTube.",
+    fallback: "Läuft nicht? Auf YouTube öffnen",
     search: "Auf YouTube anhören",
     consent:
       "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     accept: "Einverstanden, Player laden",
+    play: "Song abspielen",
+    tapPlay: "Tippe im Player auf Play",
     decline: "Lieber ohne Player",
     enable: "Player einschalten",
     terms: "YouTube-Nutzungsbedingungen",
@@ -110,17 +112,15 @@ const de = {
   title: {
     needsPlayer: "Dieses Spiel braucht den YouTube-Player.",
     warmup: "Zuerst ein Probelied",
-    warmupHint: "Starte es im Player und stell die Lautstärke ein.",
-    warmedUp: "Ich höre etwas",
+    warmupHint: "Spiel es ab und stell die Lautstärke ein.",
+    playSample: "Probelied abspielen",
     readyHint:
-      "Tippe auf Los und dreh das Handy um oder schliess die Augen. Nach dem Song ertönt ein Signal.",
+      "Der Song startet sofort. Schliess die Augen und tippe auf Los, oder dreh das Handy gleich danach um. Am Schluss ertönt ein Signal.",
     go: "Los",
     lookAway: "Handy umdrehen oder Augen zu!",
-    listening: "Nicht schauen, nur hören!",
     choose: "Welcher Song war das?",
     failed: "Der Song startet nicht.",
     failedHint: "Versuch es nochmals oder überspring ihn. Du verlierst keine Punkte.",
-    tapPlay: "Tippe beim nächsten Versuch selbst auf Play, falls nichts läuft.",
     apiFailed: "YouTube lädt nicht. Bist du online?",
     skip: "Song überspringen",
     songs: "Das waren die Songs",
@@ -239,7 +239,7 @@ const de = {
     device:
       "BeatRush speichert Namen, Punkte, Songs und deine Zustimmung nur auf deinem Gerät.",
     youtube:
-      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Bei «Titel raten» lädt zusätzlich ein Skript von YouTube, das den Player steuert. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Zusätzlich lädt ein Skript von YouTube, das den Player steuert. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     consent: {
       granted: "Du hast dem YouTube-Player zugestimmt.",
       declined: "Der YouTube-Player ist ausgeschaltet.",

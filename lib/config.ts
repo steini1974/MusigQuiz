@@ -40,15 +40,17 @@ export const YEAR_POINTS = [100, 60, 30];
 /** Punkte pro richtige Antwort bei «Original raten». */
 export const ORIGINAL_POINTS = 100;
 
-/** «Titel raten»: Zeit zum Umdrehen, Beginn und Länge des Ausschnitts. */
-export const TITLE_COUNTDOWN_SECONDS = 5;
+/** So lange darf ein Video zum Anlaufen brauchen, bevor der Hinweis auf Play kommt. */
+export const START_HINT_MS = 3000;
+
+/** «Titel raten»: Beginn und Länge des Ausschnitts. */
 export const TITLE_START_SECONDS = 40;
 export const TITLE_LISTEN_SECONDS = 20;
 export const TITLE_POINTS = 100;
 /** So lange darf der Song stillstehen, auch wegen Werbung, bevor er als defekt gilt. */
 export const TITLE_STALL_MS = 40000;
 /** So lange wartet das Spiel, wenn der Song gar nie zu laufen beginnt. */
-export const TITLE_NO_START_MS = 15000;
+export const TITLE_NO_START_MS = 30000;
 
 /** So viele Fehler beenden den «Zeitstrahl». */
 export const TIMELINE_MISTAKES = 3;

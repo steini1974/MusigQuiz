@@ -30,6 +30,18 @@ export default function VideoPanel({
   const consent = useYouTubeConsent();
   const showsPlayer = videoId !== undefined && consent !== "declined";
 
+  const link = (
+    <YouTubeLink
+      song={song}
+      videoId={videoId}
+      className={
+        showsPlayer
+          ? "ml-auto flex min-h-8 items-center self-end text-right text-sm font-bold underline underline-offset-4 tablet:text-lg"
+          : `text-ink ${secondaryActionClass}`
+      }
+    />
+  );
+
   return (
     <section className={`${panelClass} ${className}`}>
       {/* Neben dem Player ist wenig Platz: Dort ersetzt die Auflösung die Frage. */}
@@ -61,20 +73,19 @@ export default function VideoPanel({
         </p>
       </div>
 
-      <div className="flex flex-col gap-1">
-        {videoId && (
-          <YouTubePlayer videoId={videoId} title={`${song.title}, ${song.artist}`} />
-        )}
-        <YouTubeLink
-          song={song}
-          videoId={videoId}
-          className={
-            showsPlayer
-              ? "flex min-h-8 items-center self-end text-sm font-bold underline underline-offset-4 tablet:text-lg"
-              : `text-ink ${secondaryActionClass}`
-          }
-        />
-      </div>
+      {videoId ? (
+        <div className="flex flex-col gap-1">
+          <YouTubePlayer
+            videoId={videoId}
+            title={`${song.title}, ${song.artist}`}
+            startsNext
+          >
+            {link}
+          </YouTubePlayer>
+        </div>
+      ) : (
+        link
+      )}
       {!showsPlayer && (
         <div role="status" className="min-h-18 short:min-h-14 tablet:min-h-24">
           {verdict}

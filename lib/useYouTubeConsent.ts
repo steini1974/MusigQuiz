@@ -7,6 +7,11 @@ import { readStorage, writeStorage } from "./storage";
 export type YouTubeConsent = "unknown" | "granted" | "declined";
 
 const STORAGE_KEY = "beatrush.youtube";
+/**
+ * Gehört zum heutigen Text der Zustimmung. Bei einer wesentlichen Änderung des
+ * Texts erhöhen, dann fragt BeatRush alle nochmals, die zugestimmt haben.
+ */
+const GRANTED = "granted-2";
 
 const listeners = new Set<() => void>();
 
@@ -16,9 +21,10 @@ let unsaved: YouTubeConsent = "unknown";
 export function readYouTubeConsent(): YouTubeConsent {
   const saved = readStorage(STORAGE_KEY);
 
-  return saved === "granted" || saved === "declined" || saved === "unknown"
-    ? saved
-    : unsaved;
+  if (saved === GRANTED) return "granted";
+  if (saved === "declined" || saved === "unknown") return saved;
+  // Eine Zustimmung zu einem älteren Text gilt nicht mehr.
+  return saved === null ? unsaved : "unknown";
 }
 
 function subscribe(listener: () => void) {
@@ -33,7 +39,7 @@ function subscribe(listener: () => void) {
 
 export function setYouTubeConsent(consent: YouTubeConsent) {
   unsaved = consent;
-  writeStorage(STORAGE_KEY, consent);
+  writeStorage(STORAGE_KEY, consent === "granted" ? GRANTED : consent);
   listeners.forEach((listener) => listener());
 }
 

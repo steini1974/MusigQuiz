@@ -82,11 +82,13 @@ const en: Messages = {
 
   youtube: {
     open: "Open on YouTube",
-    fallback: "Video not playing? Open it on YouTube.",
+    fallback: "Not playing? Open on YouTube",
     search: "Listen on YouTube",
     consent:
       "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. YouTube may also store cookies or similar data on your device. By using the player, you accept the YouTube Terms of Service.",
     accept: "Agree and load player",
+    play: "Play song",
+    tapPlay: "Tap play in the player",
     decline: "Continue without player",
     enable: "Turn on player",
     terms: "YouTube Terms of Service",
@@ -111,17 +113,15 @@ const en: Messages = {
   title: {
     needsPlayer: "This game needs the YouTube player.",
     warmup: "First, a test song",
-    warmupHint: "Start it in the player and set the volume.",
-    warmedUp: "I can hear it",
+    warmupHint: "Play it and set the volume.",
+    playSample: "Play test song",
     readyHint:
-      "Tap Go, then turn your phone over or close your eyes. A signal sounds after the song.",
+      "The song starts right away. Close your eyes and tap Go, or turn your phone over straight after. A signal sounds at the end.",
     go: "Go",
     lookAway: "Turn over your phone or close your eyes!",
-    listening: "Don't look, just listen!",
     choose: "Which song was that?",
     failed: "The song won't start.",
     failedHint: "Try again or skip it. You won't lose any points.",
-    tapPlay: "On the next try, tap play yourself if nothing starts.",
     apiFailed: "YouTube won't load. Are you online?",
     skip: "Skip song",
     songs: "These were the songs",
@@ -235,7 +235,7 @@ const en: Messages = {
     title: "Privacy",
     device: "BeatRush stores names, scores, songs and your consent only on your device.",
     youtube:
-      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). YouTube may also store cookies or similar data on your device. “Guess the title” additionally loads a script from YouTube that controls the player. By using the player, you accept the YouTube Terms of Service.",
+      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). YouTube may also store cookies or similar data on your device. A script from YouTube that controls the player is loaded as well. By using the player, you accept the YouTube Terms of Service.",
     consent: {
       granted: "You have agreed to the YouTube player.",
       declined: "The YouTube player is turned off.",
