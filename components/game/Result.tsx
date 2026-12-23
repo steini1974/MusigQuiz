@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { MAX_NAME_LENGTH } from "@/lib/config";
 import { cleanName, qualifies } from "@/lib/highscore";
 import { genreLabel, t } from "@/lib/i18n";
@@ -16,6 +16,8 @@ type ResultProps = {
   onRestart: () => void;
   /** Das Ergebnis ist gespeichert oder verlassen und wird nicht mehr gebraucht. */
   onDone?: () => void;
+  /** Weitere Angaben unter den Knöpfen. */
+  children?: ReactNode;
 };
 
 export default function Result({
@@ -25,6 +27,7 @@ export default function Result({
   total,
   onRestart,
   onDone,
+  children,
 }: ResultProps) {
   const entries = useHighscore();
   const [name, setName] = useState(readLastName);
@@ -110,6 +113,7 @@ export default function Result({
               {t.result.home}
             </Link>
           </div>
+          {children}
         </div>
       </main>
     </TapGuard>

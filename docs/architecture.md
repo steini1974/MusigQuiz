@@ -163,6 +163,7 @@ Zum Beispiel:
 - round (stellt Fragen zusammen)
 - game (Ablauf einer Runde)
 - untimed (Runde ohne Uhr, für Jahr raten und Original raten)
+- titleGame (Titel raten) und timeline (Zeitstrahl)
 - dj/game (Ablauf im DJ-Modus)
 - score
 - highscore

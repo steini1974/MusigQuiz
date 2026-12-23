@@ -5,7 +5,7 @@ import Result from "@/components/game/Result";
 import Verdict from "@/components/game/Verdict";
 import { actionClass, gameScreenClass } from "@/components/game/styles";
 import VideoPanel from "@/components/youtube/VideoPanel";
-import { findVideo, numberOnes } from "@/data";
+import { findYearSafeVideo, numberOnes } from "@/data";
 import { YEAR_GENRE, YEARS } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { removeStorage } from "@/lib/storage";
@@ -20,23 +20,15 @@ import {
   yearPoints,
   yearScore,
 } from "@/lib/yearRound";
-import type { Hit } from "@/types";
 
 const STORAGE_KEY = "beatrush.year";
-
-/** Videos, deren Titel ein Jahr nennt, würden die Lösung verraten. */
-function usableVideo(song: Hit) {
-  const video = findVideo(song);
-
-  return video?.showsYear ? undefined : video;
-}
 
 /** Nur wer den Player ablehnt, bekommt auch Songs ohne Video. */
 function pickSongs() {
   const songs =
     readYouTubeConsent() === "declined"
       ? numberOnes
-      : numberOnes.filter((song) => usableVideo(song));
+      : numberOnes.filter((song) => findYearSafeVideo(song));
 
   return pickYearSongs(songs);
 }
@@ -68,7 +60,7 @@ function YearRound() {
   const answered = guess !== undefined;
   const points = answered ? yearPoints(guess, song.year) : 0;
 
-  const video = usableVideo(song);
+  const video = findYearSafeVideo(song);
 
   let ground = "bg-ground";
   if (answered) ground = points > 0 ? "bg-lime" : "bg-blush";

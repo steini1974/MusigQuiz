@@ -8,6 +8,10 @@ const de = {
     emojiHint: "Rätsel ohne Ton",
     dj: "DJ-Modus",
     djHint: "Für 2 bis 8 Personen",
+    title: "Titel raten",
+    titleHint: "Nur hören, nicht schauen",
+    timeline: "Zeitstrahl",
+    timelineHint: "Hits nach Jahr ordnen",
     original: "Original raten",
     originalHint: "Wer sang es zuerst?",
     melodies: "Melodien",
@@ -34,6 +38,7 @@ const de = {
     "jahr-raten": "Jahr raten",
     "emoji-80er": "Emoji-80er",
     "original-raten": "Original raten",
+    "titel-raten": "Titel raten",
   } as Record<string, string>,
 
   game: {
@@ -101,6 +106,42 @@ const de = {
     prompt: "Von wem ist das Original?",
     answer: (name: string) => `Original: ${name}`,
     wrong: "Leider falsch",
+  },
+
+  title: {
+    needsPlayer: "Dieses Spiel braucht den YouTube-Player.",
+    warmup: "Zuerst ein Probelied",
+    warmupHint: "Starte es im Player und stell die Lautstärke ein.",
+    warmedUp: "Ich höre etwas",
+    readyHint:
+      "Tippe auf Los und dreh das Handy um oder schliess die Augen. Nach dem Song ertönt ein Signal.",
+    go: "Los",
+    lookAway: "Handy umdrehen oder Augen zu!",
+    listening: "Nicht schauen, nur hören!",
+    choose: "Welcher Song war das?",
+    failed: "Der Song startet nicht.",
+    failedHint: "Versuch es nochmals oder überspring ihn. Du verlierst keine Punkte.",
+    apiFailed: "YouTube lädt nicht. Bist du online?",
+    skip: "Song überspringen",
+    songs: "Das waren die Songs",
+    skipped: "übersprungen",
+  },
+
+  timeline: {
+    prompt: "Wo gehört dieser Hit hin?",
+    promptHint: "Es zählt das Jahr, in dem er in der Schweiz Nummer 1 war.",
+    here: "Hier einordnen",
+    score: (count: number) => `${count} richtig`,
+    mistakes: (count: number, max: number) => `${count} von ${max} Fehlern`,
+    title: "Dein Zeitstrahl",
+    correct: "Passt!",
+    wrong: "Passt nicht",
+    next: "Nächster Hit",
+    over: "Spiel vorbei!",
+    all: "Alle Hits eingeordnet!",
+    placed: "richtig eingeordnet",
+    record: (count: number) => `Dein Rekord: ${count}`,
+    newRecord: "Neuer Rekord!",
   },
 
   dj: {

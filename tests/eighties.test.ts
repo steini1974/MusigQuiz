@@ -25,6 +25,23 @@ import {
 } from "../lib/yearRound.ts";
 import { normalize } from "../lib/collection/match.ts";
 import { buildOriginalRound, parseOriginalRound } from "../lib/originalRound.ts";
+import {
+  fits,
+  isTimelineOver,
+  parseTimeline,
+  timelineReducer,
+  timelineScore,
+  type TimelineState,
+} from "../lib/timeline.ts";
+import {
+  buildTitleRound,
+  createTitleGame,
+  titleCorrectCount,
+  titleGameReducer,
+  titlePlayedCount,
+  type TitleGameAction,
+  type TitleGameState,
+} from "../lib/titleGame.ts";
 import { createVideoFinder } from "../lib/videos.ts";
 import { youtubeEmbedUrl, youtubeSearchUrl } from "../lib/youtube.ts";
 import type { Cover, EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
@@ -40,7 +57,9 @@ const puzzles = readData<EmojiPuzzle[]>("emoji-80er");
 test("die 80er-Listen sind vollständig und ohne Doppel", () => {
   for (const list of [hits, numberOnes, puzzles]) {
     assert.equal(new Set(list.map((s) => `${s.title} ${s.artist}`)).size, list.length);
-    assert.ok(list.every((song) => song.title && song.artist && YEARS.includes(song.year)));
+    assert.ok(
+      list.every((song) => song.title && song.artist && YEARS.includes(song.year)),
+    );
   }
   assert.ok(puzzles.every((puzzle) => puzzle.emoji));
 });
@@ -151,11 +170,10 @@ test("Titel und Interpret gehen an eine Person, das Jahr an mehrere, nichts an d
 test("bei Gleichstand teilen sich alle den Rang", () => {
   const state = { ...createDjGame(["A", "B", "C"], hits), scores: [1, 4, 4] };
 
-  assert.deepEqual(ranking(state).map(({ name, rank }) => `${rank}${name}`), [
-    "1B",
-    "1C",
-    "3A",
-  ]);
+  assert.deepEqual(
+    ranking(state).map(({ name, rank }) => `${rank}${name}`),
+    ["1B", "1C", "3A"],
+  );
 });
 
 test("nach dem Neuladen ist die Lösung zu und der Stand noch da", () => {
@@ -203,7 +221,10 @@ test("Videos werden trotz anderer Schreibweise gefunden, der Player startet nich
 
   assert.equal(findVideo({ title: "Take on me", artist: "A-ha" }), video);
   assert.equal(findVideo({ title: "Take On Me", artist: "Andere" }), undefined);
-  assert.match(youtubeEmbedUrl("abc"), /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc/);
+  assert.match(
+    youtubeEmbedUrl("abc"),
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc/,
+  );
   assert.doesNotMatch(youtubeEmbedUrl("abc"), /autoplay/);
 });
 
@@ -252,4 +273,71 @@ test("ein gespeicherter Stand beim Original wird geprüft", () => {
 
   assert.deepEqual(parseOriginalRound(JSON.stringify(round)), round);
   assert.equal(parseOriginalRound('{"questions":[{}],"guesses":[],"index":0}'), null);
+});
+
+test("«Titel raten»: Probelied kommt nicht vor, übersprungene Songs zählen nicht", () => {
+  const round = buildTitleRound(videos, hits);
+  assert.equal(round.questions.length, 10);
+  assert.ok(round.samples.length > 0);
+  assert.ok(round.questions.every(({ video }) => !round.samples.includes(video)));
+  assert.ok(round.questions.every(({ answers }) => new Set(answers).size === 4));
+
+  const play = (state: TitleGameState, ...actions: TitleGameAction[]) =>
+    actions.reduce(titleGameReducer, state);
+  let state = play(createTitleGame(round), { type: "go" });
+  assert.equal(state.phase, "warmup");
+
+  state = play(state, { type: "warmedUp" });
+  for (const [index, { correctAnswer }] of round.questions.entries()) {
+    state = play(state, { type: "go" }, { type: "listen" });
+    state =
+      index === 0
+        ? play(state, { type: "failed" }, { type: "skip" })
+        : play(
+            state,
+            { type: "heard" },
+            { type: "answer", answer: index === 1 ? "falsch" : correctAnswer },
+            { type: "next" },
+          );
+  }
+
+  assert.equal(state.phase, "finished");
+  assert.equal(titlePlayedCount(state), 9);
+  assert.equal(titleCorrectCount(state), 8);
+});
+
+test("Zeitstrahl: gleiches Jahr passt auf beide Seiten, drei Fehler beenden", () => {
+  const song = (year: number, title = `${year}`) => ({ title, artist: "X", year });
+  const placed = [song(1982), song(1985)];
+
+  assert.deepEqual(
+    [0, 1, 2].map((at) => fits(placed, song(1985, "neu"), at)),
+    [false, true, true],
+  );
+  assert.ok(fits(placed, song(1980), 0));
+  assert.ok(!fits(placed, song(1980), 1));
+
+  let state: TimelineState = {
+    placed,
+    queue: [song(1983), song(1980), song(1981), song(1989)],
+    mistakes: 0,
+    isCorrect: null,
+  };
+  state = timelineReducer(state, { type: "place", position: 1 });
+  assert.deepEqual(
+    state.placed.map(({ year }) => year),
+    [1982, 1983, 1985],
+  );
+  assert.equal(timelineReducer(state, { type: "place", position: 0 }), state);
+
+  for (let mistake = 1; mistake <= 3; mistake++) {
+    state = timelineReducer(state, { type: "next" });
+    const wrong = state.queue[0].year === 1989 ? 0 : 3;
+    state = timelineReducer(state, { type: "place", position: wrong });
+    assert.equal(state.mistakes, mistake);
+    assert.equal(isTimelineOver(state), mistake === 3);
+  }
+  assert.equal(timelineScore(state), 2);
+  assert.deepEqual(parseTimeline(JSON.stringify(state)), state);
+  assert.equal(parseTimeline('{"placed":[]}'), null);
 });

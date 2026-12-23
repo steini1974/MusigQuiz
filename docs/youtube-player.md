@@ -23,4 +23,4 @@ Der eingebettete Player ist vertretbar, wenn Beatrush die [YouTube-Regeln](https
 
 ## Datenstand
 - Videotitel und Kanal sind über die YouTube-Schnittstelle oEmbed abgefragt, teils aus Zwischenspeichern. Überwiegend sind es offizielle Kanäle. Ob jedes Video in der Schweiz und eingebettet läuft, ist nicht geprüft. Darum steht immer ein Link daneben.
-- Die Originale in `original-raten.json` sind aus dem Gedächtnis zusammengestellt.
+- Die 15 Originale in `original-raten.json` hat der Test-Thread mit der englischen Wikipedia verglichen. «La Bamba» (ältere Aufnahme als Ritchie Valens) und «Girls Just Want to Have Fun» (nur Demo belegt) sind gestrichen. Namen im Feld `avoid` dürfen nicht als falsche Antwort erscheinen, ebenso nie der Interpret der laufenden Coverversion.

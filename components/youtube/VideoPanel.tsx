@@ -2,6 +2,7 @@
 
 import type { ReactNode } from "react";
 import {
+  compactTitleClass,
   panelClass,
   panelHeadingClass,
   secondaryActionClass,
@@ -30,11 +31,14 @@ export default function VideoPanel({
   return (
     <section className={panelClass}>
       {/* Neben dem Player ist wenig Platz: Dort ersetzt die Auflösung die Frage. */}
-      <div role="status" className={showsPlayer ? "min-h-15 tablet:min-h-24" : ""}>
+      <div
+        role="status"
+        className={showsPlayer ? "min-h-15 tablet:min-h-24 wide:short:min-h-12" : ""}
+      >
         {(showsPlayer && verdict) || <h1 className={panelHeadingClass}>{prompt}</h1>}
       </div>
 
-      <div>
+      <div className={showsPlayer ? compactTitleClass : ""}>
         <p
           className={`font-display leading-none font-black [font-stretch:62%] hyphens-auto break-words ${
             showsPlayer
@@ -46,7 +50,9 @@ export default function VideoPanel({
         </p>
         <p
           className={`leading-tight font-semibold ${
-            showsPlayer ? "mt-1 tablet:text-2xl" : "mt-2 text-lg tablet:text-3xl"
+            showsPlayer
+              ? "mt-1 tablet:text-2xl wide:short:mt-0"
+              : "mt-2 text-lg tablet:text-3xl"
           }`}
         >
           {song.artist}

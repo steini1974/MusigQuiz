@@ -12,6 +12,8 @@ export default function GameLinks() {
 
   const games = [
     { href: "/jahr-raten", title: t.home.year, hint: t.home.yearHint },
+    { href: "/titel-raten", title: t.home.title, hint: t.home.titleHint },
+    { href: "/zeitstrahl", title: t.home.timeline, hint: t.home.timelineHint },
     { href: "/original", title: t.home.original, hint: t.home.originalHint },
     { href: "/emoji-80er", title: t.home.emoji, hint: t.home.emojiHint },
     { href: "/dj", title: t.home.dj, hint: t.home.djHint },

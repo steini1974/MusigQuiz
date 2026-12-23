@@ -1,5 +1,5 @@
 import { createVideoFinder } from "@/lib/videos";
-import type { Cover, EmojiPuzzle, Hit, Song } from "@/types";
+import type { Cover, EmojiPuzzle, Hit, Song, SongVideo } from "@/types";
 import emojiJson from "./emoji-80er.json";
 import hitsJson from "./hits-80er.json";
 import numberOnesJson from "./jahr-raten.json";
@@ -17,8 +17,18 @@ export const numberOnes: Hit[] = numberOnesJson;
 
 export const emojiPuzzles: EmojiPuzzle[] = emojiJson;
 
+/** Songs mit einem Video auf YouTube. */
+export const videos: SongVideo[] = videosJson;
+
 /** Das Video zu einem Song, falls eines bekannt ist. */
-export const findVideo = createVideoFinder(videosJson);
+export const findVideo = createVideoFinder(videos);
 
 /** Bekannte Coverversionen der 80er mit ihrem Original. */
 export const covers: Cover[] = coversJson;
+
+/** Videos, deren Titel ein Jahr nennt, würden bei Fragen nach dem Jahr die Lösung verraten. */
+export function findYearSafeVideo(song: Hit): SongVideo | undefined {
+  const video = findVideo(song);
+
+  return video?.showsYear ? undefined : video;
+}

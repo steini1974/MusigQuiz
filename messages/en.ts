@@ -10,6 +10,10 @@ const en: Messages = {
     emojiHint: "Puzzles without sound",
     dj: "DJ mode",
     djHint: "For 2 to 8 people",
+    title: "Guess the title",
+    titleHint: "Just listen, don't look",
+    timeline: "Timeline",
+    timelineHint: "Sort hits by year",
     original: "Guess the original",
     originalHint: "Who sang it first?",
     melodies: "Melodies",
@@ -35,6 +39,7 @@ const en: Messages = {
     "jahr-raten": "Guess the year",
     "emoji-80er": "Emoji 80s",
     "original-raten": "Guess the original",
+    "titel-raten": "Guess the title",
   },
 
   game: {
@@ -101,6 +106,42 @@ const en: Messages = {
     prompt: "Who made the original?",
     answer: (name) => `Original: ${name}`,
     wrong: "Sorry, wrong",
+  },
+
+  title: {
+    needsPlayer: "This game needs the YouTube player.",
+    warmup: "First, a test song",
+    warmupHint: "Start it in the player and set the volume.",
+    warmedUp: "I can hear it",
+    readyHint:
+      "Tap Go, then turn your phone over or close your eyes. A signal sounds after the song.",
+    go: "Go",
+    lookAway: "Turn over your phone or close your eyes!",
+    listening: "Don't look, just listen!",
+    choose: "Which song was that?",
+    failed: "The song won't start.",
+    failedHint: "Try again or skip it. You won't lose any points.",
+    apiFailed: "YouTube won't load. Are you online?",
+    skip: "Skip song",
+    songs: "These were the songs",
+    skipped: "skipped",
+  },
+
+  timeline: {
+    prompt: "Where does this hit belong?",
+    promptHint: "What counts is the year it was number 1 in Switzerland.",
+    here: "Place here",
+    score: (count) => `${count} correct`,
+    mistakes: (count, max) => `${count} of ${max} mistakes`,
+    title: "Your timeline",
+    correct: "It fits!",
+    wrong: "Doesn't fit",
+    next: "Next hit",
+    over: "Game over!",
+    all: "All hits placed!",
+    placed: "placed correctly",
+    record: (count) => `Your record: ${count}`,
+    newRecord: "New record!",
   },
 
   dj: {

@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { t } from "@/lib/i18n";
 import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
 import { youtubeSearchUrl, youtubeWatchUrl } from "@/lib/youtube";
@@ -10,10 +11,13 @@ export default function YouTubeLink({
   song,
   videoId,
   className,
+  children,
 }: {
   song: SongName;
   videoId?: string;
   className: string;
+  /** Eigener Text statt des üblichen Hinweises. */
+  children?: ReactNode;
 }) {
   const consent = useYouTubeConsent();
 
@@ -28,7 +32,7 @@ export default function YouTubeLink({
       rel="noopener"
       className={className}
     >
-      {label}
+      {children ?? label}
     </a>
   );
 }
