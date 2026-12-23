@@ -24,6 +24,8 @@ export function useYouTubePlayer(firstVideoId: string, handlers: PlayerHandlers 
   const containerRef = useRef<HTMLDivElement | null>(null);
   const playerRef = useRef<YouTubeApiPlayer | null>(null);
   const handlersRef = useRef(handlers);
+  /** Gewünscht, während der Player noch lädt. */
+  const waitingIdRef = useRef<string | null>(null);
   const hintTimerRef = useRef<number | undefined>(undefined);
   const [status, setStatus] = useState<"loading" | "ready" | "failed">("loading");
   const [hasStarted, setHasStarted] = useState(false);
@@ -64,6 +66,8 @@ export function useYouTubePlayer(firstVideoId: string, handlers: PlayerHandlers 
 
               window.clearTimeout(readyTimeout);
               playerRef.current = player;
+              // Der Tipp ist vorbei, darum nur bereitlegen und nicht starten.
+              if (waitingIdRef.current) player.cueVideoById(waitingIdRef.current);
               setStatus("ready");
             },
             onStateChange: ({ data }) => {
@@ -110,12 +114,20 @@ export function useYouTubePlayer(firstVideoId: string, handlers: PlayerHandlers 
     () => ({
       /** Startet das geladene Video. */
       play() {
-        playerRef.current?.playVideo();
+        if (!playerRef.current) return;
+
+        playerRef.current.playVideo();
         expectStart();
       },
       /** Wechselt das Video und startet es. */
       load(videoId: string, startSeconds = 0) {
-        playerRef.current?.loadVideoById({ videoId, startSeconds });
+        const player = playerRef.current;
+        if (!player) {
+          waitingIdRef.current = videoId;
+          return;
+        }
+
+        player.loadVideoById({ videoId, startSeconds });
         expectStart();
       },
       /** Wechselt das Video, ohne es zu starten. */
@@ -123,7 +135,8 @@ export function useYouTubePlayer(firstVideoId: string, handlers: PlayerHandlers 
         window.clearTimeout(hintTimerRef.current);
         setNeedsTap(false);
         setHasStarted(false);
-        playerRef.current?.cueVideoById(videoId);
+        if (playerRef.current) playerRef.current.cueVideoById(videoId);
+        else waitingIdRef.current = videoId;
       },
       pause() {
         window.clearTimeout(hintTimerRef.current);
