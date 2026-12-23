@@ -69,7 +69,17 @@ const de = {
     home: "Zur Startseite",
   },
 
-  youtube: "Auf YouTube anhören",
+  youtube: {
+    open: "Auf YouTube öffnen",
+    search: "Auf YouTube anhören",
+    consent:
+      "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+    accept: "Einverstanden, Player laden",
+    decline: "Lieber ohne Player",
+    enable: "Player einschalten",
+    terms: "YouTube-Nutzungsbedingungen",
+    googlePrivacy: "Datenschutz von Google",
+  },
 
   year: {
     title: "Jahr raten",
@@ -99,6 +109,7 @@ const de = {
     handoverHint: (name: string) => `Nur ${name} darf den nächsten Song sehen.`,
     takeDevice: (name: string) => `Ich bin ${name}`,
     secret: (name: string) => `Nur für ${name}`,
+    helpPlayer: "Starte den Song. Nur du darfst den Bildschirm sehen.",
     help: "Spiel den Song kostenlos über YouTube, ab CD oder summ ihn.",
     copy: "Titel kopieren",
     copied: "Kopiert",
@@ -169,6 +180,20 @@ const de = {
     toCollection: "Zu meinen Songs",
   },
 
+  privacy: {
+    title: "Datenschutz",
+    device:
+      "BeatRush speichert Namen, Punkte, Songs und deine Zustimmung nur auf deinem Gerät.",
+    youtube:
+      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+    consent: {
+      granted: "Du hast dem YouTube-Player zugestimmt.",
+      declined: "Der YouTube-Player ist ausgeschaltet.",
+      unknown: "Der YouTube-Player lädt erst, wenn du zustimmst.",
+    },
+    revoke: "Zustimmung widerrufen",
+  },
+
   music: {
     back: "Zurück",
     title: "Musik & Rechte",
@@ -176,9 +201,7 @@ const de = {
       "Alle mitgelieferten Melodien sind gemeinfrei. Eigene Einspielungen für BeatRush. Klänge: FluidR3 GM von Frank Wen, MIT-Lizenz.",
     composerDied: (year: string) => `Komponist † ${year}, Werk gemeinfrei`,
     privacy:
-      "Deine eigenen Songs, die Namen und alle Punkte bleiben auf diesem Gerät. BeatRush überträgt nichts davon und verfolgt dich nicht.",
-    youtube:
-      "«Auf YouTube anhören» öffnet YouTube mit einer Suche nach dem Song. Dort gelten die Bedingungen und der Datenschutz von YouTube.",
+      "Deine Songs, Namen und Punkte bleiben auf diesem Gerät. Einige Spiele nutzen YouTube. Was dabei gilt, steht unter Datenschutz.",
     yearSource: "Quelle der Jahre bei «Jahr raten»:",
     yearSourceName: "Wikipedia, Nummer-1-Hits der 1980er in der Schweiz",
   },

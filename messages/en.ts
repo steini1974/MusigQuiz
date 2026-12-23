@@ -70,7 +70,17 @@ const en: Messages = {
     home: "Back to start",
   },
 
-  youtube: "Listen on YouTube",
+  youtube: {
+    open: "Open on YouTube",
+    search: "Listen on YouTube",
+    consent:
+      "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. By using the player, you accept the YouTube Terms of Service.",
+    accept: "Agree and load player",
+    decline: "Continue without player",
+    enable: "Turn on player",
+    terms: "YouTube Terms of Service",
+    googlePrivacy: "Google Privacy Policy",
+  },
 
   year: {
     title: "Guess the year",
@@ -99,6 +109,7 @@ const en: Messages = {
     handoverHint: (name) => `Only ${name} may see the next song.`,
     takeDevice: (name) => `I'm ${name}`,
     secret: (name) => `For ${name} only`,
+    helpPlayer: "Start the song. Only you may see the screen.",
     help: "Play the song for free on YouTube, from a CD, or hum it.",
     copy: "Copy title",
     copied: "Copied",
@@ -165,6 +176,19 @@ const en: Messages = {
     toCollection: "To my songs",
   },
 
+  privacy: {
+    title: "Privacy",
+    device: "BeatRush stores names, scores, songs and your consent only on your device.",
+    youtube:
+      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). By using the player, you accept the YouTube Terms of Service.",
+    consent: {
+      granted: "You have agreed to the YouTube player.",
+      declined: "The YouTube player is turned off.",
+      unknown: "The YouTube player only loads once you agree.",
+    },
+    revoke: "Withdraw consent",
+  },
+
   music: {
     back: "Back",
     title: "Music & rights",
@@ -172,9 +196,7 @@ const en: Messages = {
       "All included melodies are in the public domain. Recordings made for BeatRush. Sounds: FluidR3 GM by Frank Wen, MIT license.",
     composerDied: (year) => `Composer † ${year}, work in the public domain`,
     privacy:
-      "Your own songs, the names and all scores stay on this device. BeatRush doesn't send them anywhere and doesn't track you.",
-    youtube:
-      "“Listen on YouTube” opens YouTube with a search for the song. YouTube's own terms and privacy policy apply there.",
+      "Your songs, names and scores stay on this device. Some games use YouTube. The privacy page explains what applies.",
     yearSource: "Source of the years in “Guess the year”:",
     yearSourceName: "Wikipedia, number-one singles of the 1980s in Switzerland",
   },

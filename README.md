@@ -38,7 +38,9 @@ Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speic
 | Emoji-80er | `/emoji-80er` | `lib/emojiRound.ts`, `components/emoji/` | `data/emoji-80er.json` |
 | DJ-Modus | `/dj` | `lib/dj/`, `components/dj/` | `data/hits-80er.json` |
 
-Die Songs öffnet ein gewöhnlicher Link auf die YouTube-Suche. BeatRush bettet nichts ein und lädt nichts von YouTube. «Jahr raten» und der DJ-Modus speichern jeden Schritt auf dem Gerät, damit der Wechsel zu YouTube den Stand nicht löscht. Der Entscheid steht in [docs/weitere-ideen.md](docs/weitere-ideen.md).
+Den Ton liefert ein eingebetteter YouTube-Player (`components/youtube/`). Er lädt erst nach einer Zustimmung, die auf dem Gerät bleibt und unter `/datenschutz` widerrufen werden kann. Geprüfte Videos stehen in `data/youtube-videos.json`. Ohne Video oder ohne Zustimmung bleibt ein Link auf YouTube. Regeln für den Player: [docs/youtube-player.md](docs/youtube-player.md).
+
+«Jahr raten» und der DJ-Modus speichern jeden Schritt auf dem Gerät, damit der Wechsel zu YouTube den Stand nicht löscht. Weitere Ideen: [docs/weitere-ideen.md](docs/weitere-ideen.md).
 
 ## Neue Melodie
 

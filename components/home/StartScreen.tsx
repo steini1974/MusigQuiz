@@ -66,12 +66,14 @@ export default function StartScreen({ genres }: { genres: string[] }) {
         <div className="mx-auto max-w-[31.5rem] tablet:max-w-[40rem]">
           <HighscoreList />
 
-          <Link
-            href="/musik"
-            className="mt-3 inline-flex min-h-11 items-center text-base underline underline-offset-4"
-          >
-            {t.home.music}
-          </Link>
+          <div className="mt-3 flex gap-6 text-base underline underline-offset-4">
+            <Link href="/musik" className="flex min-h-11 items-center">
+              {t.home.music}
+            </Link>
+            <Link href="/datenschutz" className="flex min-h-11 items-center">
+              {t.privacy.title}
+            </Link>
+          </div>
         </div>
       </div>
     </main>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import YouTubeLink from "@/components/game/YouTubeLink";
+import YouTubeLink from "@/components/youtube/YouTubeLink";
 import {
   actionClass,
   linkButtonClass,
@@ -13,11 +13,16 @@ import type { Hit } from "@/types";
 /** Knöpfe, die nur der DJ sieht. */
 export default function SecretActions({
   song,
+  videoId,
+  hasPlayer,
   onOtherSong,
   onMusicPlays,
   onAlreadyHeard,
 }: {
   song: Hit;
+  videoId?: string;
+  /** Der Song läuft in BeatRush, niemand muss die App verlassen. */
+  hasPlayer: boolean;
   onOtherSong: () => void;
   onMusicPlays: () => void;
   onAlreadyHeard: () => void;
@@ -35,7 +40,7 @@ export default function SecretActions({
 
   return (
     <>
-      <YouTubeLink song={song} className={secondaryActionClass} />
+      <YouTubeLink song={song} videoId={videoId} className={secondaryActionClass} />
       <div className="grid grid-cols-2 gap-2 tablet:gap-3">
         <button type="button" onClick={copy} className={secondaryActionClass}>
           {copyLabel}
@@ -47,12 +52,14 @@ export default function SecretActions({
       <button type="button" onClick={onMusicPlays} className={actionClass}>
         {t.dj.musicPlays}
       </button>
-      <div>
-        <button type="button" onClick={onAlreadyHeard} className={linkButtonClass}>
-          {t.dj.alreadyHeard}
-        </button>
-        <p className="text-sm tablet:text-lg">{t.dj.alreadyHeardHint}</p>
-      </div>
+      {!hasPlayer && (
+        <div>
+          <button type="button" onClick={onAlreadyHeard} className={linkButtonClass}>
+            {t.dj.alreadyHeard}
+          </button>
+          <p className="text-sm tablet:text-lg">{t.dj.alreadyHeardHint}</p>
+        </div>
+      )}
     </>
   );
 }

@@ -9,30 +9,20 @@ import {
   panelClass,
   panelHeadingClass,
 } from "@/components/game/styles";
+import { findVideo } from "@/data";
 import { currentDj, djGameReducer, totalTurns, type DjGameState } from "@/lib/dj/game";
 import { t } from "@/lib/i18n";
-import type { Hit } from "@/types";
+import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
 import AbortButton from "./AbortButton";
 import Awards from "./Awards";
 import GuessClock from "./GuessClock";
 import Ranking from "./Ranking";
 import SecretActions from "./SecretActions";
+import SongPanel from "./SongPanel";
+import SongTitle from "./SongTitle";
 
 const nameClass =
   "font-display text-5xl leading-none font-black break-words [font-stretch:62%] short:text-4xl tablet:text-8xl wide:short:text-4xl";
-
-function SongTitle({ song }: { song: Hit }) {
-  return (
-    <div>
-      <p className="font-display text-4xl leading-none font-black [font-stretch:62%] hyphens-auto break-words short:text-3xl tablet:text-7xl wide:short:text-3xl">
-        {song.title}
-      </p>
-      <p className="mt-2 text-lg leading-tight font-semibold tablet:text-3xl">
-        {song.artist}, {song.year}
-      </p>
-    </div>
-  );
-}
 
 export default function DjGame({
   initialState,
@@ -46,7 +36,8 @@ export default function DjGame({
   onLeave: () => void;
 }) {
   const [state, dispatch] = useReducer(djGameReducer, initialState);
-  const { phase, players, turn, awards } = state;
+  const { phase, players, turn, awards, djHolds } = state;
+  const consent = useYouTubeConsent();
 
   useEffect(() => onChange(state), [state, onChange]);
 
@@ -62,6 +53,19 @@ export default function DjGame({
   const dj = currentDj(state);
   const djName = players[dj];
   const total = totalTurns(players.length);
+  const video = findVideo(song);
+
+  const hasPlayer = video !== undefined && consent === "granted";
+
+  const songPanel = (
+    <SongPanel
+      djName={djName}
+      song={song}
+      video={video}
+      showsPlayer={video !== undefined && consent !== "declined"}
+      guessUntil={phase === "guessing" ? state.guessUntil : null}
+    />
+  );
 
   const screens: Record<typeof phase, { panel: ReactNode; actions: ReactNode }> = {
     handover: {
@@ -88,25 +92,23 @@ export default function DjGame({
       ),
     },
     secret: {
-      panel: (
-        <>
-          <h1 className={panelHeadingClass}>{t.dj.secret(djName)}</h1>
-          <SongTitle song={song} />
-          <p className="font-semibold tablet:text-2xl">{t.dj.help}</p>
-        </>
-      ),
+      panel: songPanel,
       actions: (
         <SecretActions
           key={`${song.title} ${song.artist}`}
           song={song}
+          videoId={video?.videoId}
+          hasPlayer={hasPlayer}
           onOtherSong={() => dispatch({ type: "otherSong" })}
-          onMusicPlays={() => dispatch({ type: "musicPlays", now: Date.now() })}
+          onMusicPlays={() =>
+            dispatch({ type: "musicPlays", now: Date.now(), djHolds: hasPlayer })
+          }
           onAlreadyHeard={() => dispatch({ type: "reveal" })}
         />
       ),
     },
     guessing: {
-      panel: <GuessClock until={state.guessUntil} />,
+      panel: djHolds ? songPanel : <GuessClock until={state.guessUntil} />,
       actions: (
         <button
           type="button"

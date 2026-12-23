@@ -1,25 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import { panelHeadingClass } from "@/components/game/styles";
 import { DJ_GUESS_SECONDS } from "@/lib/config";
 import { t } from "@/lib/i18n";
-
-function secondsUntil(time: number): number {
-  const seconds = Math.ceil((time - Date.now()) / 1000);
-
-  return Math.min(DJ_GUESS_SECONDS, Math.max(0, seconds));
-}
+import { useSecondsLeft } from "@/lib/useSecondsLeft";
 
 /** Diesen Bildschirm sehen alle. Er darf den Song nicht verraten. */
 export default function GuessClock({ until }: { until: number }) {
-  const [remaining, setRemaining] = useState(() => secondsUntil(until));
-
-  useEffect(() => {
-    const timer = window.setInterval(() => setRemaining(secondsUntil(until)), 200);
-
-    return () => window.clearInterval(timer);
-  }, [until]);
+  const remaining = useSecondsLeft(until, DJ_GUESS_SECONDS);
 
   return (
     <>
