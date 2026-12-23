@@ -1,0 +1,101 @@
+[
+ {
+  "title": "Tainted Love",
+  "artist": "Soft Cell",
+  "original": "Gloria Jones",
+  "videoId": "XZVpR3Pk-r8"
+ },
+ {
+  "title": "I Love Rock 'n' Roll",
+  "artist": "Joan Jett & the Blackhearts",
+  "original": "Arrows",
+  "videoId": "wMsazR6Tnf8"
+ },
+ {
+  "title": "You Keep Me Hangin' On",
+  "artist": "Kim Wilde",
+  "original": "The Supremes",
+  "videoId": "xJZF-skCY-M"
+ },
+ {
+  "title": "Red Red Wine",
+  "artist": "UB40",
+  "original": "Neil Diamond",
+  "videoId": "zXt56MB-3vc",
+  "avoid": [
+   "Tony Tribe"
+  ]
+ },
+ {
+  "title": "I Think We're Alone Now",
+  "artist": "Tiffany",
+  "original": "Tommy James and the Shondells",
+  "videoId": "w6Q3mHyzn78"
+ },
+ {
+  "title": "Gloria",
+  "artist": "Laura Branigan",
+  "original": "Umberto Tozzi",
+  "videoId": "nNEb2k_EmMg",
+  "avoid": [
+   "Jonathan King"
+  ]
+ },
+ {
+  "title": "You Can't Hurry Love",
+  "artist": "Phil Collins",
+  "original": "The Supremes",
+  "videoId": "C9IwBJYTwQ0"
+ },
+ {
+  "title": "The Loco-Motion",
+  "artist": "Kylie Minogue",
+  "original": "Little Eva",
+  "videoId": "POWsFzSFLCE"
+ },
+ {
+  "title": "Dancing in the Street",
+  "artist": "David Bowie & Mick Jagger",
+  "original": "Martha and the Vandellas",
+  "videoId": "HasaQvHCv4w",
+  "avoid": [
+   "Marvin Gaye"
+  ]
+ },
+ {
+  "title": "If You Don't Know Me by Now",
+  "artist": "Simply Red",
+  "original": "Harold Melvin & the Blue Notes",
+  "videoId": "zTcu7MCtuTs"
+ },
+ {
+  "title": "China Girl",
+  "artist": "David Bowie",
+  "original": "Iggy Pop",
+  "videoId": "_YC3sTbAPcU"
+ },
+ {
+  "title": "Venus",
+  "artist": "Bananarama",
+  "original": "Shocking Blue",
+  "videoId": "d4-1ASpdT1Y"
+ },
+ {
+  "title": "Bette Davis Eyes",
+  "artist": "Kim Carnes",
+  "original": "Jackie DeShannon",
+  "videoId": "EPOIS5taqA8"
+ },
+ {
+  "title": "Self Control",
+  "artist": "Laura Branigan",
+  "original": "Raf",
+  "videoId": "RP0_8J7uxhs"
+ },
+ {
+  "title": "Nothing's Gonna Change My Love for You",
+  "artist": "Glenn Medeiros",
+  "original": "George Benson",
+  "videoId": "zmsdw828dwI"
+ }
+]

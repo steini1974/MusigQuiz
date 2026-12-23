@@ -1,13 +1,17 @@
 const de = {
   home: {
     subtitle: "Erkenne Songs schneller als alle anderen.",
-    eighties: "80er-Hits",
+    games: "Spiele",
     year: "Jahr raten",
     yearHint: "Mit echten Hits",
     emoji: "Emoji-80er",
     emojiHint: "Rätsel ohne Ton",
     dj: "DJ-Modus",
     djHint: "Für 2 bis 8 Personen",
+    original: "Original raten",
+    originalHint: "Wer sang es zuerst?",
+    melodies: "Melodien",
+    melodiesHint: "Klassik, Lieder und mehr",
     ownSongs: "Meine 80er",
     ownSongsHint: "Mit eigenen Songs",
     ownSongsReady: (count: number) =>
@@ -29,6 +33,7 @@ const de = {
     "meine-80er": "Meine 80er",
     "jahr-raten": "Jahr raten",
     "emoji-80er": "Emoji-80er",
+    "original-raten": "Original raten",
   } as Record<string, string>,
 
   game: {
@@ -90,6 +95,12 @@ const de = {
     exact: "Genau richtig!",
     off: (years: number) =>
       years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`,
+  },
+
+  original: {
+    prompt: "Von wem ist das Original?",
+    answer: (name: string) => `Original: ${name}`,
+    wrong: "Leider falsch",
   },
 
   dj: {

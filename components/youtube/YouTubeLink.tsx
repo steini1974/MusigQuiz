@@ -3,7 +3,7 @@
 import { t } from "@/lib/i18n";
 import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
 import { youtubeSearchUrl, youtubeWatchUrl } from "@/lib/youtube";
-import type { Hit } from "@/types";
+import type { SongName } from "@/lib/wrongAnswers";
 
 /** Öffnet das Video auf YouTube oder, wenn keines bekannt ist, die Suche. */
 export default function YouTubeLink({
@@ -11,7 +11,7 @@ export default function YouTubeLink({
   videoId,
   className,
 }: {
-  song: Hit;
+  song: SongName;
   videoId?: string;
   className: string;
 }) {

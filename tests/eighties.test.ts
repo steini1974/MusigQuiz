@@ -15,19 +15,19 @@ import {
   type DjGameState,
 } from "../lib/dj/game.ts";
 import { buildEmojiRound } from "../lib/emojiRound.ts";
+import { createRound, isFinished, untimedReducer } from "../lib/untimed.ts";
 import {
-  createYearGame,
   exactCount,
-  isFinished,
-  parseYearGame,
+  parseYearRound,
   pickYearSongs,
-  yearGameReducer,
   yearPoints,
   yearScore,
-} from "../lib/year/game.ts";
+} from "../lib/yearRound.ts";
+import { normalize } from "../lib/collection/match.ts";
+import { buildOriginalRound, parseOriginalRound } from "../lib/originalRound.ts";
 import { createVideoFinder } from "../lib/videos.ts";
 import { youtubeEmbedUrl, youtubeSearchUrl } from "../lib/youtube.ts";
-import type { EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
+import type { Cover, EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
 
 function readData<T>(name: string): T {
   return JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
@@ -75,22 +75,22 @@ test("Jahr raten zählt nach Abstand", () => {
 });
 
 test("eine Runde Jahr raten übersteht das Neuladen in jedem Schritt", () => {
-  const reload = (state: unknown) => parseYearGame(JSON.stringify(state))!;
-  let state = createYearGame(pickYearSongs(numberOnes));
-  assert.equal(yearGameReducer(state, { type: "next" }), state);
+  const reload = (state: unknown) => parseYearRound(JSON.stringify(state))!;
+  let state = createRound<Hit, number>(pickYearSongs(numberOnes));
+  assert.equal(untimedReducer(state, { type: "next" }), state);
 
-  for (const song of state.songs) {
-    state = reload(yearGameReducer(state, { type: "guess", year: song.year }));
-    assert.equal(yearGameReducer(state, { type: "guess", year: 1980 }), state);
-    state = reload(yearGameReducer(state, { type: "next" }));
+  for (const song of state.questions) {
+    state = reload(untimedReducer(state, { type: "guess", guess: song.year }));
+    assert.equal(untimedReducer(state, { type: "guess", guess: 1980 }), state);
+    state = reload(untimedReducer(state, { type: "next" }));
   }
 
   assert.ok(isFinished(state));
   assert.equal(yearScore(state), 1000);
   assert.equal(exactCount(state), 10);
-  assert.equal(parseYearGame('{"songs":[]}'), null);
-  assert.equal(parseYearGame("kaputt"), null);
-  assert.equal(parseYearGame(null), null);
+  assert.equal(parseYearRound('{"questions":[]}'), null);
+  assert.equal(parseYearRound("kaputt"), null);
+  assert.equal(parseYearRound(null), null);
 });
 
 function run(state: DjGameState, ...actions: DjGameAction[]) {
@@ -212,4 +212,44 @@ test("«Jahr raten» hat genug Videos, deren Titel kein Jahr verrät", () => {
   const playable = numberOnes.filter((song) => findVideo(song)?.showsYear === false);
 
   assert.ok(playable.length >= 30, `nur ${playable.length}`);
+});
+
+test("beim Original steht nie der Interpret des Covers oder ein strittiger Name", () => {
+  const covers = readData<Cover[]>("original-raten");
+
+  for (let run = 0; run < 100; run++) {
+    const round = buildOriginalRound(covers);
+    assert.equal(round.length, 10);
+
+    for (const { cover, answers } of round) {
+      assert.equal(new Set(answers.map(normalize)).size, 4);
+      assert.ok(answers.includes(cover.original));
+      for (const name of [cover.artist, ...(cover.avoid ?? [])]) {
+        assert.ok(!answers.map(normalize).includes(normalize(name)), name);
+      }
+    }
+  }
+
+  // Die echten Daten enthalten heute keinen solchen Fall, darum einer von Hand.
+  const names = ["A", "B", "C", "D", "E", "F"];
+  const tricky = names.map((original) => ({
+    title: original,
+    artist: "B & X",
+    original,
+    videoId: "",
+    avoid: ["C"],
+  }));
+  for (const { cover, answers } of buildOriginalRound(tricky)) {
+    const wrong = answers.filter((name) => name !== cover.original);
+    assert.ok(!wrong.includes("B") && !wrong.includes("C"));
+    assert.equal(wrong.length, 3);
+  }
+});
+
+test("ein gespeicherter Stand beim Original wird geprüft", () => {
+  const covers = readData<Cover[]>("original-raten");
+  const round = createRound(buildOriginalRound(covers));
+
+  assert.deepEqual(parseOriginalRound(JSON.stringify(round)), round);
+  assert.equal(parseOriginalRound('{"questions":[{}],"guesses":[],"index":0}'), null);
 });

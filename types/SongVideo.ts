@@ -1,4 +1,4 @@
-/** Ein Eintrag aus data/youtube-videos.json. Das Video lässt sich einbetten. */
+/** Ein Eintrag aus data/youtube-videos.json. Ob das Video eingebettet läuft, ist ungeprüft. */
 export interface SongVideo {
   title: string;
 

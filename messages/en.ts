@@ -3,13 +3,17 @@ import type { Messages } from "./de";
 const en: Messages = {
   home: {
     subtitle: "Recognize songs faster than everyone else.",
-    eighties: "80s hits",
+    games: "Games",
     year: "Guess the year",
     yearHint: "With real hits",
     emoji: "Emoji 80s",
     emojiHint: "Puzzles without sound",
     dj: "DJ mode",
     djHint: "For 2 to 8 people",
+    original: "Guess the original",
+    originalHint: "Who sang it first?",
+    melodies: "Melodies",
+    melodiesHint: "Classical, songs and more",
     ownSongs: "My 80s",
     ownSongsHint: "With your own songs",
     ownSongsReady: (count) => (count === 1 ? "1 song ready" : `${count} songs ready`),
@@ -30,6 +34,7 @@ const en: Messages = {
     "meine-80er": "My 80s",
     "jahr-raten": "Guess the year",
     "emoji-80er": "Emoji 80s",
+    "original-raten": "Guess the original",
   },
 
   game: {
@@ -90,6 +95,12 @@ const en: Messages = {
     choose: "Tap a year",
     exact: "Spot on!",
     off: (years) => (years === 1 ? "One year off" : `${years} years off`),
+  },
+
+  original: {
+    prompt: "Who made the original?",
+    answer: (name) => `Original: ${name}`,
+    wrong: "Sorry, wrong",
   },
 
   dj: {
