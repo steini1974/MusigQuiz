@@ -43,7 +43,7 @@ export default function YouTubePlayer({
       allowFullScreen
       // Ohne Herkunft verweigert YouTube das Abspielen.
       referrerPolicy="strict-origin-when-cross-origin"
-      className="mx-auto aspect-video min-h-[200px] w-full shrink-0 border-0 bg-ink-soft tablet:max-w-[60svh] wide:short:max-w-[356px]"
+      className="mx-auto aspect-video min-h-[200px] w-full shrink-0 border-0 bg-ink-soft tablet:max-w-[50svh] wide:short:max-w-[356px]"
     />
   );
 }

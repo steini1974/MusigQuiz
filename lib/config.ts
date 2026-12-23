@@ -28,12 +28,30 @@ export const OWN_SONG_START = 0.3;
 /** Kürzel der weiteren 80er-Spiele im Highscore. */
 export const YEAR_GENRE = "jahr-raten";
 export const EMOJI_GENRE = "emoji-80er";
+export const ORIGINAL_GENRE = "original-raten";
+export const TITLE_GENRE = "titel-raten";
 
 /** Auswahl bei «Jahr raten». */
 export const YEARS = [1980, 1981, 1982, 1983, 1984, 1985, 1986, 1987, 1988, 1989];
 
 /** Punkte bei «Jahr raten», nach Abstand zum richtigen Jahr. */
 export const YEAR_POINTS = [100, 60, 30];
+
+/** Punkte pro richtige Antwort bei «Original raten». */
+export const ORIGINAL_POINTS = 100;
+
+/** «Titel raten»: Zeit zum Umdrehen, Beginn und Länge des Ausschnitts. */
+export const TITLE_COUNTDOWN_SECONDS = 5;
+export const TITLE_START_SECONDS = 40;
+export const TITLE_LISTEN_SECONDS = 20;
+export const TITLE_POINTS = 100;
+/** So lange darf der Song stillstehen, auch wegen Werbung, bevor er als defekt gilt. */
+export const TITLE_STALL_MS = 40000;
+/** So lange wartet das Spiel, wenn der Song gar nie zu laufen beginnt. */
+export const TITLE_NO_START_MS = 15000;
+
+/** So viele Fehler beenden den «Zeitstrahl». */
+export const TIMELINE_MISTAKES = 3;
 
 /** Bei «Emoji-80er» läuft die Zeit ohne Ton. */
 export const EMOJI_SECONDS = 10;

@@ -15,19 +15,37 @@ import {
   type DjGameState,
 } from "../lib/dj/game.ts";
 import { buildEmojiRound } from "../lib/emojiRound.ts";
+import { createRound, isFinished, untimedReducer } from "../lib/untimed.ts";
 import {
-  createYearGame,
   exactCount,
-  isFinished,
-  parseYearGame,
+  parseYearRound,
   pickYearSongs,
-  yearGameReducer,
   yearPoints,
   yearScore,
-} from "../lib/year/game.ts";
+} from "../lib/yearRound.ts";
+import { normalize } from "../lib/collection/match.ts";
+import { buildOriginalRound, parseOriginalRound } from "../lib/originalRound.ts";
+import {
+  fits,
+  isTimelineOver,
+  parseTimeline,
+  timelineReducer,
+  timelineScore,
+  type TimelineState,
+} from "../lib/timeline.ts";
+import {
+  buildTitleRound,
+  createTitleGame,
+  titleCorrectCount,
+  titleGameReducer,
+  titlePlayedCount,
+  type TitleGameAction,
+  type TitleGameState,
+} from "../lib/titleGame.ts";
+import { startListening, trackListening } from "../lib/listening.ts";
 import { createVideoFinder } from "../lib/videos.ts";
 import { youtubeEmbedUrl, youtubeSearchUrl } from "../lib/youtube.ts";
-import type { EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
+import type { Cover, EmojiPuzzle, Hit, SongVideo } from "../types/index.ts";
 
 function readData<T>(name: string): T {
   return JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
@@ -40,7 +58,9 @@ const puzzles = readData<EmojiPuzzle[]>("emoji-80er");
 test("die 80er-Listen sind vollständig und ohne Doppel", () => {
   for (const list of [hits, numberOnes, puzzles]) {
     assert.equal(new Set(list.map((s) => `${s.title} ${s.artist}`)).size, list.length);
-    assert.ok(list.every((song) => song.title && song.artist && YEARS.includes(song.year)));
+    assert.ok(
+      list.every((song) => song.title && song.artist && YEARS.includes(song.year)),
+    );
   }
   assert.ok(puzzles.every((puzzle) => puzzle.emoji));
 });
@@ -75,22 +95,22 @@ test("Jahr raten zählt nach Abstand", () => {
 });
 
 test("eine Runde Jahr raten übersteht das Neuladen in jedem Schritt", () => {
-  const reload = (state: unknown) => parseYearGame(JSON.stringify(state))!;
-  let state = createYearGame(pickYearSongs(numberOnes));
-  assert.equal(yearGameReducer(state, { type: "next" }), state);
+  const reload = (state: unknown) => parseYearRound(JSON.stringify(state))!;
+  let state = createRound<Hit, number>(pickYearSongs(numberOnes));
+  assert.equal(untimedReducer(state, { type: "next" }), state);
 
-  for (const song of state.songs) {
-    state = reload(yearGameReducer(state, { type: "guess", year: song.year }));
-    assert.equal(yearGameReducer(state, { type: "guess", year: 1980 }), state);
-    state = reload(yearGameReducer(state, { type: "next" }));
+  for (const song of state.questions) {
+    state = reload(untimedReducer(state, { type: "guess", guess: song.year }));
+    assert.equal(untimedReducer(state, { type: "guess", guess: 1980 }), state);
+    state = reload(untimedReducer(state, { type: "next" }));
   }
 
   assert.ok(isFinished(state));
   assert.equal(yearScore(state), 1000);
   assert.equal(exactCount(state), 10);
-  assert.equal(parseYearGame('{"songs":[]}'), null);
-  assert.equal(parseYearGame("kaputt"), null);
-  assert.equal(parseYearGame(null), null);
+  assert.equal(parseYearRound('{"questions":[]}'), null);
+  assert.equal(parseYearRound("kaputt"), null);
+  assert.equal(parseYearRound(null), null);
 });
 
 function run(state: DjGameState, ...actions: DjGameAction[]) {
@@ -151,11 +171,10 @@ test("Titel und Interpret gehen an eine Person, das Jahr an mehrere, nichts an d
 test("bei Gleichstand teilen sich alle den Rang", () => {
   const state = { ...createDjGame(["A", "B", "C"], hits), scores: [1, 4, 4] };
 
-  assert.deepEqual(ranking(state).map(({ name, rank }) => `${rank}${name}`), [
-    "1B",
-    "1C",
-    "3A",
-  ]);
+  assert.deepEqual(
+    ranking(state).map(({ name, rank }) => `${rank}${name}`),
+    ["1B", "1C", "3A"],
+  );
 });
 
 test("nach dem Neuladen ist die Lösung zu und der Stand noch da", () => {
@@ -203,7 +222,10 @@ test("Videos werden trotz anderer Schreibweise gefunden, der Player startet nich
 
   assert.equal(findVideo({ title: "Take on me", artist: "A-ha" }), video);
   assert.equal(findVideo({ title: "Take On Me", artist: "Andere" }), undefined);
-  assert.match(youtubeEmbedUrl("abc"), /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc/);
+  assert.match(
+    youtubeEmbedUrl("abc"),
+    /^https:\/\/www\.youtube-nocookie\.com\/embed\/abc/,
+  );
   assert.doesNotMatch(youtubeEmbedUrl("abc"), /autoplay/);
 });
 
@@ -212,4 +234,150 @@ test("«Jahr raten» hat genug Videos, deren Titel kein Jahr verrät", () => {
   const playable = numberOnes.filter((song) => findVideo(song)?.showsYear === false);
 
   assert.ok(playable.length >= 30, `nur ${playable.length}`);
+});
+
+test("beim Original steht nie der Interpret des Covers oder ein strittiger Name", () => {
+  const covers = readData<Cover[]>("original-raten");
+
+  for (let run = 0; run < 100; run++) {
+    const round = buildOriginalRound(covers);
+    assert.equal(round.length, 10);
+
+    for (const { cover, answers } of round) {
+      assert.equal(new Set(answers.map(normalize)).size, 4);
+      assert.ok(answers.includes(cover.original));
+      for (const name of [cover.artist, ...(cover.avoid ?? [])]) {
+        assert.ok(!answers.map(normalize).includes(normalize(name)), name);
+      }
+    }
+  }
+
+  // Die echten Daten enthalten heute keinen solchen Fall, darum einer von Hand.
+  const names = ["A", "B", "C", "D", "E", "F"];
+  const tricky = names.map((original) => ({
+    title: original,
+    artist: "B & X",
+    original,
+    videoId: "",
+    avoid: ["C"],
+  }));
+  for (const { cover, answers } of buildOriginalRound(tricky)) {
+    const wrong = answers.filter((name) => name !== cover.original);
+    assert.ok(!wrong.includes("B") && !wrong.includes("C"));
+    assert.equal(wrong.length, 3);
+  }
+});
+
+test("ein gespeicherter Stand beim Original wird geprüft", () => {
+  const covers = readData<Cover[]>("original-raten");
+  const round = createRound(buildOriginalRound(covers));
+
+  assert.deepEqual(parseOriginalRound(JSON.stringify(round)), round);
+  assert.equal(parseOriginalRound('{"questions":[{}],"guesses":[],"index":0}'), null);
+});
+
+test("«Titel raten»: Probelied kommt nicht vor, übersprungene Songs zählen nicht", () => {
+  const round = buildTitleRound(videos, hits);
+  assert.equal(round.questions.length, 10);
+  assert.ok(round.samples.length > 0);
+  assert.ok(round.questions.every(({ video }) => !round.samples.includes(video)));
+  assert.ok(round.questions.every(({ answers }) => new Set(answers).size === 4));
+
+  const play = (state: TitleGameState, ...actions: TitleGameAction[]) =>
+    actions.reduce(titleGameReducer, state);
+  let state = play(createTitleGame(round), { type: "go" });
+  assert.equal(state.phase, "warmup");
+
+  state = play(state, { type: "warmedUp" });
+  for (const [index, { correctAnswer }] of round.questions.entries()) {
+    state = play(state, { type: "go" }, { type: "listen" });
+    state =
+      index === 0
+        ? play(state, { type: "failed" }, { type: "skip" })
+        : play(
+            state,
+            { type: "heard" },
+            { type: "answer", answer: index === 1 ? "falsch" : correctAnswer },
+            { type: "next" },
+          );
+  }
+
+  assert.equal(state.phase, "finished");
+  assert.equal(titlePlayedCount(state), 9);
+  assert.equal(titleCorrectCount(state), 8);
+});
+
+test("«Titel raten»: die Zeit des vorigen Videos beendet den neuen Song nicht", () => {
+  const run = (steps: [time: number, hasStarted: boolean, now: number][]) => {
+    let listening = startListening(0);
+    return steps.map(([time, hasStarted, now]) => {
+      const step = trackListening(listening, time, hasStarted, now);
+      listening = step.listening;
+      return step.result;
+    });
+  };
+
+  assert.deepEqual(
+    run([
+      [70, false, 200],
+      [70, true, 600],
+      [40, true, 800],
+      [59.9, true, 20700],
+      [60, true, 20800],
+    ]),
+    ["running", "running", "running", "running", "heard"],
+  );
+  // Startet der Song nie, wartet das Spiel weniger lang als bei einem Unterbruch.
+  assert.deepEqual(
+    run([
+      [70, false, 200],
+      [70, false, 15000],
+      [70, false, 15300],
+    ]),
+    ["running", "running", "neverStarted"],
+  );
+  assert.deepEqual(
+    run([
+      [45, true, 200],
+      [45, true, 40000],
+      [45, true, 40300],
+    ]),
+    ["running", "running", "stalled"],
+  );
+});
+
+test("Zeitstrahl: gleiches Jahr passt auf beide Seiten, drei Fehler beenden", () => {
+  const song = (year: number, title = `${year}`) => ({ title, artist: "X", year });
+  const placed = [song(1982), song(1985)];
+
+  assert.deepEqual(
+    [0, 1, 2].map((at) => fits(placed, song(1985, "neu"), at)),
+    [false, true, true],
+  );
+  assert.ok(fits(placed, song(1980), 0));
+  assert.ok(!fits(placed, song(1980), 1));
+
+  let state: TimelineState = {
+    placed,
+    queue: [song(1983), song(1980), song(1981), song(1989)],
+    mistakes: 0,
+    isCorrect: null,
+  };
+  state = timelineReducer(state, { type: "place", position: 1 });
+  assert.deepEqual(
+    state.placed.map(({ year }) => year),
+    [1982, 1983, 1985],
+  );
+  assert.equal(timelineReducer(state, { type: "place", position: 0 }), state);
+
+  for (let mistake = 1; mistake <= 3; mistake++) {
+    state = timelineReducer(state, { type: "next" });
+    const wrong = state.queue[0].year === 1989 ? 0 : 3;
+    state = timelineReducer(state, { type: "place", position: wrong });
+    assert.equal(state.mistakes, mistake);
+    assert.equal(isTimelineOver(state), mistake === 3);
+  }
+  assert.equal(timelineScore(state), 2);
+  assert.deepEqual(parseTimeline(JSON.stringify(state)), state);
+  assert.equal(parseTimeline('{"placed":[]}'), null);
 });

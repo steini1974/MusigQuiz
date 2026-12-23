@@ -162,7 +162,9 @@ Zum Beispiel:
 
 - round (stellt Fragen zusammen)
 - game (Ablauf einer Runde)
-- year/game (Jahr raten) und dj/game (DJ-Modus), jeweils mit eigenem Ablauf
+- untimed (Runde ohne Uhr, für Jahr raten und Original raten)
+- titleGame (Titel raten) und timeline (Zeitstrahl)
+- dj/game (Ablauf im DJ-Modus)
 - score
 - highscore
 - i18n

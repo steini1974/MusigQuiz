@@ -1,13 +1,21 @@
 const de = {
   home: {
     subtitle: "Erkenne Songs schneller als alle anderen.",
-    eighties: "80er-Hits",
+    games: "Spiele",
     year: "Jahr raten",
     yearHint: "Mit echten Hits",
     emoji: "Emoji-80er",
     emojiHint: "Rätsel ohne Ton",
     dj: "DJ-Modus",
     djHint: "Für 2 bis 8 Personen",
+    title: "Titel raten",
+    titleHint: "Nur hören, nicht schauen",
+    timeline: "Zeitstrahl",
+    timelineHint: "Hits nach Jahr ordnen",
+    original: "Original raten",
+    originalHint: "Wer sang es zuerst?",
+    melodies: "Melodien",
+    melodiesHint: "Klassik, Lieder und mehr",
     ownSongs: "Meine 80er",
     ownSongsHint: "Mit eigenen Songs",
     ownSongsReady: (count: number) =>
@@ -29,6 +37,8 @@ const de = {
     "meine-80er": "Meine 80er",
     "jahr-raten": "Jahr raten",
     "emoji-80er": "Emoji-80er",
+    "original-raten": "Original raten",
+    "titel-raten": "Titel raten",
   } as Record<string, string>,
 
   game: {
@@ -74,7 +84,7 @@ const de = {
     fallback: "Läuft das Video nicht? Öffne es auf YouTube.",
     search: "Auf YouTube anhören",
     consent:
-      "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+      "Zum Anhören lädt BeatRush den Player von YouTube. YouTube (Google) erhält dabei Daten wie deine IP-Adresse. YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     accept: "Einverstanden, Player laden",
     decline: "Lieber ohne Player",
     enable: "Player einschalten",
@@ -88,8 +98,50 @@ const de = {
     answer: (year: number) => `Nummer 1 in der Schweiz: ${year}`,
     choose: "Tippe auf ein Jahr",
     exact: "Genau richtig!",
-    off: (years: number) =>
-      years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`,
+    off: (years: number) => (years === 1 ? "Ein Jahr daneben" : `${years} Jahre daneben`),
+  },
+
+  original: {
+    prompt: "Von wem ist das Original?",
+    answer: (name: string) => `Original: ${name}`,
+    wrong: "Leider falsch",
+  },
+
+  title: {
+    needsPlayer: "Dieses Spiel braucht den YouTube-Player.",
+    warmup: "Zuerst ein Probelied",
+    warmupHint: "Starte es im Player und stell die Lautstärke ein.",
+    warmedUp: "Ich höre etwas",
+    readyHint:
+      "Tippe auf Los und dreh das Handy um oder schliess die Augen. Nach dem Song ertönt ein Signal.",
+    go: "Los",
+    lookAway: "Handy umdrehen oder Augen zu!",
+    listening: "Nicht schauen, nur hören!",
+    choose: "Welcher Song war das?",
+    failed: "Der Song startet nicht.",
+    failedHint: "Versuch es nochmals oder überspring ihn. Du verlierst keine Punkte.",
+    tapPlay: "Tippe beim nächsten Versuch selbst auf Play, falls nichts läuft.",
+    apiFailed: "YouTube lädt nicht. Bist du online?",
+    skip: "Song überspringen",
+    songs: "Das waren die Songs",
+    skipped: "übersprungen",
+  },
+
+  timeline: {
+    prompt: "Wo gehört dieser Hit hin?",
+    promptHint: "Es zählt das Jahr, in dem er in der Schweiz Nummer 1 war.",
+    here: "Hier einordnen",
+    score: (count: number) => `${count} richtig`,
+    mistakes: (count: number, max: number) => `${count} von ${max} Fehlern`,
+    title: "Dein Zeitstrahl",
+    correct: "Passt!",
+    wrong: "Passt nicht",
+    next: "Nächster Hit",
+    over: "Spiel vorbei!",
+    all: "Alle Hits eingeordnet!",
+    placed: "richtig eingeordnet",
+    record: (count: number) => `Dein Rekord: ${count}`,
+    newRecord: "Neuer Rekord!",
   },
 
   dj: {
@@ -187,7 +239,7 @@ const de = {
     device:
       "BeatRush speichert Namen, Punkte, Songs und deine Zustimmung nur auf deinem Gerät.",
     youtube:
-      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
+      "Mit deiner Zustimmung nutzt BeatRush YouTube API Services: Der Player überträgt dann Daten wie deine IP-Adresse an YouTube (Google). YouTube kann dabei auch Cookies oder ähnliche Daten auf deinem Gerät speichern. Bei «Titel raten» lädt zusätzlich ein Skript von YouTube, das den Player steuert. Mit dem Player akzeptierst du die YouTube-Nutzungsbedingungen.",
     consent: {
       granted: "Du hast dem YouTube-Player zugestimmt.",
       declined: "Der YouTube-Player ist ausgeschaltet.",

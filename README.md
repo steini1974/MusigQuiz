@@ -34,11 +34,14 @@ Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speic
 
 | Spiel | Seite | Code | Daten |
 | --- | --- | --- | --- |
-| Jahr raten | `/jahr-raten` | `lib/year/`, `components/year/` | `data/jahr-raten.json` |
+| Jahr raten | `/jahr-raten` | `lib/yearRound.ts`, `components/year/` | `data/jahr-raten.json` |
+| Original raten | `/original` | `lib/originalRound.ts`, `components/original/` | `data/original-raten.json` |
+| Titel raten | `/titel-raten` | `lib/titleGame.ts`, `lib/youtubeApi.ts`, `components/title/` | `data/youtube-videos.json` |
+| Zeitstrahl | `/zeitstrahl` | `lib/timeline.ts`, `components/timeline/` | `data/jahr-raten.json` |
 | Emoji-80er | `/emoji-80er` | `lib/emojiRound.ts`, `components/emoji/` | `data/emoji-80er.json` |
 | DJ-Modus | `/dj` | `lib/dj/`, `components/dj/` | `data/hits-80er.json` |
 
-Den Ton liefert ein eingebetteter YouTube-Player (`components/youtube/`). Er lädt erst nach einer Zustimmung, die auf dem Gerät bleibt und unter `/datenschutz` widerrufen werden kann. Geprüfte Videos stehen in `data/youtube-videos.json`. Ohne Video oder ohne Zustimmung bleibt ein Link auf YouTube. Regeln für den Player: [docs/youtube-player.md](docs/youtube-player.md).
+Den Ton liefert ein eingebetteter YouTube-Player (`components/youtube/`). Er lädt erst nach einer Zustimmung, die auf dem Gerät bleibt und unter `/datenschutz` widerrufen werden kann. Die Videos stehen in `data/youtube-videos.json`. Ohne Video oder ohne Zustimmung bleibt ein Link auf YouTube. Nur «Titel raten» lädt zusätzlich das Skript der IFrame Player API, weil es den Player steuert. Regeln für den Player: [docs/youtube-player.md](docs/youtube-player.md).
 
 «Jahr raten» und der DJ-Modus speichern jeden Schritt auf dem Gerät, damit der Wechsel zu YouTube den Stand nicht löscht. Weitere Ideen: [docs/weitere-ideen.md](docs/weitere-ideen.md).
 

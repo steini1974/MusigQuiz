@@ -3,13 +3,21 @@ import type { Messages } from "./de";
 const en: Messages = {
   home: {
     subtitle: "Recognize songs faster than everyone else.",
-    eighties: "80s hits",
+    games: "Games",
     year: "Guess the year",
     yearHint: "With real hits",
     emoji: "Emoji 80s",
     emojiHint: "Puzzles without sound",
     dj: "DJ mode",
     djHint: "For 2 to 8 people",
+    title: "Guess the title",
+    titleHint: "Just listen, don't look",
+    timeline: "Timeline",
+    timelineHint: "Sort hits by year",
+    original: "Guess the original",
+    originalHint: "Who sang it first?",
+    melodies: "Melodies",
+    melodiesHint: "Classical, songs and more",
     ownSongs: "My 80s",
     ownSongsHint: "With your own songs",
     ownSongsReady: (count) => (count === 1 ? "1 song ready" : `${count} songs ready`),
@@ -30,6 +38,8 @@ const en: Messages = {
     "meine-80er": "My 80s",
     "jahr-raten": "Guess the year",
     "emoji-80er": "Emoji 80s",
+    "original-raten": "Guess the original",
+    "titel-raten": "Guess the title",
   },
 
   game: {
@@ -75,7 +85,7 @@ const en: Messages = {
     fallback: "Video not playing? Open it on YouTube.",
     search: "Listen on YouTube",
     consent:
-      "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. By using the player, you accept the YouTube Terms of Service.",
+      "To play the song, BeatRush loads the YouTube player. YouTube (Google) then receives data such as your IP address. YouTube may also store cookies or similar data on your device. By using the player, you accept the YouTube Terms of Service.",
     accept: "Agree and load player",
     decline: "Continue without player",
     enable: "Turn on player",
@@ -90,6 +100,49 @@ const en: Messages = {
     choose: "Tap a year",
     exact: "Spot on!",
     off: (years) => (years === 1 ? "One year off" : `${years} years off`),
+  },
+
+  original: {
+    prompt: "Who made the original?",
+    answer: (name) => `Original: ${name}`,
+    wrong: "Sorry, wrong",
+  },
+
+  title: {
+    needsPlayer: "This game needs the YouTube player.",
+    warmup: "First, a test song",
+    warmupHint: "Start it in the player and set the volume.",
+    warmedUp: "I can hear it",
+    readyHint:
+      "Tap Go, then turn your phone over or close your eyes. A signal sounds after the song.",
+    go: "Go",
+    lookAway: "Turn over your phone or close your eyes!",
+    listening: "Don't look, just listen!",
+    choose: "Which song was that?",
+    failed: "The song won't start.",
+    failedHint: "Try again or skip it. You won't lose any points.",
+    tapPlay: "On the next try, tap play yourself if nothing starts.",
+    apiFailed: "YouTube won't load. Are you online?",
+    skip: "Skip song",
+    songs: "These were the songs",
+    skipped: "skipped",
+  },
+
+  timeline: {
+    prompt: "Where does this hit belong?",
+    promptHint: "What counts is the year it was number 1 in Switzerland.",
+    here: "Place here",
+    score: (count) => `${count} correct`,
+    mistakes: (count, max) => `${count} of ${max} mistakes`,
+    title: "Your timeline",
+    correct: "It fits!",
+    wrong: "Doesn't fit",
+    next: "Next hit",
+    over: "Game over!",
+    all: "All hits placed!",
+    placed: "placed correctly",
+    record: (count) => `Your record: ${count}`,
+    newRecord: "New record!",
   },
 
   dj: {
@@ -182,7 +235,7 @@ const en: Messages = {
     title: "Privacy",
     device: "BeatRush stores names, scores, songs and your consent only on your device.",
     youtube:
-      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). By using the player, you accept the YouTube Terms of Service.",
+      "With your consent, BeatRush uses YouTube API Services: the player then sends data such as your IP address to YouTube (Google). YouTube may also store cookies or similar data on your device. “Guess the title” additionally loads a script from YouTube that controls the player. By using the player, you accept the YouTube Terms of Service.",
     consent: {
       granted: "You have agreed to the YouTube player.",
       declined: "The YouTube player is turned off.",

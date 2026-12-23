@@ -1,3 +1,4 @@
+export * from "./Cover.ts";
 export * from "./Media.ts";
 export * from "./OwnSong.ts";
 export * from "./Question.ts";
