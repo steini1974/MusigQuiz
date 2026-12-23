@@ -60,7 +60,8 @@ export default function Game({
   }
 
   async function restart() {
-    dispatch({ type: "restart", questions: await newRound() });
+    const questions = await newRound();
+    if (questions.length > 0) dispatch({ type: "restart", questions });
   }
 
   function markFor(option: string) {

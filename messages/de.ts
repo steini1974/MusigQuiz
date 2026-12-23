@@ -84,6 +84,7 @@ const de = {
     year: "Jahr",
     artistMissing: "Interpret fehlt",
     include: "Zulassen",
+    includeAll: "Alle zulassen",
     edit: "Bearbeiten",
     remove: "Löschen",
     removeAll: "Alle Songs löschen",

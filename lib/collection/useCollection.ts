@@ -103,19 +103,20 @@ export async function importFiles(
   return report;
 }
 
-async function change(song: OwnSong) {
-  await database.updateSong(song);
-  publish((songs ?? []).map((other) => (other.id === song.id ? song : other)));
+async function change(changed: readonly OwnSong[]) {
+  await database.updateSongs(changed);
+  const byId = new Map(changed.map((song) => [song.id, song]));
+  publish((songs ?? []).map((song) => byId.get(song.id) ?? song));
 }
 
-export function setIncluded(song: OwnSong, included: boolean) {
-  return change({ ...song, included });
+export function includeSongs(selected: readonly OwnSong[]) {
+  return change(selected.map((song) => ({ ...song, included: true })));
 }
 
 export function editSong(song: OwnSong, info: SongInfo) {
   const { isEighties, ...identified } = identify(info, hits);
 
-  return change({ ...song, ...identified, included: song.included || isEighties });
+  return change([{ ...song, ...identified, included: song.included || isEighties }]);
 }
 
 export async function removeSong(id: string) {

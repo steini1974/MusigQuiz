@@ -82,6 +82,7 @@ const en: Messages = {
     year: "Year",
     artistMissing: "Artist missing",
     include: "Allow",
+    includeAll: "Allow all",
     edit: "Edit",
     remove: "Delete",
     removeAll: "Delete all songs",

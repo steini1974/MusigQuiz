@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { editSong, removeSong, setIncluded } from "@/lib/collection/useCollection";
+import { editSong, includeSongs, removeSong } from "@/lib/collection/useCollection";
 import { t } from "@/lib/i18n";
 import type { OwnSong } from "@/types";
 
@@ -81,7 +81,7 @@ export default function SongRow({ song }: { song: OwnSong }) {
         {!song.included && (
           <button
             type="button"
-            onClick={() => setIncluded(song, true)}
+            onClick={() => includeSongs([song])}
             className={linkClass}
           >
             {t.own.include}

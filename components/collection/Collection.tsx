@@ -1,11 +1,12 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type ChangeEvent } from "react";
+import { useState, type ChangeEvent, type ReactNode } from "react";
 import SongRow from "@/components/collection/SongRow";
 import { isPlayable } from "@/lib/collection/round";
 import {
   importFiles,
+  includeSongs,
   removeAllSongs,
   useCollection,
   type ImportReport,
@@ -19,10 +20,12 @@ function SongGroup({
   title,
   hint,
   songs,
+  action,
 }: {
   title: string;
   hint?: string;
   songs: OwnSong[];
+  action?: ReactNode;
 }) {
   if (songs.length === 0) return null;
 
@@ -32,6 +35,7 @@ function SongGroup({
         {title} ({songs.length})
       </h2>
       {hint && <p className="mt-1">{hint}</p>}
+      {action}
       <ul className="mt-2 divide-y-2 divide-blush">
         {songs.map((song) => (
           <SongRow key={song.id} song={song} />
@@ -127,7 +131,22 @@ export default function Collection() {
         hint={t.own.incompleteHint}
         songs={incomplete}
       />
-      <SongGroup title={t.own.others} hint={t.own.othersHint} songs={others} />
+      <SongGroup
+        title={t.own.others}
+        hint={t.own.othersHint}
+        songs={others}
+        action={
+          others.length > 1 && (
+            <button
+              type="button"
+              onClick={() => includeSongs(others)}
+              className="mt-3 min-h-12 bg-ink px-5 font-bold text-paper"
+            >
+              {t.own.includeAll}
+            </button>
+          )
+        }
+      />
       <SongGroup title={t.own.ready} songs={playable} />
 
       {all.length > 0 &&

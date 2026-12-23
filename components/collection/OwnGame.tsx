@@ -52,8 +52,16 @@ export default function OwnGame() {
     };
   }, [newRound, releaseUrls]);
 
+  /** Sind keine Songs mehr da, etwa in einem anderen Tab gelöscht, endet das Spiel. */
+  async function nextRound() {
+    const round = await newRound().catch(() => []);
+    if (round.length === 0) setFirstRound([]);
+
+    return round;
+  }
+
   if (firstRound?.length) {
-    return <Game genre={OWN_SONGS_GENRE} firstRound={firstRound} newRound={newRound} />;
+    return <Game genre={OWN_SONGS_GENRE} firstRound={firstRound} newRound={nextRound} />;
   }
 
   return (

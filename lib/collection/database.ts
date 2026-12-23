@@ -66,9 +66,9 @@ export function insertSong(song: OwnSong, file: Blob) {
   });
 }
 
-export function updateSong(song: OwnSong) {
+export function updateSongs(songs: readonly OwnSong[]) {
   return write([SONGS], (transaction) => {
-    transaction.objectStore(SONGS).put(song);
+    songs.forEach((song) => transaction.objectStore(SONGS).put(song));
   });
 }
 
