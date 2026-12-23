@@ -110,7 +110,7 @@ function YearRound() {
                   {t.year.answer(song.year)}
                 </p>
                 <p
-                  className={`font-display text-5xl leading-none font-black tablet:text-8xl ${
+                  className={`shrink-0 font-display text-5xl leading-none font-black whitespace-nowrap tablet:text-8xl ${
                     points > 0 ? "text-lime" : "text-blush"
                   }`}
                 >
