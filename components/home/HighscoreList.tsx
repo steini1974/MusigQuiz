@@ -10,7 +10,7 @@ export default function HighscoreList() {
     <section aria-labelledby="highscore">
       <h2
         id="highscore"
-        className="mb-2 font-display text-[1.4rem] leading-tight font-extrabold [font-stretch:75%]"
+        className="mb-2 font-display text-[1.4rem] leading-tight font-extrabold tablet:text-3xl wide:short:mb-1 wide:short:text-xl [font-stretch:75%]"
       >
         {t.home.highscore}
       </h2>
@@ -21,7 +21,7 @@ export default function HighscoreList() {
         {entries?.map((entry) => (
           <li
             key={entry.playedAt}
-            className="flex items-baseline justify-between gap-3 py-0.5 text-lg font-semibold"
+            className="flex items-baseline justify-between gap-3 py-0.5 text-lg font-semibold tablet:text-xl wide:short:py-0 wide:short:text-base"
           >
             <span className="min-w-0 truncate">
               {entry.name}
