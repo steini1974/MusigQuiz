@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from "react";
-import { YEARS } from "@/lib/config";
 import { t } from "@/lib/i18n";
+import YearGrid from "./YearGrid";
 
 /** Wer nach dieser Person als Nächstes tippt, `null`, wenn alle getippt haben. */
 function nextPlayer(guesses: (number | null)[], after: number): number | null {
@@ -67,26 +67,11 @@ export default function YearGuesses({
       <p role="status" className="leading-tight font-bold tablet:text-xl">
         {active === null ? t.radio.allGuessed : t.radio.yearOf(players[active])}
       </p>
-      <div className="grid grid-cols-5 gap-2 tablet:gap-3">
-        {YEARS.map((year) => {
-          const isChosen = isAlone && guesses[0] === year;
-
-          return (
-            <button
-              key={year}
-              type="button"
-              disabled={active === null}
-              aria-pressed={isAlone ? isChosen : undefined}
-              onClick={() => choose(year)}
-              className={`min-h-14 text-lg font-bold tabular-nums disabled:opacity-40 short:min-h-11 tablet:min-h-18 tablet:text-2xl ${
-                isChosen ? "bg-ink text-lime" : "bg-paper"
-              }`}
-            >
-              {year}
-            </button>
-          );
-        })}
-      </div>
+      <YearGrid
+        chosen={isAlone ? guesses[0] : null}
+        isDisabled={active === null}
+        onChoose={choose}
+      />
     </div>
   );
 }

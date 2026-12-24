@@ -17,6 +17,8 @@ export interface OwnSong {
 
 /** Ein Eintrag aus data/hits-80er.json oder data/jahr-raten.json. */
 export interface Hit {
+  /** Hits ohne Gesang. Sonst ist «Instrumental» nicht das Original. */
+  isInstrumental?: boolean;
   title: string;
 
   artist: string;

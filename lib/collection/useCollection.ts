@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { knownHits } from "@/data";
+import { knownHits } from "@/data/knownHits";
 import type { OwnSong } from "@/types";
 import * as database from "./database";
 import { identify, sameSong, type SongInfo } from "./match";

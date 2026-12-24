@@ -28,7 +28,7 @@ Es braucht keine Zugangsdaten und keine externen Dienste.
 
 ## Eigene 80er-Songs
 
-Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speicher des Browsers (IndexedDB) und werden nie übertragen. Der Code dazu liegt in `lib/collection/` und `components/collection/`. Die Listen `data/hits-80er.json` und `data/jahr-raten.json` helfen beim Erkennen der Songs, auch bei Aufnahmen mit unsauberen Angaben. Warum es keine eingebauten Hits gibt, steht in [docs/80er-entscheid.md](docs/80er-entscheid.md).
+Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speicher des Browsers (IndexedDB) und werden nie übertragen. Der Code dazu liegt in `lib/collection/` und `components/collection/`. Die Listen in `data/knownHits.ts` helfen beim Erkennen der Songs, auch bei Aufnahmen mit unsauberen Angaben. Warum es keine eingebauten Hits gibt, steht in [docs/80er-entscheid.md](docs/80er-entscheid.md).
 
 ## Weitere 80er-Spiele
 
@@ -46,7 +46,7 @@ Unter «Meine 80er» wählt man Musikdateien vom Gerät. Sie liegen nur im Speic
 
 Sonst liefert den Ton ein eingebetteter YouTube-Player (`components/youtube/`). Er lädt erst nach einer Zustimmung, die auf dem Gerät bleibt und unter `/datenschutz` widerrufen werden kann. Die Videos stehen in `data/youtube-videos.json`. Ohne Video oder ohne Zustimmung bleibt ein Link auf YouTube. Das Skript der IFrame Player API steuert ihn (`components/youtube/useYouTubePlayer.ts`). Das iPhone gibt Ton nur frei, wenn der Player schon geladen ist und der Start direkt aus einem Tipp kommt. Darum behält jedes Spiel denselben Player und wechselt das Video mit `flushSync` noch im Tipp. Regeln für den Player: [docs/youtube-player.md](docs/youtube-player.md).
 
-Beim Radio-Quiz läuft das Radio auf einem anderen Gerät. BeatRush spielt nichts ab, hört nicht mit und nennt keinen Sender. Den Song erkennt das iPhone selbst, gesucht wird er danach in unseren Listen. Es zählt das Jahr aus `knownHits`.
+Beim Radio-Quiz läuft das Radio auf einem anderen Gerät. BeatRush spielt nichts ab, hört nicht mit und nennt keinen Sender. Den Song erkennt das iPhone selbst, gesucht wird er danach in unseren Listen. Es zählt das Jahr aus `data/knownHits.ts`. Dort kommen die Songs aus `data/weitere-hits.json` dazu. Sie dienen nur dem Erkennen, auch in «Meine 80er», und kommen in keiner Frage vor. Ihre Jahre sind ungefähr und nicht einzeln nachgeschlagen.
 
 «Jahr raten», das Radio-Quiz und der DJ-Modus speichern jeden Schritt auf dem Gerät, damit der Wechsel zu YouTube den Stand nicht löscht. Weitere Ideen: [docs/weitere-ideen.md](docs/weitere-ideen.md).
 

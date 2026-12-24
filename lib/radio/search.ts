@@ -1,11 +1,14 @@
 import type { Hit } from "../../types/index.ts";
 import { normalize } from "../collection/match.ts";
 
-const MAX_RESULTS = 6;
+const MAX_RESULTS = 8;
 
-/** Wie `normalize`, aber mit dem Text in Klammern: «(I Just) Died in Your Arms». */
+/** Wie `normalize`, aber mit dem Text in Klammern und überall ohne «the». */
 function searchable(text: string): string {
-  return normalize(text.replace(/[()[\]]/g, " "));
+  const all = normalize(text.replace(/[()[\]]/g, " "));
+  const withoutThe = all.split(" ").filter((word) => word !== "the");
+
+  return withoutThe.join(" ") || all;
 }
 
 /** So viele Tippfehler verzeiht die Suche. */

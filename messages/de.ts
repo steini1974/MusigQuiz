@@ -208,6 +208,9 @@ const de = {
     unknownSong: "Nicht in der Liste",
     unknown: "Kennen wir nicht",
     unknownHint: "Das Jahr zählt diesmal nicht, Titel und Interpret schon.",
+    whichYear: "Weiss jemand das Jahr? Dann zählen eure Tipps trotzdem.",
+    nobodyKnows: "Weiss niemand",
+    fromYear: (year: number) => `Aus dem Jahr ${year}`,
     otherSong: "Anderen Song wählen",
     yearPoints: (guess: number | null, points: number) =>
       guess === null ? "kein Jahr" : `${guess}, +${points}`,

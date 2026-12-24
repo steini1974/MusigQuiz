@@ -20,6 +20,7 @@ import Knowers from "./Knowers";
 import RadioClock from "./RadioClock";
 import RecognizeHelp from "./RecognizeHelp";
 import SongSearch from "./SongSearch";
+import YearGrid from "./YearGrid";
 import YearGuesses from "./YearGuesses";
 
 /**
@@ -38,7 +39,7 @@ export default function RadioGame({
   onLeave: () => void;
 }) {
   const [state, dispatch] = useReducer(radioReducer, initialState);
-  const { players, scores, phase, turn, length, guesses, song } = state;
+  const { players, scores, phase, turn, length, guesses, song, year } = state;
 
   // Der Weg ins Kontrollzentrum kann die Seite beenden. Darum jeden Schritt speichern.
   useEffect(() => onChange(state), [state, onChange]);
@@ -58,6 +59,16 @@ export default function RadioGame({
       className={secondaryActionClass}
     >
       {t.radio.ad}
+    </button>
+  );
+
+  const otherSong = (
+    <button
+      type="button"
+      onClick={() => dispatch({ type: "search" })}
+      className={`self-start ${linkButtonClass}`}
+    >
+      {t.radio.otherSong}
     </button>
   );
 
@@ -123,9 +134,34 @@ export default function RadioGame({
       ),
       actions: (
         <>
-          <SongSearch onChoose={(chosen) => dispatch({ type: "reveal", song: chosen })} />
+          <SongSearch onChoose={(chosen) => dispatch({ type: "choose", song: chosen })} />
           {skip}
           <RecognizeHelp />
+        </>
+      ),
+    },
+    dating: {
+      panel: (
+        <>
+          <div>
+            <h1 className={panelHeadingClass}>{t.radio.unknown}</h1>
+            <p className="mt-1 text-lg leading-snug font-semibold tablet:text-3xl">
+              {t.radio.whichYear}
+            </p>
+          </div>
+          {otherSong}
+        </>
+      ),
+      actions: (
+        <>
+          <YearGrid onChoose={(chosen) => dispatch({ type: "date", year: chosen })} />
+          <button
+            type="button"
+            onClick={() => dispatch({ type: "date", year: null })}
+            className={secondaryActionClass}
+          >
+            {t.radio.nobodyKnows}
+          </button>
         </>
       ),
     },
@@ -138,11 +174,11 @@ export default function RadioGame({
             <div>
               <h1 className={panelHeadingClass}>{t.radio.unknown}</h1>
               <p className="mt-1 leading-tight font-semibold tablet:text-2xl">
-                {t.radio.unknownHint}
+                {year === null ? t.radio.unknownHint : t.radio.fromYear(year)}
               </p>
             </div>
           )}
-          {song && (
+          {year !== null && (
             <ul className="flex flex-col gap-1 font-bold tablet:text-2xl">
               {players.map((name, player) => {
                 const points = radioYearPoints(state, player);
@@ -158,13 +194,7 @@ export default function RadioGame({
               })}
             </ul>
           )}
-          <button
-            type="button"
-            onClick={() => dispatch({ type: "search" })}
-            className={`self-start ${linkButtonClass}`}
-          >
-            {t.radio.otherSong}
-          </button>
+          {otherSong}
         </>
       ),
       actions: (

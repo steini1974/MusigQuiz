@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { secondaryActionClass } from "@/components/game/styles";
-import { knownHits } from "@/data";
+import { knownHits } from "@/data/knownHits";
 import { t } from "@/lib/i18n";
 import { searchSongs } from "@/lib/radio/search";
 import type { Hit } from "@/types";

@@ -12,9 +12,17 @@ import { yearPoints } from "../yearRound.ts";
 
 /**
  * waiting: bis ein Song läuft · guessing: Zeit läuft · searching: Song suchen
+ * dating: Jahr eines unbekannten Songs angeben
  * reveal: Auflösung und Punkte · finished: Rangliste
  */
-const PHASES = ["waiting", "guessing", "searching", "reveal", "finished"] as const;
+const PHASES = [
+  "waiting",
+  "guessing",
+  "searching",
+  "dating",
+  "reveal",
+  "finished",
+] as const;
 export type RadioPhase = (typeof PHASES)[number];
 
 export type RadioCategory = keyof typeof RADIO_POINTS;
@@ -31,6 +39,8 @@ export interface RadioState extends Scoreboard {
   guesses: (number | null)[];
   /** `null`, wenn der Song nicht in unseren Listen steht. */
   song: Hit | null;
+  /** Jahr des Songs. Bei unbekannten Songs angetippt oder `null`. */
+  year: number | null;
   /** Wer wusste es? Als Nummern der Spielenden. */
   knew: Record<RadioCategory, number[]>;
 }
@@ -39,7 +49,8 @@ export type RadioAction =
   | { type: "songPlays"; now: number }
   | { type: "guess"; player: number; year: number }
   | { type: "search" }
-  | { type: "reveal"; song: Hit | null }
+  | { type: "choose"; song: Hit | null }
+  | { type: "date"; year: number | null }
   | { type: "toggleKnew"; category: RadioCategory; player: number }
   | { type: "skip" }
   | { type: "next" };
@@ -50,6 +61,7 @@ function openTurn(players: readonly string[]) {
     guessUntil: 0,
     guesses: players.map(() => null),
     song: null,
+    year: null,
     knew: { title: [], artist: [] },
   };
 }
@@ -64,10 +76,10 @@ export function createRadioGame(players: string[], length: number): RadioState {
   };
 }
 
-export function radioYearPoints({ guesses, song }: RadioState, player: number): number {
+export function radioYearPoints({ guesses, year }: RadioState, player: number): number {
   const guess = guesses[player];
 
-  return guess === null || song === null ? 0 : yearPoints(guess, song.year);
+  return guess === null || year === null ? 0 : yearPoints(guess, year);
 }
 
 export function radioTurnPoints(state: RadioState, player: number): number {
@@ -103,13 +115,22 @@ export function radioReducer(state: RadioState, action: RadioAction): RadioState
 
     // Auch zurück aus der Auflösung, wenn der falsche Song gewählt wurde.
     case "search":
-      return phase === "guessing" || phase === "reveal"
+      return phase === "guessing" || phase === "dating" || phase === "reveal"
         ? { ...state, phase: "searching" }
         : state;
 
-    case "reveal":
-      return phase === "searching"
-        ? { ...state, phase: "reveal", song: action.song }
+    case "choose": {
+      if (phase !== "searching") return state;
+      const { song } = action;
+
+      return song
+        ? { ...state, phase: "reveal", song, year: song.year }
+        : { ...state, phase: "dating", song: null, year: null };
+    }
+
+    case "date":
+      return phase === "dating"
+        ? { ...state, phase: "reveal", year: action.year }
         : state;
 
     case "toggleKnew": {
@@ -149,8 +170,18 @@ export function radioReducer(state: RadioState, action: RadioAction): RadioState
 export function parseRadioGame(raw: string | null): RadioState | null {
   try {
     const state = JSON.parse(raw ?? "null") as RadioState;
-    const { players, scores, length, turn, phase, guessUntil, guesses, song, knew } =
-      state;
+    const {
+      players,
+      scores,
+      length,
+      turn,
+      phase,
+      guessUntil,
+      guesses,
+      song,
+      year,
+      knew,
+    } = state;
     const isValid =
       players.length > 0 &&
       players.length <= RADIO_MAX_PLAYERS &&
@@ -166,6 +197,7 @@ export function parseRadioGame(raw: string | null): RadioState | null {
       guesses.length === players.length &&
       guesses.every((guess) => guess === null || YEARS.includes(guess)) &&
       (song === null || isHit(song)) &&
+      (year === null || YEARS.includes(year)) &&
       [knew.title, knew.artist].every((list) =>
         list.every((player) => player in players),
       );
