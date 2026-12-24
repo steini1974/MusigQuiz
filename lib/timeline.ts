@@ -1,7 +1,6 @@
 import type { Hit } from "../types/index.ts";
 import { TIMELINE_MISTAKES } from "./config.ts";
 import { isHit } from "./isHit.ts";
-import { shuffle } from "./shuffle.ts";
 
 export interface TimelineState {
   /** Richtig eingeordnete Songs, nach Jahr sortiert. Der erste liegt von Anfang an. */
@@ -18,13 +17,17 @@ export type TimelineAction =
   | { type: "next" }
   | { type: "restart"; songs: readonly Hit[] };
 
-export function createTimeline(
-  songs: readonly Hit[],
-  random = Math.random,
-): TimelineState {
-  const [first, ...queue] = shuffle(songs, random);
-
-  return { placed: [first], queue, mistakes: 0, isCorrect: null };
+/**
+ * Die Songs kommen in dieser Reihenfolge. Der letzte liegt von Anfang an, denn
+ * er wird nie gespielt und vorne stehen die eigenen.
+ */
+export function createTimeline(songs: readonly Hit[]): TimelineState {
+  return {
+    placed: songs.slice(-1),
+    queue: songs.slice(0, -1),
+    mistakes: 0,
+    isCorrect: null,
+  };
 }
 
 /** Position 0 liegt vor dem ersten Song. Ein gleiches Jahr passt auf beide Seiten. */

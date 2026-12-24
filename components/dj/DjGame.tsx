@@ -10,6 +10,7 @@ import {
   panelHeadingClass,
 } from "@/components/game/styles";
 import { findVideo } from "@/data";
+import type { OwnTracks } from "@/lib/collection/useOwnTracks";
 import { currentDj, djGameReducer, totalTurns, type DjGameState } from "@/lib/dj/game";
 import { t } from "@/lib/i18n";
 import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
@@ -26,11 +27,13 @@ const nameClass =
 
 export default function DjGame({
   initialState,
+  tracks,
   onChange,
   onRestart,
   onLeave,
 }: {
   initialState: DjGameState;
+  tracks: OwnTracks;
   onChange: (state: DjGameState) => void;
   onRestart: () => void;
   onLeave: () => void;
@@ -55,14 +58,21 @@ export default function DjGame({
   const total = totalTurns(players.length);
   const video = findVideo(song);
 
-  const hasPlayer = video !== undefined && consent === "granted";
+  const ownUrl = tracks.urlOf(song);
+  // Der Song läuft in BeatRush, niemand muss die App verlassen.
+  const hasPlayer =
+    ownUrl !== undefined || (video !== undefined && consent === "granted");
 
   const songPanel = (
     <SongPanel
       djName={djName}
       song={song}
       video={video}
-      showsPlayer={video !== undefined && consent !== "declined"}
+      ownUrl={ownUrl}
+      onOwnError={() => tracks.drop(song)}
+      showsPlayer={
+        ownUrl !== undefined || (video !== undefined && consent !== "declined")
+      }
       guessUntil={phase === "guessing" ? state.guessUntil : null}
     />
   );
@@ -99,6 +109,7 @@ export default function DjGame({
           song={song}
           videoId={video?.videoId}
           hasPlayer={hasPlayer}
+          isOwn={ownUrl !== undefined}
           onOtherSong={() => dispatch({ type: "otherSong" })}
           onMusicPlays={() =>
             dispatch({ type: "musicPlays", now: Date.now(), djHolds: hasPlayer })

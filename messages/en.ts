@@ -110,7 +110,18 @@ const en: Messages = {
     wrong: "Sorry, wrong",
   },
 
+  ownPlayer: {
+    pause: "Pause",
+    source: "From your songs",
+  },
+
   title: {
+    source: "What do you want to play with?",
+    withOwn: "With my songs",
+    ownHint: "With your own songs the title stays hidden, no need to turn anything over.",
+    withYouTube: "With YouTube",
+    youtubeHint:
+      "YouTube shows the title in the video. That's why you turn your phone over or close your eyes.",
     needsPlayer: "This game needs the YouTube player.",
     warmup: "First, a test song",
     warmupHint: "Play it and set the volume.",
@@ -198,8 +209,14 @@ const en: Messages = {
 
   own: {
     title: "My 80s",
-    empty:
-      "Choose music files from this device, such as MP3s from your CDs. BeatRush recognizes the 80s songs and turns them into your quiz.",
+    empty: "BeatRush turns your music files into your quiz. Here's how:",
+    steps: [
+      "Get songs as music files: convert your CDs to MP3 or M4A on a computer, buy songs one by one, for example from Qobuz, or record an 80s web radio on a computer for yourself.",
+      "Put them on this device, on iPhone in the Files app.",
+      "Tap “Choose music files” below and select them all at once.",
+    ],
+    amount: "One song is enough to play, ten or more make a full round.",
+    keep: "Keep the originals. The browser may delete stored songs.",
     play: (count) => (count === 1 ? "Play with 1 song" : `Play with ${count} songs`),
     add: "Choose music files",
     importing: (current, total) => `File ${current} of ${total} …`,
@@ -214,7 +231,8 @@ const en: Messages = {
     incomplete: "Details missing",
     incompleteHint: "Add title and artist to include these songs.",
     others: "Not recognized as 80s",
-    othersHint: "Years are often missing or come from a reissue. Allow what fits.",
+    othersHint:
+      "Years are often missing or come from a reissue. Files under a minute are often ads. Allow what fits.",
     songTitle: "Title",
     artist: "Artist",
     year: "Year",

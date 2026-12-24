@@ -109,7 +109,19 @@ const de = {
     wrong: "Leider falsch",
   },
 
+  /** Player für eigene Dateien. */
+  ownPlayer: {
+    pause: "Pause",
+    source: "Aus deinen Songs",
+  },
+
   title: {
+    source: "Womit willst du spielen?",
+    withOwn: "Mit meinen Songs",
+    ownHint: "Mit deinen Songs bleibt der Titel verborgen, du musst nichts umdrehen.",
+    withYouTube: "Mit YouTube",
+    youtubeHint:
+      "YouTube zeigt den Titel im Video. Darum drehst du das Handy um oder schliesst die Augen.",
     needsPlayer: "Dieses Spiel braucht den YouTube-Player.",
     warmup: "Zuerst ein Probelied",
     warmupHint: "Spiel es ab und stell die Lautstärke ein.",
@@ -197,8 +209,14 @@ const de = {
 
   own: {
     title: "Meine 80er",
-    empty:
-      "Wähle Musikdateien von diesem Gerät, zum Beispiel MP3 von deinen CDs. BeatRush erkennt die 80er-Songs und macht daraus dein Quiz.",
+    empty: "Aus deinen Musikdateien macht BeatRush dein Quiz. So geht es:",
+    steps: [
+      "Hol dir Songs als Musikdatei: Wandle deine CDs am Computer in MP3 oder M4A um, kaufe Songs einzeln, zum Beispiel bei Qobuz, oder nimm am Computer ein 80er-Webradio für dich auf.",
+      "Leg sie auf diesem Gerät ab, auf dem iPhone in der App «Dateien».",
+      "Tippe unten auf «Musikdateien wählen» und wähle alle auf einmal.",
+    ],
+    amount: "Ein Song genügt zum Spielen, ab zehn gibt es eine volle Runde.",
+    keep: "Behalte die Originale. Der Browser kann gespeicherte Songs löschen.",
     play: (count: number) =>
       count === 1 ? "Mit 1 Song spielen" : `Mit ${count} Songs spielen`,
     add: "Musikdateien wählen",
@@ -216,7 +234,8 @@ const de = {
     incomplete: "Angaben fehlen",
     incompleteHint: "Ergänze Titel und Interpret, dann spielen diese Songs mit.",
     others: "Nicht als 80er erkannt",
-    othersHint: "Jahre fehlen oft oder stammen von einer Neuauflage. Lass zu, was passt.",
+    othersHint:
+      "Jahre fehlen oft oder stammen von einer Neuauflage. Dateien unter einer Minute sind oft Werbung. Lass zu, was passt.",
     songTitle: "Titel",
     artist: "Interpret",
     year: "Jahr",

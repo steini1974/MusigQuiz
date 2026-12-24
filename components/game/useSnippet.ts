@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { LOAD_TIMEOUT_MS } from "@/lib/config";
+import { setNeutralMediaSession } from "@/lib/neutralMediaSession";
 import type { AudioMedia } from "@/types";
 
 export type ClockHandlers = {
@@ -36,10 +37,7 @@ export function useSnippet(media: AudioMedia | null, handlers: SnippetHandlers) 
   useEffect(() => {
     const audio = audioRef.current;
 
-    // Sperrbildschirm und Mediensteuerung sollen die Lösung nicht verraten.
-    if ("mediaSession" in navigator) {
-      navigator.mediaSession.metadata = new MediaMetadata({ title: "BeatRush" });
-    }
+    setNeutralMediaSession();
 
     return () => audio?.pause();
   }, []);

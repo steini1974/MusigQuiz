@@ -1,14 +1,9 @@
 import type { Hit } from "../types/index.ts";
-import { QUESTIONS_PER_ROUND, YEAR_POINTS, YEARS } from "./config.ts";
+import { YEAR_POINTS, YEARS } from "./config.ts";
 import { isHit } from "./isHit.ts";
-import { shuffle } from "./shuffle.ts";
 import { parseRound, type UntimedRound } from "./untimed.ts";
 
 export type YearRound = UntimedRound<Hit, number>;
-
-export function pickYearSongs(songs: readonly Hit[], random = Math.random): Hit[] {
-  return shuffle(songs, random).slice(0, QUESTIONS_PER_ROUND);
-}
 
 export function yearPoints(guess: number, year: number): number {
   return YEAR_POINTS[Math.abs(guess - year)] ?? 0;

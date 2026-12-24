@@ -7,7 +7,6 @@ import {
   DJ_TARGET_SONGS,
 } from "../config.ts";
 import { isHit } from "../isHit.ts";
-import { shuffle } from "../shuffle.ts";
 
 /**
  * handover: Gerät weitergeben · secret: nur der DJ sieht den Song
@@ -59,17 +58,14 @@ export function totalTurns(playerCount: number): number {
   return playerCount * turnsPerPlayer(playerCount);
 }
 
-export function createDjGame(
-  players: string[],
-  hits: readonly Hit[],
-  random = Math.random,
-): DjGameState {
+/** Die Songs kommen in dieser Reihenfolge. */
+export function createDjGame(players: string[], songs: readonly Hit[]): DjGameState {
   return {
     players,
     scores: players.map(() => 0),
     turn: 0,
     phase: "handover",
-    queue: shuffle(hits, random),
+    queue: [...songs],
     guessUntil: 0,
     djHolds: false,
     awards: NO_AWARDS,

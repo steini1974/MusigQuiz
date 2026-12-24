@@ -1,5 +1,5 @@
 import type { Hit } from "@/types";
-import { guessFromFileName, type SongInfo } from "./match";
+import { chooseInfo, type SongInfo } from "./match";
 
 const PROBE_TIMEOUT_MS = 5000;
 
@@ -41,20 +41,23 @@ export async function readAudio(
   const { playable, durationSeconds } = await probe(file);
   if (!playable) return null;
 
-  const guess = guessFromFileName(file.name, hits);
+  const noTags: SongInfo = { title: "", artist: "", year: null };
 
   try {
     // Erst beim Import laden, damit das Spiel selbst klein bleibt.
     const { parseBlob } = await import("music-metadata");
     const { common, format } = await parseBlob(file, { skipCovers: true });
+    const tags = {
+      title: common.title?.trim() ?? "",
+      artist: common.artist?.trim() ?? "",
+      year: common.originalYear ?? common.year ?? null,
+    };
 
     return {
-      title: common.title?.trim() || guess.title,
-      artist: common.artist?.trim() || (common.title ? "" : guess.artist),
-      year: common.originalYear ?? common.year ?? null,
+      ...chooseInfo(tags, file.name, hits),
       durationSeconds: durationSeconds || format.duration || 0,
     };
   } catch {
-    return { ...guess, durationSeconds };
+    return { ...chooseInfo(noTags, file.name, hits), durationSeconds };
   }
 }

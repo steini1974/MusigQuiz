@@ -5,8 +5,13 @@ import { flushSync } from "react-dom";
 import GameBar from "@/components/game/GameBar";
 import TapGuard from "@/components/game/TapGuard";
 import { actionClass, gameScreenClass } from "@/components/game/styles";
-import VideoPanel from "@/components/youtube/VideoPanel";
+import QuestionPanel from "@/components/song/QuestionPanel";
 import { findYearSafeVideo, numberOnes } from "@/data";
+import {
+  pickGameSongs,
+  useOwnTracks,
+  type OwnTracks,
+} from "@/lib/collection/useOwnTracks";
 import { TIMELINE_MISTAKES } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { readStorage, writeStorage } from "@/lib/storage";
@@ -17,30 +22,24 @@ import {
   timelineReducer,
   timelineScore,
 } from "@/lib/timeline";
-import { useHydrated } from "@/lib/useHydrated";
-import { readYouTubeConsent } from "@/lib/useYouTubeConsent";
 import TimelineList from "./TimelineList";
 import TimelineResult from "./TimelineResult";
 
 const STORAGE_KEY = "beatrush.timeline";
 
-/** Nur wer den Player ablehnt, bekommt auch Songs ohne Video. */
-function availableSongs() {
-  return readYouTubeConsent() === "declined"
-    ? numberOnes
-    : numberOnes.filter(findYearSafeVideo);
-}
-
-function loadTimeline() {
-  return parseTimeline(readStorage(STORAGE_KEY)) ?? createTimeline(availableSongs());
-}
-
 export default function TimelineGame() {
-  return useHydrated() ? <Timeline /> : <div className="min-h-svh" />;
+  const tracks = useOwnTracks(numberOnes);
+
+  return tracks ? <Timeline tracks={tracks} /> : <div className="min-h-svh" />;
 }
 
-function Timeline() {
-  const [state, dispatch] = useReducer(timelineReducer, null, loadTimeline);
+function Timeline({ tracks }: { tracks: OwnTracks }) {
+  const pickSongs = () => pickGameSongs(numberOnes, tracks, findYearSafeVideo);
+  const [state, dispatch] = useReducer(
+    timelineReducer,
+    null,
+    () => parseTimeline(readStorage(STORAGE_KEY)) ?? createTimeline(pickSongs()),
+  );
   const { placed, queue, mistakes, isCorrect } = state;
 
   // Der Wechsel zu YouTube kann die Seite beenden. Darum jeden Schritt speichern.
@@ -54,7 +53,7 @@ function Timeline() {
       <TapGuard screen="result">
         <TimelineResult
           state={state}
-          onRestart={() => dispatch({ type: "restart", songs: availableSongs() })}
+          onRestart={() => dispatch({ type: "restart", songs: pickSongs() })}
         />
       </TapGuard>
     );
@@ -81,12 +80,14 @@ function Timeline() {
             score={t.timeline.mistakes(mistakes, TIMELINE_MISTAKES)}
           />
 
-          <VideoPanel
+          <QuestionPanel
             // Im Querformat bleibt der Player stehen, auch wenn die Liste wächst.
             className="wide:sticky wide:top-2 wide:self-start"
             prompt={t.timeline.prompt}
             song={song}
             videoId={findYearSafeVideo(song)?.videoId}
+            ownUrl={tracks.urlOf(song)}
+            onOwnError={() => tracks.drop(song)}
             verdict={
               answered && (
                 <p className="leading-tight font-bold tablet:text-2xl">

@@ -59,6 +59,20 @@ export async function readFile(id: string): Promise<Blob | undefined> {
   }
 }
 
+/** Mehrere Dateien auf einmal, in der Reihenfolge der `ids`. */
+export async function readFiles(ids: readonly string[]): Promise<(Blob | undefined)[]> {
+  if (ids.length === 0) return [];
+
+  const database = await open();
+
+  try {
+    const files = database.transaction(FILES).objectStore(FILES);
+    return await Promise.all(ids.map((id) => request<Blob | undefined>(files.get(id))));
+  } finally {
+    database.close();
+  }
+}
+
 export function insertSong(song: OwnSong, file: Blob) {
   return write([SONGS, FILES], (transaction) => {
     transaction.objectStore(SONGS).put(song);
