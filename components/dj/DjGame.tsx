@@ -9,15 +9,15 @@ import {
   panelClass,
   panelHeadingClass,
 } from "@/components/game/styles";
+import AbortButton from "@/components/players/AbortButton";
+import Ranking from "@/components/players/Ranking";
 import { findVideo } from "@/data";
 import type { OwnTracks } from "@/lib/collection/useOwnTracks";
 import { currentDj, djGameReducer, totalTurns, type DjGameState } from "@/lib/dj/game";
 import { t } from "@/lib/i18n";
 import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
-import AbortButton from "./AbortButton";
 import Awards from "./Awards";
 import GuessClock from "./GuessClock";
-import Ranking from "./Ranking";
 import SecretActions from "./SecretActions";
 import SongPanel from "./SongPanel";
 import SongTitle from "./SongTitle";

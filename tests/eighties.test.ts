@@ -6,14 +6,12 @@ import {
   createDjGame,
   currentDj,
   djGameReducer,
-  isNameTaken,
   parseDjGame,
-  parseNames,
-  ranking,
   totalTurns,
   type DjGameAction,
   type DjGameState,
 } from "../lib/dj/game.ts";
+import { isNameTaken, parseNames, ranking } from "../lib/players.ts";
 import { buildEmojiRound } from "../lib/emojiRound.ts";
 import { createRound, isFinished, untimedReducer } from "../lib/untimed.ts";
 import { exactCount, parseYearRound, yearPoints, yearScore } from "../lib/yearRound.ts";
@@ -193,8 +191,8 @@ test("nach dem Neuladen ist die Lösung zu und der Stand noch da", () => {
 test("Namen sind eindeutig und werden sicher gelesen", () => {
   assert.equal(isNameTaken(["Anna"], "anna"), true);
   assert.equal(isNameTaken(["Anna"], "Ann"), false);
-  assert.deepEqual(parseNames('["A",1,"","B"]'), ["A", "B"]);
-  assert.deepEqual(parseNames("{}"), []);
+  assert.deepEqual(parseNames('["A",1,"","B"]', 8), ["A", "B"]);
+  assert.deepEqual(parseNames("{}", 8), []);
 });
 
 const videos = readData<SongVideo[]>("youtube-videos");

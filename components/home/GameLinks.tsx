@@ -22,6 +22,7 @@ export default function GameLinks() {
       title: t.home.ownSongs,
       hint: ownCount > 0 ? t.home.ownSongsReady(ownCount) : t.home.ownSongsHint,
     },
+    { href: "/radio-quiz", title: t.home.radio, hint: t.home.radioHint },
     { href: "/melodien", title: t.home.melodies, hint: t.home.melodiesHint },
   ];
 
@@ -31,7 +32,7 @@ export default function GameLinks() {
         <Link
           key={href}
           href={href}
-          className="flex min-h-20 flex-col justify-center bg-blush px-3 py-2 short:min-h-12 short:py-1 tablet:min-h-22 tablet:px-5"
+          className="flex min-h-20 flex-col justify-center bg-blush px-3 py-2 last:odd:col-span-2 short:min-h-12 short:py-1 tablet:min-h-22 tablet:px-5"
         >
           <span className="font-display text-xl leading-tight font-black [font-stretch:75%] tablet:text-3xl wide:short:text-lg">
             {title}

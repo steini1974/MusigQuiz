@@ -145,28 +145,6 @@ export function djGameReducer(state: DjGameState, action: DjGameAction): DjGameS
   }
 }
 
-export interface Ranked {
-  name: string;
-  score: number;
-  rank: number;
-}
-
-/** Bei Gleichstand teilen sich alle den Rang, der nächste fällt aus. */
-export function ranking({ players, scores }: DjGameState): Ranked[] {
-  return players
-    .map((name, player) => ({
-      name,
-      score: scores[player],
-      rank: 1 + scores.filter((score) => score > scores[player]).length,
-    }))
-    .sort((a, b) => a.rank - b.rank);
-}
-
-/** Gross- und Kleinschreibung unterscheidet keine Namen. */
-export function isNameTaken(names: readonly string[], name: string): boolean {
-  return names.some((other) => other.toLowerCase() === name.toLowerCase());
-}
-
 /**
  * Liest einen gespeicherten Stand. War die Lösung offen, geht es bei der
  * Übergabe weiter: Vielleicht hält gerade jemand anderes das Gerät.
@@ -198,18 +176,5 @@ export function parseDjGame(raw: string | null): DjGameState | null {
     return { ...state, djHolds, phase: showsSong ? "handover" : phase };
   } catch {
     return null;
-  }
-}
-
-export function parseNames(raw: string | null): string[] {
-  try {
-    const names: unknown = JSON.parse(raw ?? "[]");
-    if (!Array.isArray(names)) return [];
-
-    return names
-      .filter((name): name is string => typeof name === "string" && name !== "")
-      .slice(0, DJ_MAX_PLAYERS);
-  } catch {
-    return [];
   }
 }
