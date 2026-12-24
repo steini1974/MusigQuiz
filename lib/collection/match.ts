@@ -9,6 +9,22 @@ export interface SongInfo {
 const EDITION =
   /\b(remaster(ed)?|digital(ly)?|remix(ed)?|mono|stereo|live|version|edit|mix|single|album|deluxe|anniversary|explicit|bonus)\b/i;
 
+/** Nachgespieltes und Fassungen ohne Gesang sind nicht der gesuchte Hit. */
+const IMITATION =
+  /\b(tribute|karaoke|made famous|in the style of|originally performed|cover(ed|s|band)?|instrumental)\b/i;
+
+function isImitation({ title, artist }: SongInfo): boolean {
+  return IMITATION.test(title) || IMITATION.test(artist);
+}
+
+function isEightiesYear(year: number | null): boolean {
+  return year !== null && year >= 1980 && year <= 1989;
+}
+
+function isEdition(text: string): boolean {
+  return EDITION.test(text) && !IMITATION.test(text);
+}
+
 /**
  * Entfernt Zusätze wie «(2009 Remaster)». Sie stören beim Vergleich und würden
  * unter den Antworten auffallen.
@@ -17,10 +33,10 @@ export function cleanTitle(title: string): string {
   return (
     title
       .replace(/\s*[([]([^)\]]*)[)\]]/g, (part, inner: string) =>
-        EDITION.test(inner) || /^(feat|ft)\b/i.test(inner) ? "" : part,
+        isEdition(inner) || /^(feat|ft)\b/i.test(inner) ? "" : part,
       )
       .replace(/\s+[-–]\s+([^-–]*)$/, (part, tail: string) =>
-        EDITION.test(tail) ? "" : part,
+        isEdition(tail) ? "" : part,
       )
       .trim() || title.trim()
   );
@@ -50,14 +66,16 @@ function sameArtist(a: string, b: string): boolean {
 
 export function findHit(info: SongInfo, hits: readonly Hit[]): Hit | null {
   const title = normalize(cleanTitle(info.title));
-  if (!title) return null;
+  if (!title || isImitation(info)) return null;
 
   const sameTitle = hits.filter((hit) => normalize(hit.title) === title);
   if (info.artist)
     return sameTitle.find((hit) => sameArtist(hit.artist, info.artist)) ?? null;
 
-  // Ohne Interpret gilt der Titel nur, wenn er eindeutig ist.
-  return sameTitle.length === 1 ? sameTitle[0] : null;
+  // Ohne Interpret gilt der Titel nur, wenn er eindeutig ist und das Jahr nicht dagegen spricht.
+  const fitsYear = info.year === null || isEightiesYear(info.year);
+
+  return sameTitle.length === 1 && fitsYear ? sameTitle[0] : null;
 }
 
 function splitName(name: string, separator: RegExp, hits: readonly Hit[]): SongInfo {
@@ -107,8 +125,10 @@ export function chooseInfo(
   const { title, artist, year } = tags;
   const fromTitle = guessFromName(title, hits, artist);
   const fromFile = guessFromName(fileName.replace(/\.[^.]+$/, ""), hits, artist);
-  const hit = [tags, fromTitle, fromFile].find((info) => findHit(info, hits));
-  if (hit) return { ...hit, year };
+  const hit = [tags, fromTitle, fromFile]
+    .map((info) => ({ ...info, year }))
+    .find((info) => findHit(info, hits));
+  if (hit && !isImitation(tags)) return hit;
 
   if (!title) return { ...fromFile, year };
   if (artist) return tags;
@@ -133,13 +153,14 @@ export function identify(
     title: cleanTitle(info.title),
     artist: info.artist.trim(),
     year: info.year,
-    isEighties: info.year !== null && info.year >= 1980 && info.year <= 1989,
+    isEighties: isEightiesYear(info.year),
   };
 }
 
 export function sameSong(a: SongInfo, b: SongInfo): boolean {
-  return (
-    normalize(a.title) === normalize(b.title) &&
-    normalize(a.artist) === normalize(b.artist)
-  );
+  // Klammern zählen hier mit: «(Part I)» und «(Part II)» sind zwei Songs.
+  const titleOf = (info: SongInfo) =>
+    normalize(cleanTitle(info.title).replace(/[()[\]]/g, " "));
+
+  return titleOf(a) === titleOf(b) && normalize(a.artist) === normalize(b.artist);
 }
