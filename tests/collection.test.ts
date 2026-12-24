@@ -78,6 +78,36 @@ test("ein gleicher Titel eines anderen Interpreten ist kein Treffer", () => {
   );
 });
 
+test("Nachgespieltes und unklare Titel sind kein Treffer", () => {
+  const hello = { title: "Hello", artist: "" };
+  assert.ok(findHit({ ...hello, year: null }, hits));
+  assert.ok(findHit({ ...hello, year: 1984 }, hits));
+  assert.equal(findHit({ ...hello, year: 1976 }, hits), null);
+  assert.equal(findHit({ ...hello, year: 2015 }, hits), null);
+  assert.equal(
+    findHit(chooseInfo({ ...hello, year: 2015 }, "Hello.mp3", hits), hits),
+    null,
+  );
+
+  const imitations = [
+    { title: "Take On Me", artist: "a-ha Tribute Band" },
+    { title: "Take On Me", artist: "as made famous by a-ha" },
+    { title: "Take On Me (Karaoke Version)", artist: "a-ha" },
+    { title: "Take On Me - Instrumental Version", artist: "a-ha" },
+    { title: "a-ha - Take On Me", artist: "Karaoke Stars" },
+  ];
+  for (const { title, artist } of imitations) {
+    const info = chooseInfo({ title, artist, year: null }, "a-ha - Take On Me.mp3", hits);
+    const stored = identify(info, hits);
+    assert.equal(stored.isEighties, false, title);
+    // Auch nach dem Speichern darf daraus kein Treffer werden.
+    assert.equal(findHit(stored, hits), null, title);
+  }
+
+  // Kein Hit in unseren Listen sieht selbst wie eine Nachahmung aus.
+  assert.ok(hits.every((hit) => findHit(hit, hits)));
+});
+
 test("Dateinamen liefern Titel und Interpret in beiden Reihenfolgen", () => {
   assert.equal(guessFromName("03 - a-ha - Take On Me", hits).title, "Take On Me");
   assert.equal(guessFromName("Take On Me - a-ha", hits).title, "Take On Me");
@@ -93,6 +123,8 @@ test("Dateinamen liefern Titel und Interpret in beiden Reihenfolgen", () => {
 test("doppelte Songs werden erkannt", () => {
   assert.ok(sameSong(own("Lied", "The Band"), own("lied", "Band")));
   assert.ok(!sameSong(own("Lied", "Band"), own("Lied", "Andere")));
+  assert.ok(sameSong(own("Lied (2009 Remaster)"), own("Lied")));
+  assert.ok(!sameSong(own("Lied (Part I)"), own("Lied (Part II)")));
 });
 
 test("eine Runde geht ab einem Song und verrät die Lösung nicht", () => {
