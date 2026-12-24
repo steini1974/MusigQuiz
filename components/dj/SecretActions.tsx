@@ -15,6 +15,7 @@ export default function SecretActions({
   song,
   videoId,
   hasPlayer,
+  isOwn,
   onOtherSong,
   onMusicPlays,
   onAlreadyHeard,
@@ -23,6 +24,8 @@ export default function SecretActions({
   videoId?: string;
   /** Der Song läuft in BeatRush, niemand muss die App verlassen. */
   hasPlayer: boolean;
+  /** Die eigene Datei läuft, niemand muss den Song anderswo suchen. */
+  isOwn: boolean;
   onOtherSong: () => void;
   onMusicPlays: () => void;
   onAlreadyHeard: () => void;
@@ -40,11 +43,15 @@ export default function SecretActions({
 
   return (
     <>
-      <YouTubeLink song={song} videoId={videoId} className={secondaryActionClass} />
-      <div className="grid grid-cols-2 gap-2 tablet:gap-3">
-        <button type="button" onClick={copy} className={secondaryActionClass}>
-          {copyLabel}
-        </button>
+      {!isOwn && (
+        <YouTubeLink song={song} videoId={videoId} className={secondaryActionClass} />
+      )}
+      <div className={`grid gap-2 tablet:gap-3 ${isOwn ? "" : "grid-cols-2"}`}>
+        {!isOwn && (
+          <button type="button" onClick={copy} className={secondaryActionClass}>
+            {copyLabel}
+          </button>
+        )}
         <button type="button" onClick={onOtherSong} className={secondaryActionClass}>
           {t.dj.otherSong}
         </button>

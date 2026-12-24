@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState, useSyncExternalStore } from "react";
-import { hits } from "@/data";
+import { knownHits } from "@/data";
 import type { OwnSong } from "@/types";
 import * as database from "./database";
 import { identify, sameSong, type SongInfo } from "./match";
+import { isLongEnough } from "./round";
 import { readAudio } from "./readAudio";
 
 /** `null`, solange die Sammlung noch nicht gelesen ist. */
@@ -70,13 +71,13 @@ export async function importFiles(
   for (const [position, file] of files.entries()) {
     onProgress(position);
 
-    const info = await readAudio(file, hits);
+    const info = await readAudio(file, knownHits);
     if (!info) {
       report.unreadable.push(file.name);
       continue;
     }
 
-    const { isEighties, ...identified } = identify(info, hits);
+    const { isEighties, ...identified } = identify(info, knownHits);
     if (songs?.some((song) => sameSong(song, identified))) {
       report.duplicates++;
       continue;
@@ -86,7 +87,7 @@ export async function importFiles(
       ...identified,
       id: crypto.randomUUID(),
       durationSeconds: info.durationSeconds,
-      included: isEighties,
+      included: isEighties && isLongEnough(info.durationSeconds),
     };
 
     try {
@@ -114,9 +115,11 @@ export function includeSongs(selected: readonly OwnSong[]) {
 }
 
 export function editSong(song: OwnSong, info: SongInfo) {
-  const { isEighties, ...identified } = identify(info, hits);
+  const { isEighties, ...identified } = identify(info, knownHits);
 
-  return change([{ ...song, ...identified, included: song.included || isEighties }]);
+  const included = song.included || (isEighties && isLongEnough(song.durationSeconds));
+
+  return change([{ ...song, ...identified, included }]);
 }
 
 export async function removeSong(id: string) {

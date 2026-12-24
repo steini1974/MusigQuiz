@@ -2,19 +2,23 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import {
+  chooseInfo,
   cleanTitle,
   findHit,
-  guessFromFileName,
+  guessFromName,
   identify,
   normalize,
   sameSong,
 } from "../lib/collection/match.ts";
 import {
   buildOwnRound,
+  isLongEnough,
   isPlayable,
   pickSongs,
   snippetOf,
 } from "../lib/collection/round.ts";
+import { matchOwnSongs, mixSongs } from "../lib/collection/tracks.ts";
+import { createTimeline } from "../lib/timeline.ts";
 import type { Hit, OwnSong } from "../types/index.ts";
 
 const hits: Hit[] = JSON.parse(readFileSync("data/hits-80er.json", "utf8"));
@@ -75,15 +79,15 @@ test("ein gleicher Titel eines anderen Interpreten ist kein Treffer", () => {
 });
 
 test("Dateinamen liefern Titel und Interpret in beiden Reihenfolgen", () => {
-  assert.equal(guessFromFileName("03 - a-ha - Take On Me.mp3", hits).title, "Take On Me");
-  assert.equal(guessFromFileName("Take On Me - a-ha.m4a", hits).title, "Take On Me");
-  assert.deepEqual(guessFromFileName("Track_07.mp3", hits), {
+  assert.equal(guessFromName("03 - a-ha - Take On Me", hits).title, "Take On Me");
+  assert.equal(guessFromName("Take On Me - a-ha", hits).title, "Take On Me");
+  assert.deepEqual(guessFromName("Track_07", hits), {
     title: "Track 07",
     artist: "",
     year: null,
   });
-  assert.equal(guessFromFileName("99 Luftballons.mp3", hits).title, "99 Luftballons");
-  assert.equal(guessFromFileName("07 Take On Me.mp3", hits).title, "Take On Me");
+  assert.equal(guessFromName("99 Luftballons", hits).title, "99 Luftballons");
+  assert.equal(guessFromName("07 Take On Me", hits).title, "Take On Me");
 });
 
 test("doppelte Songs werden erkannt", () => {
@@ -118,4 +122,60 @@ test("der Ausschnitt passt auch bei kurzen Dateien", () => {
   assert.deepEqual(snippetOf(12), { startSeconds: 2, durationSeconds: 10 });
   assert.deepEqual(snippetOf(4), { startSeconds: 0, durationSeconds: 4 });
   assert.deepEqual(snippetOf(0), { startSeconds: 0, durationSeconds: 10 });
+});
+
+test("eigene Dateien finden ihren Song in der Liste und kommen zuerst dran", () => {
+  const numberOnes: Hit[] = JSON.parse(readFileSync("data/jahr-raten.json", "utf8"));
+  const songs = [
+    own("The Final Countdown (2009 Remaster)", "EUROPE", { id: "a", year: 2009 }),
+    own("The Final Countdown", "Europe", { id: "b" }),
+    own("Unbekannt", "Niemand"),
+  ];
+  const matches = matchOwnSongs(numberOnes, songs);
+
+  assert.deepEqual([...matches.keys()], ["The Final Countdown, Europe"]);
+  assert.equal(matches.get("The Final Countdown, Europe")?.id, "a");
+
+  const mixed = mixSongs(
+    numberOnes,
+    ({ title }) => title === "The Final Countdown",
+    ({ year }) => year < 1985,
+  );
+  assert.equal(mixed[0].title, "The Final Countdown");
+  assert.ok(mixed.slice(1).every(({ year }) => year < 1985));
+  // Der eigene Song wird gespielt und liegt nicht schon auf dem Zeitstrahl.
+  assert.equal(createTimeline(mixed).queue[0].title, "The Final Countdown");
+});
+
+test("Aufnahmen mit unsauberen Angaben werden erkannt", () => {
+  const none = { title: "", artist: "", year: null };
+  const cases: [Partial<OwnSong>, string][] = [
+    [{ title: "A-HA - TAKE ON ME" }, "aufnahme.mp3"],
+    [{ title: "a-ha - Take On Me", artist: "Radio Beispiel", year: 2026 }, "x.mp3"],
+    [{ title: "07 Take On Me", artist: "a-ha" }, "x.mp3"],
+    [{ title: "Titel 7", artist: "Radio Beispiel" }, "0007_a-ha_-_Take_On_Me.mp3"],
+    [{}, "012 - TAKE ON ME - A-HA.mp3"],
+    [{}, "a-ha-take on me.mp3"],
+    [{}, "2026-12-24 18.05 a-ha - Take On Me.mp3"],
+  ];
+
+  for (const [tags, fileName] of cases) {
+    const info = chooseInfo({ ...none, ...tags }, fileName, hits);
+    assert.equal(findHit(info, hits)?.title, "Take On Me", fileName);
+  }
+
+  // Eine Coverversion mit klarem Interpreten bleibt sie selbst.
+  const cover = { title: "Take On Me", artist: "Weezer", year: 2019 };
+  assert.deepEqual(chooseInfo(cover, "Take On Me.mp3", hits), cover);
+  assert.deepEqual(chooseInfo(none, "05 Band - Lied.mp3", hits), {
+    title: "Lied",
+    artist: "Band",
+    year: null,
+  });
+});
+
+test("kurze Dateien spielen nicht von selbst mit", () => {
+  assert.deepEqual([0, 30, 60, 200].map(isLongEnough), [true, false, true, true]);
+  const jingle = own("Take On Me", "a-ha", { included: false, durationSeconds: 30 });
+  assert.equal(matchOwnSongs(hits, [jingle]).size, 0);
 });

@@ -5,40 +5,31 @@ import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
 import Verdict from "@/components/game/Verdict";
 import { actionClass, gameScreenClass } from "@/components/game/styles";
-import VideoPanel from "@/components/youtube/VideoPanel";
+import QuestionPanel from "@/components/song/QuestionPanel";
 import { findYearSafeVideo, numberOnes } from "@/data";
-import { YEAR_GENRE, YEARS } from "@/lib/config";
+import {
+  pickGameSongs,
+  useOwnTracks,
+  type OwnTracks,
+} from "@/lib/collection/useOwnTracks";
+import { QUESTIONS_PER_ROUND, YEAR_GENRE, YEARS } from "@/lib/config";
 import { t } from "@/lib/i18n";
 import { removeStorage } from "@/lib/storage";
 import { isFinished } from "@/lib/untimed";
-import { useHydrated } from "@/lib/useHydrated";
 import { useSavedRound } from "@/lib/useSavedRound";
-import { readYouTubeConsent } from "@/lib/useYouTubeConsent";
-import {
-  exactCount,
-  parseYearRound,
-  pickYearSongs,
-  yearPoints,
-  yearScore,
-} from "@/lib/yearRound";
+import { exactCount, parseYearRound, yearPoints, yearScore } from "@/lib/yearRound";
 
 const STORAGE_KEY = "beatrush.year";
 
-/** Nur wer den Player ablehnt, bekommt auch Songs ohne Video. */
-function pickSongs() {
-  const songs =
-    readYouTubeConsent() === "declined"
-      ? numberOnes
-      : numberOnes.filter((song) => findYearSafeVideo(song));
-
-  return pickYearSongs(songs);
-}
-
 export default function YearGame() {
-  return useHydrated() ? <YearRound /> : <div className="min-h-svh" />;
+  const tracks = useOwnTracks(numberOnes);
+
+  return tracks ? <YearRound tracks={tracks} /> : <div className="min-h-svh" />;
 }
 
-function YearRound() {
+function YearRound({ tracks }: { tracks: OwnTracks }) {
+  const pickSongs = () =>
+    pickGameSongs(numberOnes, tracks, findYearSafeVideo).slice(0, QUESTIONS_PER_ROUND);
   const [state, dispatch] = useSavedRound(STORAGE_KEY, parseYearRound, pickSongs);
 
   if (isFinished(state)) {
@@ -80,10 +71,12 @@ function YearRound() {
           score={t.game.points(yearScore(state))}
         />
 
-        <VideoPanel
+        <QuestionPanel
           prompt={t.year.prompt}
           song={song}
           videoId={video?.videoId}
+          ownUrl={tracks.urlOf(song)}
+          onOwnError={() => tracks.drop(song)}
           verdict={
             answered && (
               <Verdict

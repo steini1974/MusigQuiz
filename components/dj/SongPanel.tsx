@@ -1,4 +1,5 @@
 import { panelHeadingClass } from "@/components/game/styles";
+import OwnPlayer from "@/components/song/OwnPlayer";
 import YouTubePlayer from "@/components/youtube/YouTubePlayer";
 import { t } from "@/lib/i18n";
 import type { Hit, SongVideo } from "@/types";
@@ -13,12 +14,17 @@ export default function SongPanel({
   djName,
   song,
   video,
+  ownUrl,
+  onOwnError,
   showsPlayer,
   guessUntil,
 }: {
   djName: string;
   song: Hit;
   video: SongVideo | undefined;
+  /** Eigene Datei. Sie geht dem Video vor. */
+  ownUrl: string | undefined;
+  onOwnError: () => void;
   showsPlayer: boolean;
   /** `null`, solange die Zeit noch nicht läuft. */
   guessUntil: number | null;
@@ -33,8 +39,15 @@ export default function SongPanel({
         {guessUntil !== null && <SmallClock until={guessUntil} />}
       </div>
       <SongTitle song={song} isCompact={showsPlayer} />
-      {video && (
-        <YouTubePlayer videoId={video.videoId} title={`${song.title}, ${song.artist}`} />
+      {ownUrl ? (
+        <OwnPlayer url={ownUrl} onError={onOwnError} />
+      ) : (
+        video && (
+          <YouTubePlayer
+            videoId={video.videoId}
+            title={`${song.title}, ${song.artist}`}
+          />
+        )
       )}
       <p
         className={

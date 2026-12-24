@@ -9,26 +9,32 @@ import {
 } from "@/components/game/styles";
 import { useYouTubeConsent } from "@/lib/useYouTubeConsent";
 import type { SongName } from "@/lib/wrongAnswers";
-import YouTubeLink from "./YouTubeLink";
-import YouTubePlayer from "./YouTubePlayer";
+import YouTubeLink from "@/components/youtube/YouTubeLink";
+import YouTubePlayer from "@/components/youtube/YouTubePlayer";
+import OwnPlayer from "./OwnPlayer";
 
 /** Die dunkle Fläche mit Frage, Song und Player. */
-export default function VideoPanel({
+export default function QuestionPanel({
   prompt,
   song,
   videoId,
+  ownUrl,
+  onOwnError = () => {},
   verdict,
   className = "",
 }: {
   prompt: string;
   song: SongName;
   videoId: string | undefined;
+  /** Eigene Datei. Sie geht dem Video vor und braucht keine Zustimmung. */
+  ownUrl?: string;
+  onOwnError?: () => void;
   /** Auflösung nach der Antwort. */
   verdict: ReactNode;
   className?: string;
 }) {
   const consent = useYouTubeConsent();
-  const showsPlayer = videoId !== undefined && consent !== "declined";
+  const showsPlayer = !ownUrl && videoId !== undefined && consent !== "declined";
 
   const link = (
     <YouTubeLink
@@ -73,7 +79,9 @@ export default function VideoPanel({
         </p>
       </div>
 
-      {videoId ? (
+      {ownUrl ? (
+        <OwnPlayer url={ownUrl} startsNext onError={onOwnError} />
+      ) : videoId ? (
         <div className="flex flex-col gap-1">
           <YouTubePlayer
             videoId={videoId}

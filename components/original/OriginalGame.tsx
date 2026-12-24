@@ -6,7 +6,7 @@ import GameBar from "@/components/game/GameBar";
 import Result from "@/components/game/Result";
 import Verdict from "@/components/game/Verdict";
 import { actionClass, gameScreenClass } from "@/components/game/styles";
-import VideoPanel from "@/components/youtube/VideoPanel";
+import QuestionPanel from "@/components/song/QuestionPanel";
 import { covers } from "@/data";
 import { ORIGINAL_GENRE, ORIGINAL_POINTS } from "@/lib/config";
 import { t } from "@/lib/i18n";
@@ -71,7 +71,7 @@ function OriginalRound() {
           score={t.game.points(originalScore(state))}
         />
 
-        <VideoPanel
+        <QuestionPanel
           prompt={t.original.prompt}
           song={cover}
           videoId={cover.videoId}

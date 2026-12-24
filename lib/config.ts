@@ -25,6 +25,9 @@ export const OWN_SONGS_GENRE = "meine-80er";
 /** Eigene Songs starten nicht am Anfang, sondern bei diesem Anteil der Länge. */
 export const OWN_SONG_START = 0.3;
 
+/** Kürzere Dateien sind meist Werbung oder Jingles und spielen nicht von selbst mit. */
+export const MIN_OWN_SONG_SECONDS = 60;
+
 /** Kürzel der weiteren 80er-Spiele im Highscore. */
 export const YEAR_GENRE = "jahr-raten";
 export const EMOJI_GENRE = "emoji-80er";

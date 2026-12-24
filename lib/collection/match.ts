@@ -60,8 +60,8 @@ export function findHit(info: SongInfo, hits: readonly Hit[]): Hit | null {
   return sameTitle.length === 1 ? sameTitle[0] : null;
 }
 
-function splitName(name: string, hits: readonly Hit[]): SongInfo {
-  const parts = name.trim().split(/\s+[-–]\s+/);
+function splitName(name: string, separator: RegExp, hits: readonly Hit[]): SongInfo {
+  const parts = name.trim().split(separator);
   if (parts.length < 2) return { title: parts[0], artist: "", year: null };
 
   const [first, ...rest] = parts;
@@ -71,15 +71,50 @@ function splitName(name: string, hits: readonly Hit[]): SongInfo {
   return !findHit(guess, hits) && findHit(swapped, hits) ? swapped : guess;
 }
 
-/** Rät Titel und Interpret aus Namen wie «03 - a-ha - Take On Me.mp3». */
-export function guessFromFileName(fileName: string, hits: readonly Hit[]): SongInfo {
-  const name = fileName.replace(/\.[^.]+$/, "").replace(/_/g, " ");
+/**
+ * Rät Titel und Interpret aus Namen wie «03 - a-ha - Take On Me». Aufnahmen
+ * tragen oft Nummern oder Uhrzeiten davor. `artist` gilt, wenn der Name keinen nennt.
+ */
+export function guessFromName(text: string, hits: readonly Hit[], artist = ""): SongInfo {
+  const name = text.replace(/_/g, " ");
+  const withArtist = (info: SongInfo) => ({ ...info, artist: info.artist || artist });
+  const unnumbered = name.replace(/^\d{1,4}\s*[-.)]\s*|^\d{2}\s+/, "");
+  const split = (part: string) => withArtist(splitName(part, /\s+[-–]\s+/, hits));
 
   // Zuerst mit Zahl versuchen: «99 Luftballons» ist keine Titelnummer.
-  const whole = splitName(name, hits);
-  if (findHit(whole, hits)) return whole;
+  const guesses = [name, unnumbered, name.replace(/^[\d\s.:-]+/, "")].map(split);
+  // Ohne Leerzeichen um den Strich ist unklar, welcher trennt. Darum zählt nur ein Treffer.
+  for (const { index } of unnumbered.matchAll(/[-–]/g)) {
+    guesses.push({
+      artist: unnumbered.slice(0, index).trim(),
+      title: unnumbered.slice(index + 1).trim(),
+      year: null,
+    });
+  }
 
-  return splitName(name.replace(/^\d{1,3}\s*[-.)]\s*|^\d{2}\s+/, ""), hits);
+  return guesses.find((guess) => findHit(guess, hits)) ?? guesses[1];
+}
+
+/**
+ * Wählt aus den Angaben in der Datei und ihrem Namen die beste. Bei Aufnahmen
+ * steht oft alles im Titelfeld oder als Interpret nur der Sender.
+ */
+export function chooseInfo(
+  tags: SongInfo,
+  fileName: string,
+  hits: readonly Hit[],
+): SongInfo {
+  const { title, artist, year } = tags;
+  const fromTitle = guessFromName(title, hits, artist);
+  const fromFile = guessFromName(fileName.replace(/\.[^.]+$/, ""), hits, artist);
+  const hit = [tags, fromTitle, fromFile].find((info) => findHit(info, hits));
+  if (hit) return { ...hit, year };
+
+  if (!title) return { ...fromFile, year };
+  if (artist) return tags;
+  if (fromTitle.artist) return { ...fromTitle, year };
+
+  return normalize(fromFile.title) === normalize(title) ? { ...fromFile, year } : tags;
 }
 
 /**

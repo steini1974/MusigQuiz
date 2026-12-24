@@ -81,7 +81,22 @@ export default function Collection() {
         {t.own.title}
       </h1>
 
-      {songs?.length === 0 && <p className="text-lg tablet:text-2xl">{t.own.empty}</p>}
+      {songs?.length === 0 && (
+        <section className="flex flex-col gap-3 text-lg leading-snug tablet:text-2xl">
+          <p>{t.own.empty}</p>
+          <ol className="flex flex-col gap-3">
+            {t.own.steps.map((step, index) => (
+              <li key={step} className="flex gap-4 bg-paper p-4 tablet:p-6">
+                <span className="font-display text-3xl leading-none font-black">
+                  {index + 1}
+                </span>
+                {step}
+              </li>
+            ))}
+          </ol>
+          <p className="font-bold">{t.own.amount}</p>
+        </section>
+      )}
 
       {playable.length > 0 && (
         <Link
@@ -125,6 +140,7 @@ export default function Collection() {
       </div>
 
       <p>{t.own.hint}</p>
+      <p>{t.own.keep}</p>
 
       <SongGroup
         title={t.own.incomplete}

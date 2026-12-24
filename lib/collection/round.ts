@@ -1,6 +1,7 @@
 import type { Hit, OwnSong, Question } from "../../types/index.ts";
 import {
   ANSWERS_PER_QUESTION,
+  MIN_OWN_SONG_SECONDS,
   OWN_SONG_START,
   QUESTIONS_PER_ROUND,
   SNIPPET_SECONDS,
@@ -11,6 +12,11 @@ import { addWrongAnswers, songLabel, type SongName } from "../wrongAnswers.ts";
 /** Spielbar sind zugelassene Songs mit vollständigen Angaben. */
 export function isPlayable(song: OwnSong): boolean {
   return song.included && song.title !== "" && song.artist !== "";
+}
+
+/** Darf ein erkannter Song ohne Nachfrage mitspielen? Bei 0 ist die Länge unbekannt. */
+export function isLongEnough(durationSeconds: number): boolean {
+  return durationSeconds === 0 || durationSeconds >= MIN_OWN_SONG_SECONDS;
 }
 
 export function pickSongs(songs: readonly OwnSong[], random = Math.random): OwnSong[] {

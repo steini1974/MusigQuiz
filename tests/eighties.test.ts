@@ -16,13 +16,7 @@ import {
 } from "../lib/dj/game.ts";
 import { buildEmojiRound } from "../lib/emojiRound.ts";
 import { createRound, isFinished, untimedReducer } from "../lib/untimed.ts";
-import {
-  exactCount,
-  parseYearRound,
-  pickYearSongs,
-  yearPoints,
-  yearScore,
-} from "../lib/yearRound.ts";
+import { exactCount, parseYearRound, yearPoints, yearScore } from "../lib/yearRound.ts";
 import { normalize } from "../lib/collection/match.ts";
 import { buildOriginalRound, parseOriginalRound } from "../lib/originalRound.ts";
 import {
@@ -96,7 +90,7 @@ test("Jahr raten zählt nach Abstand", () => {
 
 test("eine Runde Jahr raten übersteht das Neuladen in jedem Schritt", () => {
   const reload = (state: unknown) => parseYearRound(JSON.stringify(state))!;
-  let state = createRound<Hit, number>(pickYearSongs(numberOnes));
+  let state = createRound<Hit, number>(numberOnes.slice(0, 10));
   assert.equal(untimedReducer(state, { type: "next" }), state);
 
   for (const song of state.questions) {
