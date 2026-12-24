@@ -9,12 +9,14 @@ export interface SongInfo {
 const EDITION =
   /\b(remaster(ed)?|digital(ly)?|remix(ed)?|mono|stereo|live|version|edit|mix|single|album|deluxe|anniversary|explicit|bonus)\b/i;
 
-/** Nachgespieltes und Fassungen ohne Gesang sind nicht der gesuchte Hit. */
+/** Nachgespieltes ist nicht der gesuchte Hit. «Cover Me» ist selbst einer. */
 const IMITATION =
-  /\b(tribute|karaoke|made famous|in the style of|originally performed|cover(ed|s|band)?|instrumental)\b/i;
+  /\b(tribute|karaoke|made famous|in the style of|originally performed|cover(ed|s|band)?(?! me\b))\b/i;
+/** Fassungen ohne Gesang auch nicht, ausser der Hit hat keinen. */
+const INSTRUMENTAL = /\binstrumental\b/i;
 
-function isImitation({ title, artist }: SongInfo): boolean {
-  return IMITATION.test(title) || IMITATION.test(artist);
+function mentions(pattern: RegExp, { title, artist }: SongInfo): boolean {
+  return pattern.test(title) || pattern.test(artist);
 }
 
 function isEightiesYear(year: number | null): boolean {
@@ -22,7 +24,7 @@ function isEightiesYear(year: number | null): boolean {
 }
 
 function isEdition(text: string): boolean {
-  return EDITION.test(text) && !IMITATION.test(text);
+  return EDITION.test(text) && !IMITATION.test(text) && !INSTRUMENTAL.test(text);
 }
 
 /**
@@ -44,8 +46,12 @@ export function cleanTitle(title: string): string {
 
 /** Vergleichsform: ohne Klammern, Akzente, Satzzeichen und führendes «the». */
 export function normalize(text: string): string {
+  // Bei «? (Fragezeichen)» steht der Titel in der Klammer.
+  return simplify(text.replace(/[([][^)\]]*[)\]]/g, " ")) || simplify(text);
+}
+
+function simplify(text: string): string {
   return text
-    .replace(/[([][^)\]]*[)\]]/g, " ")
     .normalize("NFD")
     .replace(/\p{Diacritic}/gu, "")
     .toLowerCase()
@@ -66,16 +72,23 @@ function sameArtist(a: string, b: string): boolean {
 
 export function findHit(info: SongInfo, hits: readonly Hit[]): Hit | null {
   const title = normalize(cleanTitle(info.title));
-  if (!title || isImitation(info)) return null;
+  if (!title || mentions(IMITATION, info)) return null;
 
-  const sameTitle = hits.filter((hit) => normalize(hit.title) === title);
+  const isInstrumental = mentions(INSTRUMENTAL, info);
+  const sameTitle = hits.filter(
+    (hit) => normalize(hit.title) === title && (!isInstrumental || hit.isInstrumental),
+  );
   if (info.artist)
     return sameTitle.find((hit) => sameArtist(hit.artist, info.artist)) ?? null;
 
-  // Ohne Interpret gilt der Titel nur, wenn er eindeutig ist und das Jahr nicht dagegen spricht.
-  const fitsYear = info.year === null || isEightiesYear(info.year);
+  // Ohne Interpret muss der Titel eindeutig sein und das Jahr passen. Einzelne
+  // Wörter wie «Heart» gibt es zu oft, sie gelten nur mit Jahr.
+  const [hit] = sameTitle;
+  if (sameTitle.length !== 1) return null;
+  const isLikely =
+    info.year === null ? title.includes(" ") : Math.abs(info.year - hit.year) <= 1;
 
-  return sameTitle.length === 1 && fitsYear ? sameTitle[0] : null;
+  return isLikely ? hit : null;
 }
 
 function splitName(name: string, separator: RegExp, hits: readonly Hit[]): SongInfo {
@@ -125,10 +138,12 @@ export function chooseInfo(
   const { title, artist, year } = tags;
   const fromTitle = guessFromName(title, hits, artist);
   const fromFile = guessFromName(fileName.replace(/\.[^.]+$/, ""), hits, artist);
-  const hit = [tags, fromTitle, fromFile]
+  // Was die Datei als Nachahmung ausweist, macht auch ihr Name nicht zum Hit.
+  const isImitation = mentions(IMITATION, tags) || mentions(INSTRUMENTAL, tags);
+  const hit = (isImitation ? [tags] : [tags, fromTitle, fromFile])
     .map((info) => ({ ...info, year }))
     .find((info) => findHit(info, hits));
-  if (hit && !isImitation(tags)) return hit;
+  if (hit) return hit;
 
   if (!title) return { ...fromFile, year };
   if (artist) return tags;

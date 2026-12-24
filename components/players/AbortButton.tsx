@@ -14,24 +14,24 @@ export default function AbortButton({ onAbort }: { onAbort: () => void }) {
         onClick={() => setConfirming(true)}
         className={`self-start ${linkButtonClass}`}
       >
-        {t.dj.abort}
+        {t.players.abort}
       </button>
     );
   }
 
   return (
     <div>
-      <p className="font-bold">{t.dj.confirmAbort}</p>
+      <p className="font-bold">{t.players.confirmAbort}</p>
       <div className="flex flex-wrap gap-x-5">
         <button
           type="button"
           onClick={() => setConfirming(false)}
           className={linkButtonClass}
         >
-          {t.dj.keepPlaying}
+          {t.players.keepPlaying}
         </button>
         <button type="button" onClick={onAbort} className={linkButtonClass}>
-          {t.dj.abort}
+          {t.players.abort}
         </button>
       </div>
     </div>

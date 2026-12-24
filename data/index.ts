@@ -1,4 +1,3 @@
-import { findHit } from "@/lib/collection/match";
 import { createVideoFinder } from "@/lib/videos";
 import type { Cover, EmojiPuzzle, Hit, Song, SongVideo } from "@/types";
 import emojiJson from "./emoji-80er.json";
@@ -15,12 +14,6 @@ export const hits: Hit[] = hitsJson;
 
 /** Nummer-1-Hits der Schweizer Hitparade mit dem Jahr an der Spitze. */
 export const numberOnes: Hit[] = numberOnesJson;
-
-/** Alle Songs, die «Meine 80er» erkennt, mit dem ungefähren Jahr. */
-export const knownHits: Hit[] = [
-  ...hits,
-  ...numberOnes.filter((song) => !findHit(song, hits)),
-];
 
 export const emojiPuzzles: EmojiPuzzle[] = emojiJson;
 

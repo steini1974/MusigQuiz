@@ -23,6 +23,15 @@ import type { Hit, OwnSong } from "../types/index.ts";
 
 const hits: Hit[] = JSON.parse(readFileSync("data/hits-80er.json", "utf8"));
 
+/** Wie data/knownHits.ts. */
+const readList = (name: string): Hit[] =>
+  JSON.parse(readFileSync(`data/${name}.json`, "utf8"));
+const known = [
+  ...hits,
+  ...readList("jahr-raten").filter((song) => !findHit(song, hits)),
+  ...readList("weitere-hits"),
+];
+
 function own(title: string, artist = "Band", more: Partial<OwnSong> = {}): OwnSong {
   return {
     id: title,
@@ -80,7 +89,9 @@ test("ein gleicher Titel eines anderen Interpreten ist kein Treffer", () => {
 
 test("Nachgespieltes und unklare Titel sind kein Treffer", () => {
   const hello = { title: "Hello", artist: "" };
-  assert.ok(findHit({ ...hello, year: null }, hits));
+  assert.equal(findHit({ ...hello, year: null }, hits), null);
+  assert.equal(findHit({ ...hello, year: 1989 }, hits), null);
+  assert.ok(findHit({ title: "Take On Me", artist: "", year: null }, hits));
   assert.ok(findHit({ ...hello, year: 1984 }, hits));
   assert.equal(findHit({ ...hello, year: 1976 }, hits), null);
   assert.equal(findHit({ ...hello, year: 2015 }, hits), null);
@@ -104,8 +115,22 @@ test("Nachgespieltes und unklare Titel sind kein Treffer", () => {
     assert.equal(findHit(stored, hits), null, title);
   }
 
-  // Kein Hit in unseren Listen sieht selbst wie eine Nachahmung aus.
-  assert.ok(hits.every((hit) => findHit(hit, hits)));
+  const axel = { title: "Axel F (Instrumental)", artist: "Harold Faltermeyer" };
+  assert.ok(findHit(chooseInfo({ ...axel, year: null }, "x.mp3", known), known));
+});
+
+test("die Listen zum Erkennen sind sauber und finden jeden ihrer Hits", () => {
+  for (const hit of known) {
+    assert.ok(hit.year >= 1980 && hit.year <= 1989, hit.title);
+    assert.equal(findHit(hit, known), hit, hit.title);
+  }
+  // Mehrdeutige Titel brauchen einen Interpreten.
+  for (const title of ["Heart", "Change", "Cherish", "Freedom", "Self Control", "Jump"]) {
+    assert.equal(findHit({ title, artist: "", year: null }, known), null, title);
+  }
+  const cherish = { title: "Cherish", artist: "Madonna", year: null };
+  assert.equal(findHit(cherish, known)?.year, 1989);
+  assert.equal(findHit({ ...cherish, artist: "The Association" }, known), null);
 });
 
 test("Dateinamen liefern Titel und Interpret in beiden Reihenfolgen", () => {

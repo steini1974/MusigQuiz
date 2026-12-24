@@ -1,17 +1,32 @@
 "use client";
 
 import Link from "next/link";
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { actionClass } from "@/components/game/styles";
-import { DJ_MAX_PLAYERS, DJ_MIN_PLAYERS, MAX_NAME_LENGTH } from "@/lib/config";
-import { isNameTaken, totalTurns, turnsPerPlayer } from "@/lib/dj/game";
+import { MAX_NAME_LENGTH } from "@/lib/config";
 import { cleanName } from "@/lib/highscore";
 import { t } from "@/lib/i18n";
+import { isNameTaken } from "@/lib/players";
 
-export default function DjSetup({
+/** Namen eingeben, bevor ein Spiel mit mehreren Personen beginnt. */
+export default function PlayerSetup({
+  title,
+  intro,
+  min,
+  max,
+  status,
+  children,
   initialNames,
   onStart,
 }: {
+  title: string;
+  intro: string;
+  min: number;
+  max: number;
+  /** Zeile über dem Startknopf, je nach Anzahl Personen. */
+  status: (playerCount: number) => string;
+  /** Weitere Einstellungen vor dem Start. */
+  children?: ReactNode;
   initialNames: string[];
   onStart: (names: string[]) => void;
 }) {
@@ -20,10 +35,10 @@ export default function DjSetup({
 
   const name = cleanName(draft);
   const isTaken = isNameTaken(names, name);
-  const isFull = names.length >= DJ_MAX_PLAYERS;
+  const isFull = names.length >= max;
   // Ein getippter Name spielt mit, auch wenn «Hinzufügen» vergessen ging.
   const players = name && !isTaken && !isFull ? [...names, name] : names;
-  const canStart = players.length >= DJ_MIN_PLAYERS && !isTaken;
+  const canStart = players.length >= min && !isTaken;
 
   function add(event: FormEvent) {
     event.preventDefault();
@@ -40,11 +55,9 @@ export default function DjSetup({
       </Link>
 
       <h1 className="font-display text-4xl leading-tight font-extrabold [font-stretch:75%] tablet:text-6xl">
-        {t.dj.title}
+        {title}
       </h1>
-      <p className="text-lg tablet:text-2xl">
-        {t.dj.intro} {t.dj.private}
-      </p>
+      <p className="text-lg tablet:text-2xl">{intro}</p>
 
       {names.length > 0 && (
         <ul className="grid grid-cols-1 gap-2 wide:grid-cols-2">
@@ -56,7 +69,7 @@ export default function DjSetup({
               <span className="min-w-0 truncate">{player}</span>
               <button
                 type="button"
-                aria-label={t.dj.remove(player)}
+                aria-label={t.players.remove(player)}
                 onClick={() => setNames(names.filter((other) => other !== player))}
                 className="flex size-12 shrink-0 items-center justify-center"
               >
@@ -72,7 +85,7 @@ export default function DjSetup({
       {!isFull && (
         <form onSubmit={add} className="flex flex-col gap-1">
           <label htmlFor="player" className="font-bold tablet:text-xl">
-            {t.dj.name}
+            {t.players.name}
           </label>
           <div className="flex gap-2">
             <input
@@ -87,18 +100,16 @@ export default function DjSetup({
               type="submit"
               className="min-h-14 shrink-0 bg-lime px-4 text-lg font-bold tablet:px-6 tablet:text-2xl"
             >
-              {t.dj.add}
+              {t.players.add}
             </button>
           </div>
         </form>
       )}
 
+      {children}
+
       <p role="status" className="font-bold tablet:text-xl">
-        {isTaken
-          ? t.dj.nameTaken
-          : canStart
-            ? t.dj.plan(totalTurns(players.length), turnsPerPlayer(players.length))
-            : t.dj.needPlayers}
+        {isTaken ? t.players.nameTaken : status(players.length)}
       </p>
 
       <button
@@ -107,7 +118,7 @@ export default function DjSetup({
         onClick={() => onStart(players)}
         className={actionClass}
       >
-        {t.dj.start}
+        {t.players.start}
       </button>
     </main>
   );
